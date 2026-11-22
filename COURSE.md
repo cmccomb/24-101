@@ -35,103 +35,159 @@ Buggy is **Monday, April 12, 2027**, immediately before Carnival, April 15–17.
 
 ## Wednesday methods and working examples
 
-The method lab uses one synthetic campus prototype-cart thread so students can change an assumption and see the decision output immediately. The examples are original course material; they are not copied textbook exhibits, real user research, supplier quotes or life-cycle inventory data.
+The method lab uses fourteen system-specific case files. Each case names the evidence available, the decision to make and the model boundary before students change an input. The examples are original course material; they are not copied textbook exhibits, real user research, supplier quotes or life-cycle inventory data.
 
 ### 1. Mission statement
 
+- **System case:** Laser cutter.
 - **Textbook support:** Chapter 4 · Product Planning.
 - **Decision:** A useful brief names the user, value, boundary and evidence of success.
+- **Evidence available:** Staff report repeated setup questions and avoidable scrap, but no team has yet observed a complete work session.
+- **Question:** What is the smallest credible development mission—and what must be learned before choosing a mechanism?
+- **Model boundary:** A well-formed mission bounds the work; it does not prove that the need is frequent or valuable.
 - **Project evidence:** P1: agree on a mission statement, primary user, scope and team roles.
 - **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#mission).
 
 ### 2. Need statements
 
+- **System case:** FDM 3D printer.
 - **Textbook support:** Chapter 5 · Identifying Customer Needs.
 - **Decision:** Preserve what the user is trying to accomplish; do not hide a solution inside the need.
+- **Evidence available:** Each card records an observed statement or behavior. Frequency and consequence are provisional coding judgments, not survey results.
+- **Question:** Can the team turn the observation into a solution-neutral need and justify which need deserves attention first?
+- **Model boundary:** The priority product is a transparent triage rule; it does not replace additional observations or stakeholder interpretation.
 - **Project evidence:** P1: submit observed evidence, three need statements and one priority.
 - **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#needs).
 
 ### 3. Purposeful prototype
 
+- **System case:** Bicycle brake and wheel.
 - **Textbook support:** Chapter 14 · Prototyping.
 - **Decision:** Prototype resolution should be just sufficient to answer a named question.
+- **Evidence available:** Pilot stopping-distance runs show about 0.60 m single-run standard deviation on the available test surface.
+- **Question:** How many repeated runs are needed to distinguish the expected stopping-distance improvement from test noise?
+- **Model boundary:** The calculation treats runs as independent and addresses stopping distance only—not feel, durability or rider adaptation.
 - **Project evidence:** P1: demonstrate a prototype, report one measured comparison and reflect on the result.
 - **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#prototype).
 
 ### 4. Critical-path plan
 
+- **System case:** Elevator.
 - **Textbook support:** Chapter 19 · Project Management.
 - **Decision:** The longest dependent path—not the longest individual task—sets the earliest finish.
+- **Evidence available:** Frame fabrication and drive development can begin after requirements freeze; safety integration waits for both.
+- **Question:** Which branch controls the review date, and where is schedule margin actually available?
+- **Model boundary:** This deterministic network omits shared people, rework and uncertain task durations; those belong in the team risk register.
 - **Project evidence:** P2: launch with task owners, dependencies, milestones and a team charter.
 - **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#critical-path).
 
 ### 5. Target specifications
 
+- **System case:** Robot arm and gripper.
 - **Textbook support:** Chapter 6 · Product Specifications.
-- **Decision:** A specification needs a metric, units, a target and a test—not an adjective.
+- **Decision:** Targets become useful when their units and physical relationships expose conflicts.
+- **Evidence available:** A coupon test estimates jaw–object friction at 0.45. The foam piece shows visible damage above 42 N total squeeze force.
+- **Question:** Is there a feasible force window between the lift requirement and the damage limit?
+- **Model boundary:** The force balance assumes symmetric jaws and static Coulomb friction; validate friction and damage limits with coupons.
 - **Project evidence:** P2: submit a needs-to-metrics trace with target and marginal values.
 - **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#specifications).
 
 ### 6. Concept combination table
 
+- **System case:** Hydraulic press.
 - **Textbook support:** Chapter 7 · Concept Generation.
 - **Decision:** Separate the problem into subfunctions, then deliberately recombine solution fragments.
+- **Evidence available:** The method table covers pressure source, actuator return, load frame and part location; each choice creates interfaces.
+- **Question:** Does the assembled concept cover every function without introducing an unresolved control or alignment interface?
+- **Model boundary:** Compatibility flags identify questions; they do not establish pressure rating, structural strength or guarding compliance.
 - **Project evidence:** P2: generate at least three complete concepts from a function-based combination table.
 - **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#combination).
 
 ### 7. Weighted concept selection
 
+- **System case:** Centrifugal pump and piping loop.
 - **Textbook support:** Chapter 8 · Concept Selection.
-- **Decision:** A selection matrix structures judgment; sensitivity reveals when the decision is fragile.
+- **Decision:** A selection matrix is credible only when ratings remain traceable to evidence.
+- **Evidence available:** Bench estimates compare flooded-suction, self-priming and peristaltic concepts on power, expected prime-loss events and annual service time.
+- **Question:** Which concept leads under the stated use profile, and does the ranking survive a change in priorities?
+- **Model boundary:** The score normalizes three estimated criteria; missing safety, noise or cost criteria can reverse the recommendation.
 - **Project evidence:** P2: compare concepts against common criteria and justify the selected concept.
 - **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#selection).
 
 ### 8. Opportunity evidence
 
+- **System case:** Refrigerator / heat pump.
 - **Textbook support:** Chapter 3 · Opportunity Identification.
-- **Decision:** An opportunity is stronger when the need is frequent, consequential, widespread and supported by evidence.
+- **Decision:** Opportunity estimates should expose the observation base and uncertainty—not hide them in a composite score.
+- **Evidence available:** A one-week pilot logs door-open incidents in a small sample. Power and duration values are engineering estimates.
+- **Question:** What annual energy-waste range follows from the pilot, and is the evidence mature enough for concept work?
+- **Model boundary:** The extrapolation assumes the monitored week and rooms represent the wider population; behavior and compressor duty may differ.
 - **Project evidence:** P3: launch with an opportunity statement, stakeholder map and discovery backlog.
 - **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#opportunity).
 
 ### 9. Concept test
 
+- **System case:** Espresso machine.
 - **Textbook support:** Chapter 9 · Concept Testing.
-- **Decision:** A preference estimate without its sample size and uncertainty is not decision-ready evidence.
+- **Decision:** Preference is not decision-ready without sample uncertainty and evidence that users can complete the task.
+- **Evidence available:** The synthetic dataset records stated preference and whether each participant can start a drink without coaching.
+- **Question:** Does the new interface clear both the preference threshold and a 90% task-success gate?
+- **Model boundary:** A confidence interval cannot correct recruitment bias, novelty effects or unequal prototype fidelity.
 - **Project evidence:** P3: test an initial concept with the intended stakeholder segment and record the decision.
 - **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#concept-test).
 
 ### 10. Architecture and interaction
 
+- **System case:** Washing machine suspension.
 - **Textbook support:** Chapters 10–11 · Product Architecture and Industrial Design.
-- **Decision:** Architecture assigns functions to chunks; industrial design makes the resulting interaction legible to people.
+- **Decision:** Architecture assigns functions to chunks; industrial design makes service and interaction consequences visible.
+- **Evidence available:** Technicians need access to suspension wear parts; users need a legible balance-recovery interaction.
+- **Question:** Which functions should share a chunk, and which interfaces need an explicit owner?
+- **Model boundary:** The chunk map captures allocation and interfaces, not detailed geometry, vibration performance or control logic.
 - **Project evidence:** P3: define product chunks, interfaces, user touchpoints and subsystem budgets.
 - **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#architecture).
 
 ### 11. Robust parameter design
 
+- **System case:** Quadcopter.
 - **Textbook support:** Chapter 15 · Robust Design.
-- **Decision:** A robust nominal value leaves margin to both specification limits under process and environmental variation.
+- **Decision:** A robust nominal setting preserves performance after payload, gust and motor-to-motor variation are included.
+- **Evidence available:** Bench thrust measurements provide a mean and rotor-to-rotor standard deviation; gust load is a bounded estimate.
+- **Question:** Does the nominal motor–propeller choice retain three-sigma thrust margin?
+- **Model boundary:** The model assumes independent normal thrust variation and treats the gust as a vertical load; flight dynamics remain unmodeled.
 - **Project evidence:** P3: run a repeatable test, quantify variation and revise one design parameter.
 - **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#robust).
 
 ### 12. DfE and DFM scorecard
 
+- **System case:** CMU Buggy.
 - **Textbook support:** Chapters 12–13 · Design for Environment; Design for Manufacturing and Supply Chain.
-- **Decision:** Part, joint, material and process decisions couple assembly effort, material burden and recovery.
+- **Decision:** Part, joint and material decisions couple fabrication, inspection, repair and end-of-life separation.
+- **Evidence available:** Classroom time estimates compare common fasteners; material factors are relative screening values, not an LCA.
+- **Question:** Can the cover be fabricated quickly while preserving inspection access and material separation?
+- **Model boundary:** Assembly times and burden factors are teaching estimates; replace them with team trials, supplier data and an actual inventory.
 - **Project evidence:** P3: review material, part, joint, fabrication and recovery decisions with stated assumptions.
 - **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#dfx).
 
 ### 13. Economics and service model
 
+- **System case:** Autoinjector.
 - **Textbook support:** Chapters 17–18 · Service Design and Product Development Economics.
-- **Decision:** The contribution margin must pay for fixed development and the expected cost of service.
+- **Decision:** Contribution margin must pay for development and the expected cost of keeping a service promise.
+- **Evidence available:** The values are planning assumptions for tooling, assembly, internal transfer price and lost or damaged trainers.
+- **Question:** Does expected annual volume recover the fixed investment after service cost is included?
+- **Model boundary:** This simple break-even model omits cash timing, demand uncertainty and the clinical value of training outcomes.
 - **Project evidence:** P3: prepare a transparent unit-economics and service rationale for the selected design.
 - **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#economics).
 
 ### 14. Evidence-backed design review
 
+- **System case:** Data-center cooling system.
 - **Textbook support:** Chapters 2, 14 and 19 · Process, Prototyping and Project Management.
-- **Decision:** A review is a chain from stakeholder need to specification, prediction, measurement and recorded decision.
+- **Decision:** A review is a chain from requirement to prediction, measured uncertainty, risk and recorded decision.
+- **Evidence available:** A heat-balance model predicts outlet temperature; repeated sensor readings provide a mean and standard deviation.
+- **Question:** Does the upper confidence bound meet the requirement, and are model discrepancy and safety evidence review-ready?
+- **Model boundary:** The synthetic data address one operating point and one thermal requirement; they do not qualify a real facility design.
 - **Project evidence:** P3: demonstrate the integrated design and submit a traceable evidence package and retrospective.
 - **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#review).
 
@@ -278,6 +334,6 @@ Week 8 uses the refrigerator model with the heat-pump alternative retained. Othe
 - [CMU academic calendar](https://www.cmu.edu/hub/calendar/docs/2627-academic-calendar.pdf)
 - [CMU Spring Carnival](https://www.cmu.edu/engage/events/spring-carnival)
 - [CMU MechE curriculum](https://coursecatalog.web.cmu.edu/schools-colleges/collegeofengineering/departmentofmechanicalengineering/mechanical-engineering-bs/)
-- Course structure and system decisions: Chris McComb, companion textbook-planning discussion and systems-course update, November 13, 2026. Method-lab direction: Chris McComb, November 21, 2026.
+- Course structure and system decisions: Chris McComb, companion textbook-planning discussion and systems-course update, November 13, 2026. Method-lab direction: Chris McComb, November 21–22, 2026.
 
 The canonical schedule, project blocks, coverage tags and weekly teaching notes live in [site/course.js](site/course.js). Method metadata and working calculations live in [site/methods-data.js](site/methods-data.js). This file is generated with `node scripts/course-plan.mjs`; `npm test` checks it for drift. The course-plan page and lesson context read the same data.

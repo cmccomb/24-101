@@ -31,6 +31,8 @@ This sequence is the organizing structure for future systems, slides and assignm
 
 The Wednesday methods lab uses the same visual language as the systems lab: controls and evidence remain side by side, changes are visible without navigating away, current outputs use Carnegie Red, constraints use blue, and references use graphite. A method should not collapse into a worksheet whose result is hidden below the fold.
 
+Every case must name five things before presenting controls: the physical system, the situation, the evidence currently available, the decision to make and the model boundary. Inputs should be observable, measurable or explicitly labeled estimates. Do not invent a dimensionless composite score when a student can work with an interpretable physical or project quantity instead.
+
 ## Color roles
 
 | Role | Token | Use |

@@ -1,0 +1,31 @@
+# Adversarial review of the Wednesday methods
+
+Review date: 2026-11-22. The review asks whether each example supports a defensible project decision, exposes the origin of its inputs, responds visibly to every control and states what the calculation cannot establish.
+
+## Findings and response
+
+| Week | Method | Adversarial finding in the first implementation | Revision standard |
+| --- | --- | --- | --- |
+| 1 | Mission statement | A generic cart brief changed wording but did not name the first invalidating observation. | Laser-cutter registration case now produces a bounded mission, flags scope tensions and names the next evidence task. |
+| 2 | Need statements | One quotation and a binary bias flag did not support prioritization. | FDM observation cards now keep observation, need, frequency and consequence distinct. |
+| 3 | Purposeful prototype | Effect and noise were percentages without a physical response. | Bicycle-brake case uses stopping-distance effect, measured run-to-run variation and planned repeats. |
+| 4 | Critical-path plan | The network showed a critical branch but no promised date. | Elevator plan now compares earliest finish with the review deadline and exposes schedule margin. |
+| 5 | Target specifications | A hidden “challenge index” created false precision and fixed evidence counts never changed. | Robot-gripper targets now produce a transparent squeeze-force feasibility window from payload, friction, safety and damage limits. |
+| 6 | Concept combination | Generic cart fragments had weak functional coupling. | Hydraulic-press concepts cover pressure, return, frame and location, with named control and alignment interfaces. |
+| 7 | Weighted selection | Students could change weights while the underlying ratings remained fixed and invisible. | Pump concepts now display the energy, prime-loss and service estimates used to calculate every score. |
+| 8 | Opportunity evidence | A made-up “impact × confidence” score looked quantitative without a measurable unit. | Refrigerator case extrapolates observed incidents to kWh/year, displays a conservative lower bound and asks for more evidence when the sample is thin. |
+| 9 | Concept test | Preference uncertainty was useful, but preference alone could reward an unusable interface. | Espresso-interface test now requires both preference evidence and uncoached task success. |
+| 10 | Architecture and interaction | Generic module counts did not reveal a consequential interface decision. | Washer architecture now changes actual suspension, control and sensing chunks and reports service operations. |
+| 11 | Robust parameter design | The clearance example was mathematically sound but disconnected from the course systems. | Quadcopter case propagates rotor thrust variation to a three-sigma vertical-thrust margin. |
+| 12 | DfE and DFM | Relative burden factors could be mistaken for an environmental assessment. | Buggy inspection-cover case centers fabrication and brake access, labels recovery as screening potential and states that the factors are not an LCA. |
+| 13 | Economics and service | Generic unit economics lacked a credible service promise. | A non-drug autoinjector trainer case prices loss-and-damage service into contribution and break-even. |
+| 14 | Evidence-backed review | Sliders let a student declare a favorable measurement; repeat count did not affect the reported result. | Data-center case uses mean, standard deviation and repeat count to test the upper confidence bound, calibration, discrepancy and risk closure. |
+
+## Cross-cutting acceptance criteria
+
+1. The case names a physical system, a decision and the evidence currently available.
+2. Every adjustable input changes a displayed quantity, diagram or recommendation.
+3. Derived quantities use visible units and a calculation that can be independently recomputed.
+4. The recommendation changes when a stated requirement, gate or evidence threshold is crossed.
+5. Each case states a model boundary that prevents a student from treating the result as proof.
+6. The interactive example leaves behind a project artifact: a mission, need, test plan, schedule, specification, concept, selection, opportunity estimate, test result, architecture, robustness result, DfX screen, economic case or evidence chain.

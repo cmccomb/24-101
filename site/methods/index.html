@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>24-101 · Product development methods</title>
   <meta name="description" content="Fourteen live product-development methods supporting the three 24-101 projects.">
-  <link rel="stylesheet" href="../tokens.css?v=1.7.0">
-  <link rel="stylesheet" href="../style.css?v=1.7.0">
-  <link rel="stylesheet" href="./methods.css?v=1.7.0">
+  <link rel="stylesheet" href="../tokens.css?v=1.8.0">
+  <link rel="stylesheet" href="../style.css?v=1.8.0">
+  <link rel="stylesheet" href="./methods.css?v=1.8.0">
 </head>
 <body class="methods-lab">
   <a class="skip" href="#main">Skip to method</a>
@@ -27,12 +27,13 @@
       </header>
       <section class="method-workspace">
         <section class="method-controls" aria-labelledby="example-title">
-          <div class="method-section-heading"><div><p class="eyebrow">Working example</p><h2 id="example-title">Change the assumptions</h2></div><button id="reset" class="text-button">Reset example</button></div>
+          <div class="method-section-heading"><div><p id="method-system" class="eyebrow">System case</p><h2 id="example-title">Work the case</h2></div><button id="reset" class="text-button">Reset case</button></div>
           <p id="method-case" class="method-case"></p>
+          <dl class="case-file"><div><dt>Evidence available</dt><dd id="method-evidence"></dd></div><div><dt>Decision to make</dt><dd id="method-question"></dd></div></dl>
           <div id="method-inputs" class="method-inputs"></div>
         </section>
         <section class="method-output" aria-labelledby="output-title">
-          <p class="eyebrow">Live decision output</p><h2 id="output-title">What the method changes</h2>
+          <p class="eyebrow">Live analysis</p><h2 id="output-title">Decision evidence</h2>
           <div id="method-metrics" class="method-metrics"></div>
           <figure class="method-figure"><div id="method-visual" class="method-visual"></div><figcaption id="method-note"></figcaption></figure>
           <p id="method-decision" class="method-decision" aria-live="polite"></p>
@@ -41,12 +42,13 @@
       <section class="method-details">
         <div><p class="eyebrow">Use the method</p><h2>Three moves</h2><ol id="method-steps"></ol></div>
         <div><p class="eyebrow">Project output</p><h2>Leave evidence behind</h2><p id="method-deliverable"></p></div>
+        <div><p class="eyebrow">Model boundary</p><h2>Do not overclaim</h2><p id="method-limit"></p></div>
         <div><p class="eyebrow">Textbook spine</p><h2 id="method-chapter"></h2><p id="textbook-reference"></p></div>
       </section>
       <footer><span>Chris McComb · Carnegie Mellon University</span><span>Examples are synthetic and run locally in the browser.</span></footer>
     </main>
   </div>
   <div id="toast" role="status"></div>
-  <script type="module" src="./app.js?v=1.7.0"></script>
+  <script type="module" src="./app.js?v=1.8.0"></script>
 </body>
 </html>
