@@ -11,7 +11,7 @@ assert.deepEqual(systems.slice(0,2).map(s=>s.id),['laser','printer']);
 assert.deepEqual(projects.map(p=>weeks.filter(w=>w.project===p.id).length),[3,4,7]);
 assert.equal(weeks.find(w=>w.id==='buggy').meeting,'2027-04-12');assert.equal(weeks.find(w=>w.id==='autoinjector').week,13);
 assert.equal(weeks[0].meeting,null,'No university-wide make-up is asserted for the MLK closure');
-for(const w of weeks){assert.ok(w.demo&&w.design&&w.method&&w.deliverable&&w.transfer);assert.ok(w.deliverable.startsWith('P'+w.project+':'));assert.ok(w.coverage.every(k=>areas[k]));}
+for(const w of weeks){assert.ok(w.demo&&w.design&&w.method&&w.methodId&&w.methodChapter&&w.deliverable&&w.transfer);assert.ok(w.deliverable.startsWith('P'+w.project+':'));assert.ok(w.coverage.every(k=>areas[k]));}
 for(const area of Object.keys(areas))assert.ok(weeks.some(w=>w.coverage.includes(area)),area+' missing');
 // Re-resolve another Carnival week, preserving uniqueness and the fixed fabrication order.
 const alternate=resolveOrder(calendar.mondays,'2027-04-22');assert.equal(alternate[12],'buggy');assert.equal(alternate[11],'autoinjector');assert.deepEqual(alternate,candidateOrder);

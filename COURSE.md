@@ -1,8 +1,8 @@
 # 24-101 course plan
 
-14 instructional weeks. Projects run sequentially for 3, 4 and 7 weeks. Every Monday introduces a different mechanical system through a demonstration, calculation breakdown and design considerations. Wednesdays teach product design and development methods that directly support the active project. The textbook supplies a content spine rather than a chapter-by-chapter syllabus. Specific project topics remain open.
+14 instructional weeks. Projects run sequentially for 3, 4 and 7 weeks. Every Monday introduces a different mechanical system through a demonstration, calculation breakdown and design considerations. Wednesdays teach product design and development methods that directly support the active project. The adopted seventh edition of *Product Design and Development* supplies a content spine rather than a chapter-by-chapter syllabus. Specific project topics remain open.
 
-[Interactive systems](https://cmccomb.com/24-101/) · [Course plan and coverage](https://cmccomb.com/24-101/course/)
+[Interactive systems](https://cmccomb.com/24-101/) · [Interactive methods](https://cmccomb.com/24-101/methods/) · [Course plan and coverage](https://cmccomb.com/24-101/course/)
 
 ## Project sequence
 
@@ -18,20 +18,122 @@ Buggy is **Monday, April 12, 2027**, immediately before Carnival, April 15–17.
 
 | Week | Project | Monday system / session | Wednesday method / deliverable |
 | --- | --- | --- | --- |
-| 1 | 1 | [Laser cutter](https://cmccomb.com/24-101/#laser) · MLK closure; make-up date TBD | 2027-01-20: Process, project brief, users and team formation. P1: agree on the brief, users and team roles. |
-| 2 | 1 | [FDM 3D printer](https://cmccomb.com/24-101/#printer) · 2027-01-25 | 2027-01-27: Observation, needs and measurable specifications. P1: submit observed needs and a measurable specification. |
-| 3 | 1 | [Bicycle brake and wheel](https://cmccomb.com/24-101/#bicycle) · 2027-02-01 | 2027-02-03: Rapid prototyping, demonstration and retrospective. P1: demonstrate, test and reflect on the prototype. |
-| 4 | 2 | [Elevator](https://cmccomb.com/24-101/#elevator) · 2027-02-08 | 2027-02-10: Project planning, stakeholders and team charter. P2: launch with a charter, milestones and stakeholder map. |
-| 5 | 2 | [Robot arm and gripper](https://cmccomb.com/24-101/#robot) · 2027-02-15 | 2027-02-17: Customer needs and target specifications. P2: submit a needs-to-specifications trace. |
-| 6 | 2 | [Hydraulic press](https://cmccomb.com/24-101/#press) · 2027-02-22 | 2027-02-24: Concept generation and systematic selection. P2: compare alternatives and justify the selected concept. |
-| 7 | 2 | [Centrifugal pump and piping loop](https://cmccomb.com/24-101/#pump) · 2027-03-01 | 2027-03-03: Concept testing and prototype review. P2: present test evidence and a retrospective. |
-| 8 | 3 | [Refrigerator / heat pump](https://cmccomb.com/24-101/#refrigerator) · 2027-03-15 | 2027-03-17: Stakeholder research and agile planning. P3: launch with a research plan and iteration backlog. |
-| 9 | 3 | [Espresso machine](https://cmccomb.com/24-101/#espresso) · 2027-03-22 | 2027-03-24: Specifications, concepts and downselection. P3: baseline specifications and select an initial concept. |
-| 10 | 3 | [Washing machine suspension](https://cmccomb.com/24-101/#washer) · 2027-03-29 | 2027-03-31: Product architecture and industrial design. P3: define interfaces, user interaction and subsystem budgets. |
-| 11 | 3 | [Quadcopter](https://cmccomb.com/24-101/#quadcopter) · 2027-04-05 | 2027-04-07: Prototyping, testing, iteration and robust design. P3: run a test, assess variability and record a revision. |
-| 12 | 3 | [CMU Buggy](https://cmccomb.com/24-101/#buggy) · 2027-04-12 | 2027-04-14: Sustainability, manufacturing and supply chain. P3: review materials, fabrication and procurement. |
-| 13 | 3 | [Autoinjector](https://cmccomb.com/24-101/#autoinjector) · 2027-04-19 | 2027-04-21: Refinement, economics, service and intellectual property. P3: resolve test findings and prepare a cost/service rationale. |
-| 14 | 3 | [Data-center cooling system](https://cmccomb.com/24-101/#datacenter) · 2027-04-26 | 2027-04-28: Integration, demonstration, communication and retrospective. P3: demonstrate the integrated design and submit the evidence. |
+| 1 | 1 | [Laser cutter](https://cmccomb.com/24-101/#laser) · MLK closure; make-up date TBD | 2027-01-20: [Mission statement](https://cmccomb.com/24-101/methods/#mission) · Chapter 4 · Product Planning. P1: agree on a mission statement, primary user, scope and team roles. |
+| 2 | 1 | [FDM 3D printer](https://cmccomb.com/24-101/#printer) · 2027-01-25 | 2027-01-27: [Need statements](https://cmccomb.com/24-101/methods/#needs) · Chapter 5 · Identifying Customer Needs. P1: submit observed evidence, three need statements and one priority. |
+| 3 | 1 | [Bicycle brake and wheel](https://cmccomb.com/24-101/#bicycle) · 2027-02-01 | 2027-02-03: [Purposeful prototype](https://cmccomb.com/24-101/methods/#prototype) · Chapter 14 · Prototyping. P1: demonstrate a prototype, report one measured comparison and reflect on the result. |
+| 4 | 2 | [Elevator](https://cmccomb.com/24-101/#elevator) · 2027-02-08 | 2027-02-10: [Critical-path plan](https://cmccomb.com/24-101/methods/#critical-path) · Chapter 19 · Project Management. P2: launch with task owners, dependencies, milestones and a team charter. |
+| 5 | 2 | [Robot arm and gripper](https://cmccomb.com/24-101/#robot) · 2027-02-15 | 2027-02-17: [Target specifications](https://cmccomb.com/24-101/methods/#specifications) · Chapter 6 · Product Specifications. P2: submit a needs-to-metrics trace with target and marginal values. |
+| 6 | 2 | [Hydraulic press](https://cmccomb.com/24-101/#press) · 2027-02-22 | 2027-02-24: [Concept combination table](https://cmccomb.com/24-101/methods/#combination) · Chapter 7 · Concept Generation. P2: generate at least three complete concepts from a function-based combination table. |
+| 7 | 2 | [Centrifugal pump and piping loop](https://cmccomb.com/24-101/#pump) · 2027-03-01 | 2027-03-03: [Weighted concept selection](https://cmccomb.com/24-101/methods/#selection) · Chapter 8 · Concept Selection. P2: compare concepts against common criteria and justify the selected concept. |
+| 8 | 3 | [Refrigerator / heat pump](https://cmccomb.com/24-101/#refrigerator) · 2027-03-15 | 2027-03-17: [Opportunity evidence](https://cmccomb.com/24-101/methods/#opportunity) · Chapter 3 · Opportunity Identification. P3: launch with an opportunity statement, stakeholder map and discovery backlog. |
+| 9 | 3 | [Espresso machine](https://cmccomb.com/24-101/#espresso) · 2027-03-22 | 2027-03-24: [Concept test](https://cmccomb.com/24-101/methods/#concept-test) · Chapter 9 · Concept Testing. P3: test an initial concept with the intended stakeholder segment and record the decision. |
+| 10 | 3 | [Washing machine suspension](https://cmccomb.com/24-101/#washer) · 2027-03-29 | 2027-03-31: [Architecture and interaction](https://cmccomb.com/24-101/methods/#architecture) · Chapters 10–11 · Product Architecture and Industrial Design. P3: define product chunks, interfaces, user touchpoints and subsystem budgets. |
+| 11 | 3 | [Quadcopter](https://cmccomb.com/24-101/#quadcopter) · 2027-04-05 | 2027-04-07: [Robust parameter design](https://cmccomb.com/24-101/methods/#robust) · Chapter 15 · Robust Design. P3: run a repeatable test, quantify variation and revise one design parameter. |
+| 12 | 3 | [CMU Buggy](https://cmccomb.com/24-101/#buggy) · 2027-04-12 | 2027-04-14: [DfE and DFM scorecard](https://cmccomb.com/24-101/methods/#dfx) · Chapters 12–13 · Design for Environment; Design for Manufacturing and Supply Chain. P3: review material, part, joint, fabrication and recovery decisions with stated assumptions. |
+| 13 | 3 | [Autoinjector](https://cmccomb.com/24-101/#autoinjector) · 2027-04-19 | 2027-04-21: [Economics and service model](https://cmccomb.com/24-101/methods/#economics) · Chapters 17–18 · Service Design and Product Development Economics. P3: prepare a transparent unit-economics and service rationale for the selected design. |
+| 14 | 3 | [Data-center cooling system](https://cmccomb.com/24-101/#datacenter) · 2027-04-26 | 2027-04-28: [Evidence-backed design review](https://cmccomb.com/24-101/methods/#review) · Chapters 2, 14 and 19 · Process, Prototyping and Project Management. P3: demonstrate the integrated design and submit a traceable evidence package and retrospective. |
+
+## Wednesday methods and working examples
+
+The method lab uses one synthetic campus prototype-cart thread so students can change an assumption and see the decision output immediately. The examples are original course material; they are not copied textbook exhibits, real user research, supplier quotes or life-cycle inventory data.
+
+### 1. Mission statement
+
+- **Textbook support:** Chapter 4 · Product Planning.
+- **Decision:** A useful brief names the user, value, boundary and evidence of success.
+- **Project evidence:** P1: agree on a mission statement, primary user, scope and team roles.
+- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#mission).
+
+### 2. Need statements
+
+- **Textbook support:** Chapter 5 · Identifying Customer Needs.
+- **Decision:** Preserve what the user is trying to accomplish; do not hide a solution inside the need.
+- **Project evidence:** P1: submit observed evidence, three need statements and one priority.
+- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#needs).
+
+### 3. Purposeful prototype
+
+- **Textbook support:** Chapter 14 · Prototyping.
+- **Decision:** Prototype resolution should be just sufficient to answer a named question.
+- **Project evidence:** P1: demonstrate a prototype, report one measured comparison and reflect on the result.
+- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#prototype).
+
+### 4. Critical-path plan
+
+- **Textbook support:** Chapter 19 · Project Management.
+- **Decision:** The longest dependent path—not the longest individual task—sets the earliest finish.
+- **Project evidence:** P2: launch with task owners, dependencies, milestones and a team charter.
+- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#critical-path).
+
+### 5. Target specifications
+
+- **Textbook support:** Chapter 6 · Product Specifications.
+- **Decision:** A specification needs a metric, units, a target and a test—not an adjective.
+- **Project evidence:** P2: submit a needs-to-metrics trace with target and marginal values.
+- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#specifications).
+
+### 6. Concept combination table
+
+- **Textbook support:** Chapter 7 · Concept Generation.
+- **Decision:** Separate the problem into subfunctions, then deliberately recombine solution fragments.
+- **Project evidence:** P2: generate at least three complete concepts from a function-based combination table.
+- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#combination).
+
+### 7. Weighted concept selection
+
+- **Textbook support:** Chapter 8 · Concept Selection.
+- **Decision:** A selection matrix structures judgment; sensitivity reveals when the decision is fragile.
+- **Project evidence:** P2: compare concepts against common criteria and justify the selected concept.
+- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#selection).
+
+### 8. Opportunity evidence
+
+- **Textbook support:** Chapter 3 · Opportunity Identification.
+- **Decision:** An opportunity is stronger when the need is frequent, consequential, widespread and supported by evidence.
+- **Project evidence:** P3: launch with an opportunity statement, stakeholder map and discovery backlog.
+- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#opportunity).
+
+### 9. Concept test
+
+- **Textbook support:** Chapter 9 · Concept Testing.
+- **Decision:** A preference estimate without its sample size and uncertainty is not decision-ready evidence.
+- **Project evidence:** P3: test an initial concept with the intended stakeholder segment and record the decision.
+- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#concept-test).
+
+### 10. Architecture and interaction
+
+- **Textbook support:** Chapters 10–11 · Product Architecture and Industrial Design.
+- **Decision:** Architecture assigns functions to chunks; industrial design makes the resulting interaction legible to people.
+- **Project evidence:** P3: define product chunks, interfaces, user touchpoints and subsystem budgets.
+- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#architecture).
+
+### 11. Robust parameter design
+
+- **Textbook support:** Chapter 15 · Robust Design.
+- **Decision:** A robust nominal value leaves margin to both specification limits under process and environmental variation.
+- **Project evidence:** P3: run a repeatable test, quantify variation and revise one design parameter.
+- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#robust).
+
+### 12. DfE and DFM scorecard
+
+- **Textbook support:** Chapters 12–13 · Design for Environment; Design for Manufacturing and Supply Chain.
+- **Decision:** Part, joint, material and process decisions couple assembly effort, material burden and recovery.
+- **Project evidence:** P3: review material, part, joint, fabrication and recovery decisions with stated assumptions.
+- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#dfx).
+
+### 13. Economics and service model
+
+- **Textbook support:** Chapters 17–18 · Service Design and Product Development Economics.
+- **Decision:** The contribution margin must pay for fixed development and the expected cost of service.
+- **Project evidence:** P3: prepare a transparent unit-economics and service rationale for the selected design.
+- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#economics).
+
+### 14. Evidence-backed design review
+
+- **Textbook support:** Chapters 2, 14 and 19 · Process, Prototyping and Project Management.
+- **Decision:** A review is a chain from stakeholder need to specification, prediction, measurement and recorded decision.
+- **Project evidence:** P3: demonstrate the integrated design and submit a traceable evidence package and retrospective.
+- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#review).
 
 ## Monday demonstrations, calculations and design
 
@@ -172,9 +274,10 @@ Week 8 uses the refrigerator model with the heat-pump alternative retained. Othe
 
 ## Sources and maintenance
 
+- [Product Design and Development, 7th edition](https://www.mheducation.com/highered/product/Product-Design-and-Development-7-Ulrich.html) by Karl T. Ulrich, Steven D. Eppinger and Maria C. Yang; ISBN 9781260043655.
 - [CMU academic calendar](https://www.cmu.edu/hub/calendar/docs/2627-academic-calendar.pdf)
 - [CMU Spring Carnival](https://www.cmu.edu/engage/events/spring-carnival)
 - [CMU MechE curriculum](https://coursecatalog.web.cmu.edu/schools-colleges/collegeofengineering/departmentofmechanicalengineering/mechanical-engineering-bs/)
-- Course structure and system decisions: Chris McComb, companion textbook-planning discussion and systems-course update, November 13, 2026.
+- Course structure and system decisions: Chris McComb, companion textbook-planning discussion and systems-course update, November 13, 2026. Method-lab direction: Chris McComb, November 21, 2026.
 
-The canonical schedule, project blocks, coverage tags and weekly teaching notes live in [site/course.js](site/course.js). This file is generated with `node scripts/course-plan.mjs`; `npm test` checks it for drift. The course-plan page and lesson context read the same data.
+The canonical schedule, project blocks, coverage tags and weekly teaching notes live in [site/course.js](site/course.js). Method metadata and working calculations live in [site/methods-data.js](site/methods-data.js). This file is generated with `node scripts/course-plan.mjs`; `npm test` checks it for drift. The course-plan page and lesson context read the same data.

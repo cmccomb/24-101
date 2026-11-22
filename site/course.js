@@ -1,3 +1,5 @@
+import {methods} from './methods-data.js?v=1.7.0';
+
 // The candidate order is stable; a term calendar resolves the Carnival swap.
 export const candidateOrder=['laser','printer','bicycle','elevator','robot','press','pump','refrigerator','espresso','washer','quadcopter','autoinjector','buggy','datacenter'];
 export const projects=[
@@ -33,25 +35,9 @@ const sessions={
  buggy:['CMU Buggy',['dynamics','solids','fluids','modeling','human'],'Compare coast-down predictions with a small cart or recorded freeroll data.','Account for gravitational energy, rolling loss and aerodynamic drag; consider braking, visibility, driver fit and structure.','Evaluate materials, fabrication and sustainability before final build.'],
  datacenter:['Data-center cooling system',['thermo','heat','fluids','sensing','controls','modeling'],'Measure air temperatures across a heated box at several fan settings.','Calculate air heat balance and fan-power scaling; consider hot spots, recirculation, sensing and facility energy.','Explain an integrated tradeoff with measured evidence.']
 };
-const methods=[
- ['Process, project brief, users and team formation','P1: agree on the brief, users and team roles.'],
- ['Observation, needs and measurable specifications','P1: submit observed needs and a measurable specification.'],
- ['Rapid prototyping, demonstration and retrospective','P1: demonstrate, test and reflect on the prototype.'],
- ['Project planning, stakeholders and team charter','P2: launch with a charter, milestones and stakeholder map.'],
- ['Customer needs and target specifications','P2: submit a needs-to-specifications trace.'],
- ['Concept generation and systematic selection','P2: compare alternatives and justify the selected concept.'],
- ['Concept testing and prototype review','P2: present test evidence and a retrospective.'],
- ['Stakeholder research and agile planning','P3: launch with a research plan and iteration backlog.'],
- ['Specifications, concepts and downselection','P3: baseline specifications and select an initial concept.'],
- ['Product architecture and industrial design','P3: define interfaces, user interaction and subsystem budgets.'],
- ['Prototyping, testing, iteration and robust design','P3: run a test, assess variability and record a revision.'],
- ['Sustainability, manufacturing and supply chain','P3: review materials, fabrication and procurement.'],
- ['Refinement, economics, service and intellectual property','P3: resolve test findings and prepare a cost/service rationale.'],
- ['Integration, demonstration, communication and retrospective','P3: demonstrate the integrated design and submit the evidence.']
-];
 export const weeks=resolveOrder(calendar.mondays,calendar.carnival).map((id,i)=>{
- const [title,coverage,demo,design,transfer]=sessions[id],monday=calendar.mondays[i],wed=new Date(monday+'T12:00:00Z');wed.setUTCDate(wed.getUTCDate()+2);
- return {week:i+1,id,title,coverage,demo,design,transfer,monday,meeting:Object.hasOwn(calendar.makeups,monday)?calendar.makeups[monday]:monday,wednesday:wed.toISOString().slice(0,10),method:methods[i][0],deliverable:methods[i][1],project:projects.find(p=>i+1>=p.start&&i+1<=p.end).id};
+ const [title,coverage,demo,design,transfer]=sessions[id],method=methods[i],monday=calendar.mondays[i],wed=new Date(monday+'T12:00:00Z');wed.setUTCDate(wed.getUTCDate()+2);
+ return {week:i+1,id,title,coverage,demo,design,transfer,monday,meeting:Object.hasOwn(calendar.makeups,monday)?calendar.makeups[monday]:monday,wednesday:wed.toISOString().slice(0,10),methodId:method.id,method:method.title,methodChapter:method.chapter,deliverable:method.deliverable,project:projects.find(p=>i+1>=p.start&&i+1<=p.end).id};
 });
 export const weekFor=id=>weeks.find(w=>w.id===id);
 export const dateLabel=date=>new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(date+'T12:00:00Z'));

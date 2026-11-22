@@ -29,8 +29,10 @@ jobs:
           node --check site/models.js
           node --check site/physics-models.js
           node --check site/course.js
+          node --check site/methods-data.js
           node --check site/core-systems.js
           node --check site/course/plan.js
+          node --check site/methods/app.js
           node --check site/systems.js
           node --check site/engineering.js
           node --check site/fabrication.js
@@ -38,6 +40,7 @@ jobs:
           node --check site/fabrication-worker.js
           node --check site/design/guide.js
           test -s site/index.html
+          test -s site/methods/index.html
           test -s site/tokens.css
           test -s site/vendor/three.module.js
 

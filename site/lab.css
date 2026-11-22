@@ -193,6 +193,7 @@
 @media (max-width: 650px) {
   .lab .site-header { padding: 6px 12px; }
   .lab .course-title span { display: none; }
+  .lab .header-links a:last-child { display: none; }
   .lab .header-links .text-button { max-width: none; }
   .lab main { padding: 10px 12px 0; }
   .lab .lesson-heading { margin-bottom: 8px; }

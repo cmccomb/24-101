@@ -20,6 +20,17 @@ The visual character follows Chris McComb's teaching and research presentations:
 
 This sequence is the organizing structure for future systems, slides and assignments.
 
+## Method grammar
+
+1. **Decision:** name the project decision the method must support.
+2. **Evidence:** distinguish observations, assumptions, estimates and measurements.
+3. **Operation:** show how the method transforms the evidence without hiding the arithmetic or judgment.
+4. **Sensitivity:** change one assumption and expose whether the recommendation changes.
+5. **Output:** leave a traceable artifact for the active project.
+6. **Limitation:** state what the example does not establish.
+
+The Wednesday methods lab uses the same visual language as the systems lab: controls and evidence remain side by side, changes are visible without navigating away, current outputs use Carnegie Red, constraints use blue, and references use graphite. A method should not collapse into a worksheet whose result is hidden below the fold.
+
 ## Color roles
 
 | Role | Token | Use |

@@ -1,8 +1,16 @@
-# 24-101 · MechE Systems Lab
+# 24-101 · MechE Systems + Methods Lab
 
-[Open the lab](https://cmccomb.com/24-101/) · [Course plan](https://cmccomb.com/24-101/course/) · [Shared system list](COURSE.md) · [Physics model review](PHYSICS_REVIEW.md) · [Design reference](https://cmccomb.com/24-101/design/) · [Design specification](DESIGN.md) · [CMU 24-101](https://www.meche.engineering.cmu.edu/education/courses/24-101.html)
+[Open the systems lab](https://cmccomb.com/24-101/) · [Open the methods lab](https://cmccomb.com/24-101/methods/) · [Course plan](https://cmccomb.com/24-101/course/) · [Shared course list](COURSE.md) · [Physics model review](PHYSICS_REVIEW.md) · [Design reference](https://cmccomb.com/24-101/design/) · [Design specification](DESIGN.md) · [CMU 24-101](https://www.meche.engineering.cmu.edu/education/courses/24-101.html)
 
-Fourteen weekly mechanical systems introduce the breadth of CMU MechE through demonstrations, calculation breakdowns and design considerations. Laser cutting comes first, then FDM printing. Wednesday design methods directly support three sequential projects lasting 3, 4 and 7 weeks. [The course plan](COURSE.md) records each system, project deliverable and core-area connection. Prior examples remain available under Further systems.
+Fourteen weekly mechanical systems introduce the breadth of CMU MechE through demonstrations, calculation breakdowns and design considerations. Laser cutting comes first, then FDM printing. Fourteen Wednesday product-development methods directly support three sequential projects lasting 3, 4 and 7 weeks. [The course plan](COURSE.md) records each system, method, project deliverable and core-area connection. Prior physics examples remain available under Further systems.
+
+## Practice a product-development method
+
+The methods lab turns the adopted seventh edition of *Product Design and Development* by Karl T. Ulrich, Steven Eppinger and Maria C. Yang into a project-facing sequence. It is a content spine, not a chapter-by-chapter march through the book.
+
+Each method uses a synthetic campus prototype-cart thread. Students change an assumption on the left and immediately see the decision output on the right. The fourteen methods are mission statement, customer needs, purposeful prototyping, critical-path planning, target specifications, concept combination, weighted selection, opportunity evidence, concept testing, product architecture and interaction, robust parameter design, design for environment/manufacturing, economics and service, and an evidence-backed design review.
+
+The 58 controls change the visible diagram, calculation or recommendation. Examples include a live critical path, a weighted selection ranking, a Wilson interval for a concept test, process-variation yield, assembly and recovery indices, break-even volume, and a need-to-test evidence chain. Shared links preserve non-default assumptions in the URL. All examples run in the browser; they are original course material, not copied textbook exhibits or real user, supplier or life-cycle data.
 
 ## Explore
 
@@ -61,6 +69,8 @@ GitHub Pages deploys the `site/` directory after every push to `main`, following
 | --- | --- |
 | `site/course.js` | Canonical 14-week schedule, 3/4/7 project blocks, teaching notes, coverage and Carnival swap |
 | `site/course/` | Public course plan and core-area coverage map |
+| `site/methods-data.js` | Canonical 14-method sequence, textbook mapping, controls and decision calculations |
+| `site/methods/` | Responsive working examples for the Wednesday methods |
 | `site/core-systems.js` | Brakes, elevator, robot, hydraulic press, pump, washer, quadcopter and autoinjector calculations; retained excavator model |
 | `site/systems.js` | Parameters, SI conversions, calculation models, assumptions, prompts and sources |
 | `site/engineering.js` | Lesson claims, boundaries, conservation accounts, requirements and model-applicability checks |
@@ -77,6 +87,7 @@ GitHub Pages deploys the `site/` directory after every push to `main`, following
 | `tests/physics.test.mjs` | Parameter bounds, conservation, scaling and numerical convergence checks |
 | `tests/engineering.test.mjs` | Conservation accounts, requirement equality and feasibility, input roles and applicability |
 | `tests/design.test.mjs` | Identity, contrast and asset-version checks |
+| `tests/methods.test.mjs` | Fourteen-method mapping, all 58 visible control effects and independent decision checks |
 | `tests/visual-models.test.mjs` | 126 animated scene configurations, physical directions, liquid conservation, attached springs, fixed brew flow and common-clock Buggy dynamics |
 | `tests/fabrication.test.mjs` | Parser modes, units, extrusion, curves, envelopes, material comparisons and timing |
 

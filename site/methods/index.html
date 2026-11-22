@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>24-101 · Product development methods</title>
+  <meta name="description" content="Fourteen live product-development methods supporting the three 24-101 projects.">
+  <link rel="stylesheet" href="../tokens.css?v=1.7.0">
+  <link rel="stylesheet" href="../style.css?v=1.7.0">
+  <link rel="stylesheet" href="./methods.css?v=1.7.0">
+</head>
+<body class="methods-lab">
+  <a class="skip" href="#main">Skip to method</a>
+  <header class="site-header">
+    <a class="course-title" href="../"><strong>24-101</strong><span>Fundamentals of Mechanical Engineering</span></a>
+    <div class="header-links"><a href="../">Monday systems</a><a href="../course/">Course plan</a><button id="share" class="text-button">Link to this example</button><a href="https://github.com/cmccomb/24-101">Source</a></div>
+  </header>
+  <div class="page methods-page">
+    <aside class="sidebar" aria-label="Design methods"><h2>Wednesday methods</h2><nav id="method-list"></nav></aside>
+    <main id="main">
+      <header class="method-heading">
+        <label class="method-picker">Method <select id="method-select"></select></label>
+        <p id="method-context" class="course-context"></p>
+        <p class="system-name"><span id="method-number">01</span><span id="method-short">Bound the project</span></p>
+        <h1 id="method-title">Mission statement</h1>
+        <p id="method-claim" class="method-claim"></p>
+      </header>
+      <section class="method-workspace">
+        <section class="method-controls" aria-labelledby="example-title">
+          <div class="method-section-heading"><div><p class="eyebrow">Working example</p><h2 id="example-title">Change the assumptions</h2></div><button id="reset" class="text-button">Reset example</button></div>
+          <p id="method-case" class="method-case"></p>
+          <div id="method-inputs" class="method-inputs"></div>
+        </section>
+        <section class="method-output" aria-labelledby="output-title">
+          <p class="eyebrow">Live decision output</p><h2 id="output-title">What the method changes</h2>
+          <div id="method-metrics" class="method-metrics"></div>
+          <figure class="method-figure"><div id="method-visual" class="method-visual"></div><figcaption id="method-note"></figcaption></figure>
+          <p id="method-decision" class="method-decision" aria-live="polite"></p>
+        </section>
+      </section>
+      <section class="method-details">
+        <div><p class="eyebrow">Use the method</p><h2>Three moves</h2><ol id="method-steps"></ol></div>
+        <div><p class="eyebrow">Project output</p><h2>Leave evidence behind</h2><p id="method-deliverable"></p></div>
+        <div><p class="eyebrow">Textbook spine</p><h2 id="method-chapter"></h2><p id="textbook-reference"></p></div>
+      </section>
+      <footer><span>Chris McComb · Carnegie Mellon University</span><span>Examples are synthetic and run locally in the browser.</span></footer>
+    </main>
+  </div>
+  <div id="toast" role="status"></div>
+  <script type="module" src="./app.js?v=1.7.0"></script>
+</body>
+</html>
