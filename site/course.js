@@ -1,4 +1,4 @@
-import {methods} from './methods-data.js?v=1.8.0';
+import {methods} from './methods-data.js?v=1.9.0';
 
 // The candidate order is stable; a term calendar resolves the Carnival swap.
 export const candidateOrder=['laser','printer','bicycle','elevator','robot','press','pump','refrigerator','espresso','washer','quadcopter','autoinjector','buggy','datacenter'];

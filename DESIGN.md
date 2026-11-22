@@ -33,6 +33,8 @@ The Wednesday methods lab uses the same visual language as the systems lab: cont
 
 Every case must name five things before presenting controls: the physical system, the situation, the evidence currently available, the decision to make and the model boundary. Inputs should be observable, measurable or explicitly labeled estimates. Do not invent a dimensionless composite score when a student can work with an interpretable physical or project quantity instead.
 
+Prefer a named method that leaves behind an inspectable artifact: worksheet, matrix, diagram, simulation or verification record. “Planning,” “ideation” and “review” are themes, not interaction designs. When qualitative work receives approximate feedback, expose the lookup table or scoring basis and label the result as heuristic rather than correct.
+
 ## Color roles
 
 | Role | Token | Use |

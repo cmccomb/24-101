@@ -2,7 +2,28 @@
 
 Review date: 2026-11-22. The review asks whether each example supports a defensible project decision, exposes the origin of its inputs, responds visibly to every control and states what the calculation cannot establish.
 
-## Findings and response
+## Second adversarial finding
+
+System-specific cases were still not concrete enough. A contextualized “mission statement,” “need statement” or “architecture discussion” remained a category of work rather than a method a student could execute and reuse. The second revision therefore requires every week to produce a named artifact with a calculation or assessment.
+
+| Week | Concrete method | Inspectable result |
+| --- | --- | --- |
+| 1 | Opportunity sizing worksheet | Annual hours and sheet area compared with an evidence gate |
+| 2 | Affinity diagram | Card assignments, theme coverage and explicitly approximate cluster fit |
+| 3 | House of Quality (QFD) | 1–3–9 relationship matrix, technical priorities and roof conflict |
+| 4 | Critical Path Method | Earliest finish, critical branch and deadline margin |
+| 5 | Design by analogy | Source–principle chain, heuristic fit, novelty and functional coverage |
+| 6 | Morphological chart | Complete concept combination and interface flags |
+| 7 | Pugh matrix | Evidence-derived +/0/− ratings, weighted total and sensitivity |
+| 8 | FMEA | Initial and residual RPN with a named mitigation |
+| 9 | Confidence-interval concept test | Wilson preference interval and task-success gate |
+| 10 | Design Structure Matrix | Chunk–chunk interface matrix and coupling density |
+| 11 | Monte Carlo robustness assessment | Reproducible simulated yield and three-sigma margin |
+| 12 | Design-for-assembly worksheet | Part-count efficiency, assembly time and service access |
+| 13 | Break-even analysis | Service-adjusted contribution and break-even volume |
+| 14 | Requirements verification matrix | Student-t confidence bound and five-link evidence chain |
+
+## First adversarial pass (superseded by the concrete-method revision)
 
 | Week | Method | Adversarial finding in the first implementation | Revision standard |
 | --- | --- | --- | --- |

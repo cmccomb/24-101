@@ -8,9 +8,9 @@ Fourteen weekly mechanical systems introduce the breadth of CMU MechE through de
 
 The methods lab turns the adopted seventh edition of *Product Design and Development* by Karl T. Ulrich, Steven Eppinger and Maria C. Yang into a project-facing sequence. It is a content spine, not a chapter-by-chapter march through the book.
 
-Each method now uses a case tied to that week’s mechanical system. Students receive a situation, evidence packet, decision question and model boundary before changing an input. The fourteen cases move from a laser-cutter mission and FDM user evidence through gripper specifications, pump selection, refrigerator opportunity evidence, quadcopter robustness, Buggy DfX and a data-center thermal review.
+Each method now uses a named, reusable tool tied to that week’s mechanical system. Students receive a situation, evidence packet, decision question and model boundary, then complete or perturb a visible calculation or assessment. The sequence includes opportunity sizing, affinity clustering, a House of Quality, CPM, design-by-analogy feedback, a morphological chart, a Pugh matrix, FMEA, a confidence-interval concept test, a DSM, Monte Carlo robustness, DFA, break-even analysis and a requirements verification matrix.
 
-The 66 controls change the visible diagram, calculation or recommendation. Examples include an elevator deadline margin, a gripper force-feasibility window, evidence-derived pump rankings, a refrigerator energy extrapolation with uncertainty, a dual-gate concept test, three-sigma quadcopter thrust margin and a thermal-review confidence bound. Shared links preserve non-default assumptions in the URL. All examples run in the browser; they are original course material, not copied textbook exhibits or real user, supplier or life-cycle data.
+The 68 controls change the visible diagram, calculation or recommendation. Examples include approximate affinity-cluster fit, weighted QFD priorities, analogy fit and novelty feedback, evidence-derived Pugh ratings, residual FMEA RPN, DSM coupling density, fixed-seed Monte Carlo yield, DFA part-count efficiency and a Student-t thermal confidence bound. Shared links preserve non-default assumptions in the URL. All examples run in the browser; they are original course material, not copied textbook exhibits or real user, supplier or life-cycle data.
 
 ## Explore
 
@@ -88,7 +88,7 @@ GitHub Pages deploys the `site/` directory after every push to `main`, following
 | `tests/physics.test.mjs` | Parameter bounds, conservation, scaling and numerical convergence checks |
 | `tests/engineering.test.mjs` | Conservation accounts, requirement equality and feasibility, input roles and applicability |
 | `tests/design.test.mjs` | Identity, contrast and asset-version checks |
-| `tests/methods.test.mjs` | Fourteen-method mapping, all 66 visible control effects and independent decision checks |
+| `tests/methods.test.mjs` | Fourteen-method mapping, all 68 visible control effects and independent decision checks |
 | `tests/visual-models.test.mjs` | 126 animated scene configurations, physical directions, liquid conservation, attached springs, fixed brew flow and common-clock Buggy dynamics |
 | `tests/fabrication.test.mjs` | Parser modes, units, extrusion, curves, envelopes, material comparisons and timing |
 

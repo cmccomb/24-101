@@ -1,9 +1,9 @@
-import {buildPhysicsModel} from './physics-models.js?v=1.8.0';
+import {buildPhysicsModel} from './physics-models.js?v=1.9.0';
 import * as T from './vendor/three.module.js';
 import {OrbitControls} from './vendor/OrbitControls.js';
-import {allSystems as systems} from './systems.js?v=1.8.0';
-import {modelColors as C} from './theme.js?v=1.8.0';
-import {jobTimeline, laserMaterials, jobSystem} from './fabrication.js?v=1.8.0';
+import {allSystems as systems} from './systems.js?v=1.9.0';
+import {modelColors as C} from './theme.js?v=1.9.0';
+import {jobTimeline, laserMaterials, jobSystem} from './fabrication.js?v=1.9.0';
 export function createViewer(host,onFailure,onJobProgress=()=>{}){
  let renderer;try{renderer=new T.WebGLRenderer({antialias:true,alpha:true});}catch(e){onFailure(e);return null;}
  renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setClearColor(C.background,1);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.outputColorSpace=T.SRGBColorSpace;
