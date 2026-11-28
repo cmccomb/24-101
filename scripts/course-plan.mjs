@@ -3,7 +3,7 @@ import {weeks,projects,areas,calendar,candidateOrder} from '../site/course.js';
 import {methods,textbook} from '../site/methods-data.js';
 
 const projectSequence=projects.map(project=>`- **Project ${project.id}, weeks ${project.start}–${project.end}: ${project.title}.** ${project.outcome}`).join('\n');
-const schedule=weeks.map(week=>`| ${week.week} | ${week.project} | [${week.title}](https://cmccomb.com/24-101/#${week.id}) · ${week.meeting||'MLK closure; make-up date TBD'} | ${week.wednesday}: [${week.method}](https://cmccomb.com/24-101/methods/#${week.methodId}) · ${week.methodChapter}. ${week.deliverable} |`).join('\n');
+const schedule=weeks.map(week=>`| ${week.week} | ${week.project} | [${week.title}](https://cmccomb.com/24-101/week${week.week}/science/) · ${week.meeting||'Make-up TBD'}${week.meeting&&week.meeting!==week.monday?' (combined meeting)':''} | ${week.wednesday}: [${week.method}](https://cmccomb.com/24-101/week${week.week}/design/) · ${week.methodChapter}. ${week.deliverable} |`).join('\n');
 const methodCases=methods.map((method,index)=>`### ${index+1}. ${method.title}
 
 - **System case:** ${method.system}.
@@ -27,7 +27,7 @@ const candidates=candidateOrder.map((id,index)=>`${index+1}. ${weeks.find(week=>
 
 const plan=`# 24-101 course plan
 
-14 instructional weeks. Projects run sequentially for 3, 4 and 7 weeks. Every Monday introduces a different mechanical system through a demonstration, calculation breakdown and design considerations. Wednesdays teach product design and development methods that directly support the active project. The adopted seventh edition of *Product Design and Development* supplies a content spine rather than a chapter-by-chapter syllabus. Specific project topics remain open.
+14 instructional weeks. Projects run sequentially for 3, 4 and 7 weeks. Engineering science meetings introduce mechanical systems through demonstrations, calculations and design considerations. Wednesdays teach product design and development methods that directly support the active project. The adopted seventh edition of *Product Design and Development* supplies a content spine rather than a chapter-by-chapter syllabus. Specific project topics remain open.
 
 [Interactive systems](https://cmccomb.com/24-101/) · [Interactive methods](https://cmccomb.com/24-101/methods/) · [Course plan and coverage](https://cmccomb.com/24-101/course/)
 

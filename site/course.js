@@ -10,7 +10,7 @@ export const projects=[
 export const areas={manufacturing:'Manufacturing and materials',solids:'Statics and solids',mechanisms:'Mechanisms',thermo:'Thermodynamics',heat:'Heat transfer',fluids:'Fluids',dynamics:'Dynamics and vibration',sensing:'Sensing and actuation',controls:'Controls',modeling:'Numerical or experimental modeling',human:'Human-centered product design'};
 export const calendar={term:'Spring 2027',carnival:'2027-04-15',source:'https://www.cmu.edu/hub/calendar/docs/2627-academic-calendar.pdf',carnivalSource:'https://www.cmu.edu/engage/events/spring-carnival',
  mondays:['2027-01-18','2027-01-25','2027-02-01','2027-02-08','2027-02-15','2027-02-22','2027-03-01','2027-03-15','2027-03-22','2027-03-29','2027-04-05','2027-04-12','2027-04-19','2027-04-26'],
- makeups:{'2027-01-18':null},note:'Classes begin Tuesday, January 19. Monday, January 18 is the MLK closure. The week 1 laser-cutter demonstration needs a course-specific make-up meeting; its date is not yet assigned. Spring break is March 8–12. Carnival is April 15–17.'};
+ makeups:{'2027-01-18':'2027-01-25'},note:'Classes begin Tuesday, January 19. Monday, January 18 is the MLK closure. The first engineering science meeting on Monday, January 25 covers both laser cutting (Week 1 demo) and FDM 3D printing (Week 2 demo). Spring break is March 8–12. Carnival is April 15–17.'};
 export function resolveOrder(mondays,carnival){
  if(mondays.length!==14||new Set(mondays).size!==14||mondays.some((d,i)=>new Date(d+'T12:00:00Z').getUTCDay()!==1||(i>0&&d<=mondays[i-1])))throw Error('Provide 14 distinct, ordered instructional Mondays.');
  const day=new Date(carnival+'T12:00:00Z');if(!Number.isFinite(+day))throw Error('Invalid Carnival date.');

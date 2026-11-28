@@ -63,6 +63,10 @@ npm test
 
 GitHub Pages deploys the `site/` directory after every push to `main`, following successful calculation and syntax checks. Pull requests run validation without deploying. The workflow is in [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
 
+## Stable weekly links
+
+Use `/24-101/week1/` through `/24-101/week14/` for the course-plan rows. Add `science/` or `design/` to a week URL to open its interactive demo. The redirects use the current schedule in `site/course.js`, so Canvas can keep the same URLs when demo destinations change. Run `npm run routes` after schedule or destination changes. The test suite checks that the generated pages are current.
+
 ## Source layout
 
 | File | Purpose |
@@ -100,7 +104,7 @@ These are transparent teaching models, not validated equipment simulations or fu
 
 The week 3 bicycle model uses a disc-brake torque and a tire-grip bound; a separate drivetrain example retains the lossless chain drive and prescribed cadence. The refrigerator uses a constant cabinet conductance and an assumed fraction of Carnot cooling COP. Laser cutting uses an assumed removal-energy budget. The EV and Buggy inputs are illustrative, not measurements of CMU team vehicles. The three-wheeled Buggy is shown on an exaggerated straight slope, not the actual course.
 
-The Physics section connects to the published 33-141 topics and identifies extensions into Physics II or later engineering courses. Exact lesson timing should be reviewed against the section's syllabus. Buggy is scheduled for Monday, April 12, 2027, immediately before Spring Carnival, and swaps with autoinjector to week 12. The first Monday is the MLK closure; the laser-cutter session needs a course-specific make-up date. The university calendar does not assign one.
+The Physics section connects to the published 33-141 topics and identifies extensions into Physics II or later engineering courses. Exact lesson timing should be reviewed against the section's syllabus. Buggy is scheduled for Monday, April 12, 2027, immediately before Spring Carnival, and swaps with autoinjector to week 12. The first Monday is the MLK closure. Laser cutting and FDM 3D printing share the first engineering science meeting on January 25.
 
 ## Verification
 
