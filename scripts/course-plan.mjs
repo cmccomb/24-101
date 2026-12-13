@@ -3,7 +3,7 @@ import {weeks,projects,areas,calendar,candidateOrder} from '../site/course.js';
 import {methods,textbook} from '../site/methods-data.js';
 
 const projectSequence=projects.map(project=>`- **Project ${project.id}, weeks ${project.start}–${project.end}: ${project.title}.** ${project.outcome}`).join('\n');
-const schedule=weeks.map(week=>`| ${week.week} | ${week.project} | [${week.title}](https://cmccomb.com/24-101/week${week.week}/science/) · ${week.meeting||'Make-up TBD'}${week.meeting&&week.meeting!==week.monday?' (combined meeting)':''} | ${week.wednesday}: [${week.method}](https://cmccomb.com/24-101/week${week.week}/design/) · ${week.methodChapter}. ${week.deliverable} |`).join('\n');
+const schedule=weeks.map(week=>`| ${week.week} | ${week.project} | [${week.title}](https://cmccomb.com/24-101/#${week.id}) · ${week.meeting||'Make-up TBD'}${week.meeting&&week.meeting!==week.monday?' (combined meeting)':''} | ${week.wednesday}: [${week.method}](https://cmccomb.com/24-101/methods/#${week.methodId}) · ${week.methodChapter}. ${week.deliverable} |`).join('\n');
 const methodCases=methods.map((method,index)=>`### ${index+1}. ${method.title}
 
 - **System case:** ${method.system}.

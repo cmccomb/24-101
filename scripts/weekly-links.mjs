@@ -20,24 +20,16 @@ function redirectPage(title, target) {
 `;
 }
 
-for (const { week, id, methodId } of weeks) {
-  const routes = [
-    ['', `Week ${week} plan`, `../course/#week${week}`],
-    ['science/', `Week ${week} engineering science demo`, `../../#${id}`],
-    ['design/', `Week ${week} engineering design demo`, `../../methods/#${methodId}`],
-  ];
-
-  for (const [path, title, target] of routes) {
-    const directory = new URL(`../site/week${week}/${path}`, import.meta.url);
-    const file = new URL('index.html', directory);
-    const html = redirectPage(title, target);
-    if (check) {
-      if (readFileSync(file, 'utf8') !== html) {
-        throw Error(`${file.pathname} is out of date. Run npm run routes.`);
-      }
-    } else {
-      mkdirSync(directory, { recursive: true });
-      writeFileSync(file, html);
+for (const { week } of weeks) {
+  const directory = new URL(`../site/week${week}/`, import.meta.url);
+  const file = new URL('index.html', directory);
+  const html = redirectPage(`Week ${week} plan`, `../course/#week${week}`);
+  if (check) {
+    if (readFileSync(file, 'utf8') !== html) {
+      throw Error(`${file.pathname} is out of date. Run npm run routes.`);
     }
+  } else {
+    mkdirSync(directory, { recursive: true });
+    writeFileSync(file, html);
   }
 }

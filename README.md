@@ -65,7 +65,7 @@ GitHub Pages deploys the `site/` directory after every push to `main`, following
 
 ## Stable weekly links
 
-Use `/24-101/week1/` through `/24-101/week14/` for the course-plan rows. Add `science/` or `design/` to a week URL to open its interactive demo. The redirects use the current schedule in `site/course.js`, so Canvas can keep the same URLs when demo destinations change. Run `npm run routes` after schedule or destination changes. The test suite checks that the generated pages are current.
+Use `/24-101/week1/` through `/24-101/week14/` for the course-plan rows. The course plan links directly to each system and design method. Run `npm run routes` after changing the set of instructional weeks. The test suite checks that the generated pages are current.
 
 ## Source layout
 
