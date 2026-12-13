@@ -2,7 +2,7 @@
 
 [Open the systems lab](https://cmccomb.com/24-101/) · [Open the methods lab](https://cmccomb.com/24-101/methods/) · [Course plan](https://cmccomb.com/24-101/course/) · [Shared course list](COURSE.md) · [Method-case review](METHODS_REVIEW.md) · [Physics model review](PHYSICS_REVIEW.md) · [Design reference](https://cmccomb.com/24-101/design/) · [Design specification](DESIGN.md) · [CMU 24-101](https://www.meche.engineering.cmu.edu/education/courses/24-101.html)
 
-Fourteen weekly mechanical systems introduce the breadth of CMU MechE through demonstrations, calculation breakdowns and design considerations. Laser cutting comes first, then FDM printing. Fourteen Wednesday product-development methods directly support three sequential projects lasting 3, 4 and 7 weeks. [The course plan](COURSE.md) records each system, method, project deliverable and core-area connection. Prior physics examples remain available under Further systems.
+Fourteen weekly mechanical systems introduce the breadth of CMU MechE through demonstrations, calculation breakdowns and design considerations. Laser cutting opens the course. FDM printing is taught in Week 5 alongside Project 2’s flight-recorder mount lab. Fourteen Wednesday product-development methods directly support three sequential projects lasting 3, 4 and 7 weeks. [The course plan](COURSE.md) records each system, method, project deliverable and core-area connection. Prior physics examples remain available under Further systems.
 
 ## Practice a product-development method
 
@@ -32,7 +32,7 @@ The printer profile follows the course-rack Ender-3 setup. Its build envelope is
 
 - **Printer.** Export text G-code from Cura using the Ender-3 profile, then choose **Load G-code**. Replay and scrub the actual deposition and travel paths, inspect Z height, and compare feed, extrusion and temperature overrides with nominal motion time and peak hotend demand. **Machine view** animates the bed and X/Z head motion. **Fit job** shows paths in build-plate coordinates.
 - **Laser.** Choose **Load SVG / DXF**. Replay vector outlines and travel in document order, center the drawing on the bed, and compare acrylic with plywood using editable power, cut feed, thickness and kerf.
-- **Examples.** Use **Example part** to choose a hollow frame or flanged spacer for the printer, and a linkage plate or kerf-fit coupon for the laser. The spacer includes a bore, a flange and alternating infill. The coupon has nominal 3.0, 3.2 and 3.4 mm slots. **Mechanism** restores the original teaching schematic.
+- **Examples.** Use **Example part** to choose a glider recorder cradle (flat or on end), hollow frame or flanged spacer for the printer, and a linkage plate or kerf-fit coupon for the laser. The two cradle paths show the same open saddle in different layer orientations. They are browser teaching examples. The spacer includes a bore, a flange and alternating infill. The coupon has nominal 3.0, 3.2 and 3.4 mm slots. **Mechanism** restores the original teaching schematic.
 - **Privacy.** File parsing and playback run inside the browser. Files remain in memory until the page is closed or refreshed. A shared file-mode URL contains settings. Reopen the same file to restore that job.
 
 G-code supports millimeter/inch units, absolute/relative axes and extrusion, G92 resets, G0/G1 moves, I/J XY arcs, retraction recovery, G4 dwells and feed/flow overrides. Unsupported motion, coordinate systems, firmware retraction and multiple extruders produce an error.
@@ -104,7 +104,7 @@ These are transparent teaching models, not validated equipment simulations or fu
 
 The week 3 bicycle model uses a disc-brake torque and a tire-grip bound; a separate drivetrain example retains the lossless chain drive and prescribed cadence. The refrigerator uses a constant cabinet conductance and an assumed fraction of Carnot cooling COP. Laser cutting uses an assumed removal-energy budget. The EV and Buggy inputs are illustrative, not measurements of CMU team vehicles. The three-wheeled Buggy is shown on an exaggerated straight slope, not the actual course.
 
-The Physics section connects to the published 33-141 topics and identifies extensions into Physics II or later engineering courses. Exact lesson timing should be reviewed against the section's syllabus. Buggy is scheduled for Monday, April 12, 2027, immediately before Spring Carnival, and swaps with autoinjector to week 12. The first Monday is the MLK closure. Laser cutting and FDM 3D printing share the first engineering science meeting on January 25.
+The Physics section connects to the published 33-141 topics and identifies extensions into Physics II or later engineering courses. Exact lesson timing should be reviewed against the section's syllabus. Buggy is scheduled for Monday, April 12, 2027, immediately before Spring Carnival, and swaps with autoinjector to week 12. The first Monday is the MLK closure. Laser cutting and the robot arm share the first engineering science meeting on January 25.
 
 ## Verification
 

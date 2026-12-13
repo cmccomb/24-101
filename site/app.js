@@ -1,13 +1,15 @@
-import {visualGuides} from './physics-models.js?v=1.9.0';
-import {weekFor, dateLabel, areas} from './course.js?v=1.9.0';
-import {systems, extraSystems, allSystems, defaults, fmt} from './systems.js?v=1.9.0';
-import {lessons, lessonFor, engineering, requirement, perturbation} from './engineering.js?v=1.9.0';
-import {machines, laserMaterials, maxFileBytes, jobSystem, finishJob} from './fabrication.js?v=1.9.0';
-import {createViewer} from './models.js?v=1.9.0';
+import {visualGuides} from './physics-models.js?v=1.9.2';
+import {weekFor, dateLabel, areas} from './course.js?v=1.9.2';
+import {systems, extraSystems, allSystems, defaults, fmt} from './systems.js?v=1.9.2';
+import {lessons, lessonFor, engineering, requirement, perturbation} from './engineering.js?v=1.9.2';
+import {machines, laserMaterials, maxFileBytes, jobSystem, finishJob} from './fabrication.js?v=1.9.2';
+import {createViewer} from './models.js?v=1.9.2';
 
 const $=id=>document.getElementById(id);
 const exampleParts={
   printer:[
+    {file:'recorder-cradle-flat.gcode',label:'Glider recorder cradle · flat'},
+    {file:'recorder-cradle-on-end.gcode',label:'Glider recorder cradle · on end'},
     {file:'ender3-frame.gcode',label:'Hollow frame'},
     {file:'ender3-spacer.gcode',label:'Flanged spacer'}
   ],
@@ -280,6 +282,7 @@ function syncFileUI(){
   $('model-caption').textContent=supported?machines[current.id].name+(job?' · gray planned path, red completed path':' · schematic geometry and motion'):'Schematic geometry and motion';
   $('camera').textContent=job?'Fit job':'Reset view';
   if(!supported)return;
+  $('recorder-exercise').hidden=current.id!=='printer';
   $('file-label').textContent=current.id==='printer'?'Load G-code':'Load SVG / DXF';
   $('job-file').accept=current.id==='printer'?'.gcode,.gco,.gc':'.svg,.dxf';
   $('job-file').value='';
@@ -299,7 +302,8 @@ function showJobSummary(){
   $('job-summary').textContent=current.id==='printer'
     ? `${job.name} · ${job.layers.length} deposition heights · ${dimensions.join(' × ')} mm · ${fmt(job.filament*Math.PI*1.75**2/4*.00124*params.flow/100)} g PLA`
     : `${job.name} · ${dimensions.slice(0,2).join(' × ')} mm · ${fmt(job.cutLength)} mm of cuts · ${laserMaterials[current.material].label}`;
-  $('job-notes').textContent=[...job.warnings,'Time is based on commanded constant feed. Preview settings apply to this simulation.'].join(' ');
+  const cradleNotes=job.exampleFile?.startsWith('recorder-cradle-')?['Teaching toolpath. The mass is for the cradle only. Use your slicer to evaluate supports and plan the real print.']:[];
+  $('job-notes').textContent=[...cradleNotes,...job.warnings,'Time is based on commanded constant feed. Preview settings apply to this simulation.'].join(' ');
 }
 function clockText(seconds){
   const rounded=Math.max(0,Math.floor(seconds));
@@ -315,7 +319,7 @@ function showJobProgress(progress,elapsed,duration,height){
 }
 function parseInWorker(text,kind){
   parserWorker?.terminate();
-  const worker=new Worker(new URL('./fabrication-worker.js?v=1.9.0',import.meta.url),{type:'module'});
+  const worker=new Worker(new URL('./fabrication-worker.js?v=1.9.2',import.meta.url),{type:'module'});
   parserWorker=worker;
   return new Promise((resolve,reject)=>{
     worker.onmessage=({data})=>{worker.terminate();if(parserWorker===worker)parserWorker=null;data.error?reject(new Error(data.error)):resolve(data.job);};
@@ -338,7 +342,7 @@ async function loadJob(file,id=current.id,exampleFile=null){
     let job;
     if(extension==='svg'){
       if(file.size>2*1024*1024)throw new Error('Simplify the SVG to under 2 MB before previewing.');
-      const {parseSVG}=await import('./fabrication-svg.js?v=1.9.0');
+      const {parseSVG}=await import('./fabrication-svg.js?v=1.9.2');
       job=parseSVG(text);
     }else job=await parseInWorker(text,id);
     if(sequence!==loadSequence)return;
