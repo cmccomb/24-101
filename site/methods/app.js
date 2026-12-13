@@ -1,5 +1,5 @@
-import {methods,methodFor,defaultsFor,evaluateMethod,textbook} from '../methods-data.js?v=1.9.2';
-import {weeks,dateLabel} from '../course.js?v=1.9.2';
+import {methods,methodFor,defaultsFor,evaluateMethod,textbook} from '../methods-data.js?v=1.9.3';
+import {weeks,dateLabel} from '../course.js?v=1.9.3';
 
 const $=id=>document.getElementById(id),esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=value=>typeof value==='number'?new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(value):value;

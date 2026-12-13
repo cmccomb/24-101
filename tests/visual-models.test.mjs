@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import * as T from '../site/vendor/three.module.js';
-import {systems,defaults} from '../site/systems.js';
+import {systems,allSystems,defaults} from '../site/systems.js';
 import {modelColors as C} from '../site/theme.js';
 import {buildPhysicsModel,visualGuides} from '../site/physics-models.js';
 const near=(a,b,tol=1e-7)=>assert.ok(Math.abs(a-b)<tol*Math.max(1,Math.abs(a),Math.abs(b)),`${a} != ${b}`);
@@ -23,13 +23,13 @@ function scene(s,p){
  const result=buildPhysicsModel(s.id,p,s.calc(p).metrics,{T,C,model,box,cyl,ball,group,link,ring,wheel,fan,flow,label});
  return{model,labels,flows,result,tick(t){result.ticks.forEach(f=>f(t));model.updateMatrixWorld(true);},dispose(){model.traverse(o=>{o.geometry?.dispose();o.material?.dispose();});}};
 }
+const get=id=>allSystems.find(s=>s.id===id);
 let cases=0;
-for(const s of systems){
+for(const s of [...systems,get('robot')]){
  const d=defaults(s);assert.ok(visualGuides[s.id].summary);for(const p of s.params)assert.ok(visualGuides[s.id][p.key],s.id+'.'+p.key+' needs an explanation');
  const configs=[d,...s.params.flatMap(p=>[p.min,p.max].map(v=>({...d,[p.key]:v})))];
  for(const p of configs){const v=scene(s,p);assert.ok(v.result&&v.labels.length);for(const time of [0,1,2,5]){v.tick(time);const bounds=new T.Box3().setFromObject(v.model);for(const n of [...bounds.min.toArray(),...bounds.max.toArray()])assert.ok(Number.isFinite(n)&&Math.abs(n)<50,`${s.id} has invalid or runaway geometry`);}v.dispose();cases++;}
 }
-const get=id=>systems.find(s=>s.id===id);
 // Weight must remain world-vertical when the arm or aircraft rotates.
 for(const [id,name] of [['robot','payload-weight'],['quadcopter','vehicle-weight']]){
  const v=scene(get(id),defaults(get(id)));for(const t of [.2,.5,1,2]){v.tick(t);const o=v.model.getObjectByName(name),q=o.getWorldQuaternion(new T.Quaternion()),direction=new T.Vector3(0,1,0).applyQuaternion(q);near(direction.x,0);near(direction.y,-1);near(direction.z,0);}v.dispose();

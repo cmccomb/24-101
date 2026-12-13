@@ -3,7 +3,7 @@ import {weeks,projects,areas,calendar,candidateOrder} from '../site/course.js';
 import {methods,textbook} from '../site/methods-data.js';
 
 const projectSequence=projects.map(project=>`- **Project ${project.id}, weeks ${project.start}–${project.end}: ${project.title}.** ${project.outcome}`).join('\n');
-const schedule=weeks.map(week=>`| ${week.week} | ${week.project} | [${week.title}](https://cmccomb.com/24-101/#${week.id}) · ${week.meeting||'Make-up TBD'}${week.meeting&&week.meeting!==week.monday?' (combined meeting)':''} | ${week.wednesday}: [${week.method}](https://cmccomb.com/24-101/methods/#${week.methodId}) · ${week.methodChapter}. ${week.deliverable} |`).join('\n');
+const schedule=weeks.map(week=>`| ${week.week} | ${week.project} | ${week.id?`[${week.title}](https://cmccomb.com/24-101/#${week.id}) · ${week.meeting}`:week.title} | ${week.wednesday}: [${week.method}](https://cmccomb.com/24-101/methods/#${week.methodId}) · ${week.methodChapter}. ${week.deliverable} |`).join('\n');
 const methodCases=methods.map((method,index)=>`### ${index+1}. ${method.title}
 
 - **System case:** ${method.system}.
@@ -15,7 +15,7 @@ const methodCases=methods.map((method,index)=>`### ${index+1}. ${method.title}
 - **Project evidence:** ${method.deliverable}
 - **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#${method.id}).
 `).join('\n');
-const mondayCases=weeks.map(week=>`### ${week.week}. ${week.title}
+const mondayCases=weeks.filter(week=>week.id).map(week=>`### ${week.week}. ${week.title}
 
 - **Demonstrate:** ${week.demo}
 - **Calculate and design:** ${week.design}
@@ -39,7 +39,7 @@ ${projectSequence}
 
 ${calendar.note}
 
-Buggy is **Monday, April 12, 2027**, immediately before Carnival, April 15–17. This swaps candidate week 13 (Buggy) with candidate week 12 (autoinjector). For a different term, resolve the Carnival Monday again; do not carry these dates forward. The first two system assignments stay fixed.
+Buggy is **Monday, April 12, 2027**, immediately before Carnival, April 15–17. This swaps candidate week 13 (Buggy) with candidate week 12 (autoinjector). For a different term, resolve the Carnival Monday again; do not carry these dates forward. The opening closure and the Week 2 laser-cutter session stay fixed.
 
 | Week | Project | Monday system / session | Wednesday method / deliverable |
 | --- | --- | --- | --- |
@@ -65,7 +65,7 @@ Coverage describes introductory calculations, demonstrations and design discussi
 
 ${candidates}
 
-Week 8 uses the refrigerator model with the heat-pump alternative retained. Other prior systems, including the bicycle drivetrain and wheel, remain available under Further systems and through direct links. The printer demo includes two orientations of a glider flight-recorder cradle. Both fabrication demos accept supported job files.
+Week 8 uses the refrigerator model with the heat-pump alternative retained. Other systems, including the robot arm and the bicycle drivetrain and wheel, remain available under Further systems and through direct links. The printer demo includes two orientations of a glider flight-recorder cradle. Both fabrication demos accept supported job files.
 
 ## Sources and maintenance
 

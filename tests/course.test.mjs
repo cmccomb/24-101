@@ -6,16 +6,18 @@ import {stepResponse} from '../site/core-systems.js';
 import {engineering,lessonFor} from '../site/engineering.js';
 const close=(a,b,tol=1e-8)=>assert.ok(Math.abs(a-b)<tol*Math.max(1,Math.abs(a),Math.abs(b)),`${a} != ${b}`);
 const get=id=>allSystems.find(s=>s.id===id),calc=(id,p={})=>get(id).calc({...defaults(get(id)),...p}).metrics.map(m=>m.value);
-assert.deepEqual(systems.map(s=>s.id),weeks.map(w=>w.id));assert.equal(new Set(systems.map(s=>s.id)).size,14);
-assert.deepEqual(systems.slice(0,2).map(s=>s.id),['laser','robot']);
+assert.deepEqual(systems.map(s=>s.id),weeks.filter(w=>w.id).map(w=>w.id));assert.equal(new Set(systems.map(s=>s.id)).size,13);
+assert.equal(systems[0].id,'laser');
+assert.ok(allSystems.some(s=>s.id==='robot'));
+assert.ok(!weeks.some(w=>w.id==='robot'));
 assert.deepEqual(projects.map(p=>weeks.filter(w=>w.project===p.id).length),[3,4,7]);
 assert.equal(weeks.find(w=>w.id==='buggy').meeting,'2027-04-12');assert.equal(weeks.find(w=>w.id==='autoinjector').week,13);
 assert.equal(weeks[0].monday, '2027-01-18');
-assert.equal(weeks[0].meeting, weeks[1].meeting, 'Laser and the robot arm share the first engineering science meeting');
-assert.equal(weeks[0].meeting, '2027-01-25');
+assert.deepEqual([weeks[0].id,weeks[0].meeting],[null,null]);
+assert.deepEqual([weeks[1].id,weeks[1].meeting],['laser','2027-01-25']);
 const printerWeek=weeks.find(w=>w.id==='printer');
 assert.deepEqual([printerWeek.week,printerWeek.project,printerWeek.meeting],[5,2,'2027-02-15']);
-for(const w of weeks){assert.ok(w.demo&&w.design&&w.method&&w.methodId&&w.methodChapter&&w.deliverable&&w.transfer);assert.ok(w.deliverable.startsWith('P'+w.project+':'));assert.ok(w.coverage.every(k=>areas[k]));}
+for(const w of weeks){assert.ok(w.method&&w.methodId&&w.methodChapter&&w.deliverable);if(w.id)assert.ok(w.demo&&w.design&&w.transfer);assert.ok(w.deliverable.startsWith('P'+w.project+':'));assert.ok(w.coverage.every(k=>areas[k]));}
 for(const area of Object.keys(areas))assert.ok(weeks.some(w=>w.coverage.includes(area)),area+' missing');
 // Re-resolve another Carnival week, preserving uniqueness and the fixed opening systems.
 const alternate=resolveOrder(calendar.mondays,'2027-04-22');assert.equal(alternate[12],'buggy');assert.equal(alternate[11],'autoinjector');assert.deepEqual(alternate,candidateOrder);
