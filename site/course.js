@@ -1,7 +1,7 @@
-import {methods} from './methods-data.js?v=1.9.0';
+import {methods} from './methods-data.js?v=1.9.2';
 
 // The candidate order is stable; a term calendar resolves the Carnival swap.
-export const candidateOrder=['laser','printer','bicycle','elevator','robot','press','pump','refrigerator','espresso','washer','quadcopter','autoinjector','buggy','datacenter'];
+export const candidateOrder=['laser','robot','bicycle','elevator','printer','press','pump','refrigerator','espresso','washer','quadcopter','autoinjector','buggy','datacenter'];
 export const projects=[
  {id:1,start:1,end:3,title:'Bounded design sprint',outcome:'A tested prototype, a measurable requirement and a short design rationale.'},
  {id:2,start:4,end:7,title:'Structured design project',outcome:'A justified concept, a prototype and evidence from a planned test.'},
@@ -10,21 +10,21 @@ export const projects=[
 export const areas={manufacturing:'Manufacturing and materials',solids:'Statics and solids',mechanisms:'Mechanisms',thermo:'Thermodynamics',heat:'Heat transfer',fluids:'Fluids',dynamics:'Dynamics and vibration',sensing:'Sensing and actuation',controls:'Controls',modeling:'Numerical or experimental modeling',human:'Human-centered product design'};
 export const calendar={term:'Spring 2027',carnival:'2027-04-15',source:'https://www.cmu.edu/hub/calendar/docs/2627-academic-calendar.pdf',carnivalSource:'https://www.cmu.edu/engage/events/spring-carnival',
  mondays:['2027-01-18','2027-01-25','2027-02-01','2027-02-08','2027-02-15','2027-02-22','2027-03-01','2027-03-15','2027-03-22','2027-03-29','2027-04-05','2027-04-12','2027-04-19','2027-04-26'],
- makeups:{'2027-01-18':'2027-01-25'},note:'Classes begin Tuesday, January 19. Monday, January 18 is the MLK closure. The first engineering science meeting on Monday, January 25 covers both laser cutting (Week 1 demo) and FDM 3D printing (Week 2 demo). Spring break is March 8–12. Carnival is April 15–17.'};
+ makeups:{'2027-01-18':'2027-01-25'},note:'Classes begin Tuesday, January 19. Monday, January 18 is the MLK closure. The January 25 meeting covers the Week 1 laser cutter and Week 2 robot arm. The FDM 3D printer meets February 15 in Week 5, before the Project 2 fabrication lab. Spring break is March 8–12. Carnival is April 15–17.'};
 export function resolveOrder(mondays,carnival){
  if(mondays.length!==14||new Set(mondays).size!==14||mondays.some((d,i)=>new Date(d+'T12:00:00Z').getUTCDay()!==1||(i>0&&d<=mondays[i-1])))throw Error('Provide 14 distinct, ordered instructional Mondays.');
  const day=new Date(carnival+'T12:00:00Z');if(!Number.isFinite(+day))throw Error('Invalid Carnival date.');
  const daysBack=(day.getUTCDay()+6)%7||7;day.setUTCDate(day.getUTCDate()-daysBack);
  const monday=day.toISOString().slice(0,10),slot=mondays.indexOf(monday),order=[...candidateOrder];
- if(slot<2)throw Error('Carnival Monday must be an instructional week after the two fixed fabrication weeks.');
+ if(slot<2)throw Error('Carnival Monday must be an instructional week after the first two systems.');
  const from=order.indexOf('buggy');[order[slot],order[from]]=[order[from],order[slot]];return order;
 }
 const sessions={
  laser:['Laser cutter',['manufacturing','heat','modeling','human'],'Cut a kerf-fit coupon; measure slot fit against the drawing.','Compare line energy and removal demand, then examine kerf, stock thickness, joints and material selection.','Treat fit as a measurable user requirement.'],
- printer:['FDM 3D printer',['manufacturing','heat','sensing','controls','modeling'],'Compare the frame and spacer toolpaths on TechSpark’s Ender-3 rack profile.','Calculate material throughput and heater demand; consider layer orientation, supports, tolerance and temperature feedback.','Use a fabrication constraint to revise the prototype.'],
+ printer:['FDM 3D printer',['manufacturing','heat','sensing','controls','modeling'],'Replay the same glider flight-recorder cradle printed flat and on end. Compare deposition heights, material use and nominal motion time.','Connect deposition rate to heater demand. Compare how orientation changes the layer direction at the recorder fit surfaces. Use the slicer to check supports and print time.','Choose an orientation for your glider’s recorder mount. Measure fit and installed mass, then verify balance before practice flights.'],
  bicycle:['Bicycle brake and wheel',['solids','mechanisms','dynamics','human'],'Spin a wheel and apply a disc brake; compare hand effort and stopping distance.','Draw the lever, rotor and tire free-body diagrams; calculate torque, grip limit, stopping distance and heat.','Translate hand comfort and stopping performance into requirements.'],
  elevator:['Elevator',['solids','mechanisms','sensing','controls','human'],'Raise a model car and counterweight with different payloads.','Calculate rope tensions, axial stress and signed shaft power; consider braking, redundancy and accessible ride quality.','Separate stakeholder needs from technical specifications.'],
- robot:['Robot arm and gripper',['solids','mechanisms','sensing','controls','modeling','human'],'Command a joint step, vary gains, then lift a known mass with friction jaws.','Calculate gravity torque, jaw force and feedback response; consider reach, compliance, sensing and pinch points.','Build a needs-to-specifications trace for the active concept.'],
+ robot:['Robot arm and gripper',['solids','mechanisms','sensing','controls','modeling','human'],'Command a joint step, vary gains, then lift a known mass with friction jaws.','Calculate gravity torque, jaw force and feedback response; consider reach, compliance, sensing and pinch points.','Choose a feature your Project 1 partner can grip or operate, and turn the effort it requires into a measurable requirement.'],
  press:['Hydraulic press',['manufacturing','solids','mechanisms','fluids','sensing'],'Push two connected syringe pistons of different diameters; compare force and travel.','Apply Pascal’s principle, pressure-area force, displaced volume and work conservation; consider frame stress, seals and relief valves.','Compare concepts using the same load case and constraints.'],
  pump:['Centrifugal pump and piping loop',['fluids','sensing','modeling'],'Measure flow and pressure in a transparent recirculating loop.','Intersect pump and system curves; compare static lift, pipe loss and input power with measurements.','Test the chosen concept against its measurable requirement.'],
  refrigerator:['Refrigerator / heat pump',['thermo','heat','controls','modeling','human'],'Measure cabinet and room temperatures and observe compressor cycling.','Calculate heat leak, COP, cooling capacity and duty; reverse the heat-pump viewpoint and consider insulation and service access.','Define stakeholders and system boundaries for the integrated project.'],

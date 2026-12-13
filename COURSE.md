@@ -12,17 +12,17 @@
 
 ## Spring 2027 schedule
 
-Classes begin Tuesday, January 19. Monday, January 18 is the MLK closure. The first engineering science meeting on Monday, January 25 covers both laser cutting (Week 1 demo) and FDM 3D printing (Week 2 demo). Spring break is March 8–12. Carnival is April 15–17.
+Classes begin Tuesday, January 19. Monday, January 18 is the MLK closure. The January 25 meeting covers the Week 1 laser cutter and Week 2 robot arm. The FDM 3D printer meets February 15 in Week 5, before the Project 2 fabrication lab. Spring break is March 8–12. Carnival is April 15–17.
 
 Buggy is **Monday, April 12, 2027**, immediately before Carnival, April 15–17. This swaps candidate week 13 (Buggy) with candidate week 12 (autoinjector). For a different term, resolve the Carnival Monday again; do not carry these dates forward. The first two system assignments stay fixed.
 
 | Week | Project | Monday system / session | Wednesday method / deliverable |
 | --- | --- | --- | --- |
 | 1 | 1 | [Laser cutter](https://cmccomb.com/24-101/#laser) · 2027-01-25 (combined meeting) | 2027-01-20: [Opportunity sizing worksheet](https://cmccomb.com/24-101/methods/#mission) · Chapters 3–4 · Opportunity Identification and Product Planning. P1: submit an opportunity calculation, evidence gap and bounded project brief. |
-| 2 | 1 | [FDM 3D printer](https://cmccomb.com/24-101/#printer) · 2027-01-25 | 2027-01-27: [Affinity diagram](https://cmccomb.com/24-101/methods/#needs) · Chapter 5 · Identifying Customer Needs. P1: submit an affinity diagram, cluster labels and unresolved cards. |
+| 2 | 1 | [Robot arm and gripper](https://cmccomb.com/24-101/#robot) · 2027-01-25 | 2027-01-27: [Affinity diagram](https://cmccomb.com/24-101/methods/#needs) · Chapter 5 · Identifying Customer Needs. P1: submit an affinity diagram, cluster labels and unresolved cards. |
 | 3 | 1 | [Bicycle brake and wheel](https://cmccomb.com/24-101/#bicycle) · 2027-02-01 | 2027-02-03: [House of Quality (QFD)](https://cmccomb.com/24-101/methods/#prototype) · Chapters 5–6 · Customer Needs and Product Specifications. P1: submit a completed House of Quality and one prioritized measurement plan. |
 | 4 | 2 | [Elevator](https://cmccomb.com/24-101/#elevator) · 2027-02-08 | 2027-02-10: [Critical Path Method (CPM)](https://cmccomb.com/24-101/methods/#critical-path) · Chapter 19 · Project Management. P2: submit a precedence network, critical path and owner-level schedule. |
-| 5 | 2 | [Robot arm and gripper](https://cmccomb.com/24-101/#robot) · 2027-02-15 | 2027-02-17: [Design-by-analogy concept generator](https://cmccomb.com/24-101/methods/#specifications) · Chapter 7 · Concept Generation. P2: submit three analogy chains, sketches and the assumptions behind the most promising concept. |
+| 5 | 2 | [FDM 3D printer](https://cmccomb.com/24-101/#printer) · 2027-02-15 | 2027-02-17: [Design-by-analogy concept generator](https://cmccomb.com/24-101/methods/#specifications) · Chapter 7 · Concept Generation. P2: submit three analogy chains, sketches and the assumptions behind the most promising concept. |
 | 6 | 2 | [Hydraulic press](https://cmccomb.com/24-101/#press) · 2027-02-22 | 2027-02-24: [Morphological chart](https://cmccomb.com/24-101/methods/#combination) · Chapter 7 · Concept Generation. P2: submit a morphological chart and at least three complete concepts. |
 | 7 | 2 | [Centrifugal pump and piping loop](https://cmccomb.com/24-101/#pump) · 2027-03-01 | 2027-03-03: [Pugh matrix + sensitivity check](https://cmccomb.com/24-101/methods/#selection) · Chapter 8 · Concept Selection. P2: submit a Pugh matrix, datum choice and sensitivity check. |
 | 8 | 3 | [Refrigerator / heat pump](https://cmccomb.com/24-101/#refrigerator) · 2027-03-15 | 2027-03-17: [Failure Modes and Effects Analysis](https://cmccomb.com/24-101/methods/#opportunity) · Chapters 12–15 · DfE, DFM, Prototyping and Robust Design. P3: submit an FMEA row, mitigation owner and verification action. |
@@ -200,12 +200,12 @@ The method lab uses fourteen system-specific case files. Each case names the evi
 - **Project connection:** Treat fit as a measurable user requirement.
 - **MechE coverage:** Manufacturing and materials; Heat transfer; Numerical or experimental modeling; Human-centered product design.
 
-### 2. FDM 3D printer
+### 2. Robot arm and gripper
 
-- **Demonstrate:** Compare the frame and spacer toolpaths on TechSpark’s Ender-3 rack profile.
-- **Calculate and design:** Calculate material throughput and heater demand; consider layer orientation, supports, tolerance and temperature feedback.
-- **Project connection:** Use a fabrication constraint to revise the prototype.
-- **MechE coverage:** Manufacturing and materials; Heat transfer; Sensing and actuation; Controls; Numerical or experimental modeling.
+- **Demonstrate:** Command a joint step, vary gains, then lift a known mass with friction jaws.
+- **Calculate and design:** Calculate gravity torque, jaw force and feedback response; consider reach, compliance, sensing and pinch points.
+- **Project connection:** Choose a feature your Project 1 partner can grip or operate, and turn the effort it requires into a measurable requirement.
+- **MechE coverage:** Statics and solids; Mechanisms; Sensing and actuation; Controls; Numerical or experimental modeling; Human-centered product design.
 
 ### 3. Bicycle brake and wheel
 
@@ -221,12 +221,12 @@ The method lab uses fourteen system-specific case files. Each case names the evi
 - **Project connection:** Separate stakeholder needs from technical specifications.
 - **MechE coverage:** Statics and solids; Mechanisms; Sensing and actuation; Controls; Human-centered product design.
 
-### 5. Robot arm and gripper
+### 5. FDM 3D printer
 
-- **Demonstrate:** Command a joint step, vary gains, then lift a known mass with friction jaws.
-- **Calculate and design:** Calculate gravity torque, jaw force and feedback response; consider reach, compliance, sensing and pinch points.
-- **Project connection:** Build a needs-to-specifications trace for the active concept.
-- **MechE coverage:** Statics and solids; Mechanisms; Sensing and actuation; Controls; Numerical or experimental modeling; Human-centered product design.
+- **Demonstrate:** Replay the same glider flight-recorder cradle printed flat and on end. Compare deposition heights, material use and nominal motion time.
+- **Calculate and design:** Connect deposition rate to heater demand. Compare how orientation changes the layer direction at the recorder fit surfaces. Use the slicer to check supports and print time.
+- **Project connection:** Choose an orientation for your glider’s recorder mount. Measure fit and installed mass, then verify balance before practice flights.
+- **MechE coverage:** Manufacturing and materials; Heat transfer; Sensing and actuation; Controls; Numerical or experimental modeling.
 
 ### 6. Hydraulic press
 
@@ -295,27 +295,27 @@ The method lab uses fourteen system-specific case files. Each case names the evi
 
 | CMU MechE core area | Teaching examples |
 | --- | --- |
-| Manufacturing and materials | 1. Laser cutter; 2. FDM 3D printer; 6. Hydraulic press |
-| Statics and solids | 3. Bicycle brake and wheel; 4. Elevator; 5. Robot arm and gripper; 6. Hydraulic press; 10. Washing machine suspension; 12. CMU Buggy; 13. Autoinjector |
-| Mechanisms | 3. Bicycle brake and wheel; 4. Elevator; 5. Robot arm and gripper; 6. Hydraulic press; 13. Autoinjector |
+| Manufacturing and materials | 1. Laser cutter; 5. FDM 3D printer; 6. Hydraulic press |
+| Statics and solids | 2. Robot arm and gripper; 3. Bicycle brake and wheel; 4. Elevator; 6. Hydraulic press; 10. Washing machine suspension; 12. CMU Buggy; 13. Autoinjector |
+| Mechanisms | 2. Robot arm and gripper; 3. Bicycle brake and wheel; 4. Elevator; 6. Hydraulic press; 13. Autoinjector |
 | Thermodynamics | 8. Refrigerator / heat pump; 9. Espresso machine; 14. Data-center cooling system |
-| Heat transfer | 1. Laser cutter; 2. FDM 3D printer; 8. Refrigerator / heat pump; 9. Espresso machine; 14. Data-center cooling system |
+| Heat transfer | 1. Laser cutter; 5. FDM 3D printer; 8. Refrigerator / heat pump; 9. Espresso machine; 14. Data-center cooling system |
 | Fluids | 6. Hydraulic press; 7. Centrifugal pump and piping loop; 9. Espresso machine; 11. Quadcopter; 12. CMU Buggy; 13. Autoinjector; 14. Data-center cooling system |
 | Dynamics and vibration | 3. Bicycle brake and wheel; 10. Washing machine suspension; 11. Quadcopter; 12. CMU Buggy |
-| Sensing and actuation | 2. FDM 3D printer; 4. Elevator; 5. Robot arm and gripper; 6. Hydraulic press; 7. Centrifugal pump and piping loop; 9. Espresso machine; 11. Quadcopter; 14. Data-center cooling system |
-| Controls | 2. FDM 3D printer; 4. Elevator; 5. Robot arm and gripper; 8. Refrigerator / heat pump; 11. Quadcopter; 14. Data-center cooling system |
-| Numerical or experimental modeling | 1. Laser cutter; 2. FDM 3D printer; 5. Robot arm and gripper; 7. Centrifugal pump and piping loop; 8. Refrigerator / heat pump; 10. Washing machine suspension; 11. Quadcopter; 12. CMU Buggy; 13. Autoinjector; 14. Data-center cooling system |
-| Human-centered product design | 1. Laser cutter; 3. Bicycle brake and wheel; 4. Elevator; 5. Robot arm and gripper; 8. Refrigerator / heat pump; 9. Espresso machine; 10. Washing machine suspension; 12. CMU Buggy; 13. Autoinjector |
+| Sensing and actuation | 2. Robot arm and gripper; 4. Elevator; 5. FDM 3D printer; 6. Hydraulic press; 7. Centrifugal pump and piping loop; 9. Espresso machine; 11. Quadcopter; 14. Data-center cooling system |
+| Controls | 2. Robot arm and gripper; 4. Elevator; 5. FDM 3D printer; 8. Refrigerator / heat pump; 11. Quadcopter; 14. Data-center cooling system |
+| Numerical or experimental modeling | 1. Laser cutter; 2. Robot arm and gripper; 5. FDM 3D printer; 7. Centrifugal pump and piping loop; 8. Refrigerator / heat pump; 10. Washing machine suspension; 11. Quadcopter; 12. CMU Buggy; 13. Autoinjector; 14. Data-center cooling system |
+| Human-centered product design | 1. Laser cutter; 2. Robot arm and gripper; 3. Bicycle brake and wheel; 4. Elevator; 8. Refrigerator / heat pump; 9. Espresso machine; 10. Washing machine suspension; 12. CMU Buggy; 13. Autoinjector |
 
 Coverage describes introductory calculations, demonstrations and design discussions. It does not imply that the simplified interactive models implement every real subsystem.
 
 ## Candidate order and alternatives
 
 1. Laser cutter
-2. FDM 3D printer
+2. Robot arm and gripper
 3. Bicycle brake and wheel
 4. Elevator
-5. Robot arm and gripper
+5. FDM 3D printer
 6. Hydraulic press
 7. Centrifugal pump and piping loop
 8. Refrigerator / heat pump
@@ -326,7 +326,7 @@ Coverage describes introductory calculations, demonstrations and design discussi
 13. CMU Buggy
 14. Data-center cooling system
 
-Week 8 uses the refrigerator model with the heat-pump alternative retained. Other prior systems, including the bicycle drivetrain and wheel, remain available under Further systems and through direct links. Fabrication file uploads and the two built-in parts for each machine remain available.
+Week 8 uses the refrigerator model with the heat-pump alternative retained. Other prior systems, including the bicycle drivetrain and wheel, remain available under Further systems and through direct links. The printer demo includes two orientations of a glider flight-recorder cradle. Both fabrication demos accept supported job files.
 
 ## Sources and maintenance
 

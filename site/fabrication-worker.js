@@ -1,4 +1,4 @@
-import {parseGCode, parseDXF} from './fabrication.js?v=1.9.0';
+import {parseGCode, parseDXF} from './fabrication.js?v=1.9.2';
 
 self.onmessage = ({data}) => {
   try {

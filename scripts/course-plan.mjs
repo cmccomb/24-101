@@ -65,7 +65,7 @@ Coverage describes introductory calculations, demonstrations and design discussi
 
 ${candidates}
 
-Week 8 uses the refrigerator model with the heat-pump alternative retained. Other prior systems, including the bicycle drivetrain and wheel, remain available under Further systems and through direct links. Fabrication file uploads and the two built-in parts for each machine remain available.
+Week 8 uses the refrigerator model with the heat-pump alternative retained. Other prior systems, including the bicycle drivetrain and wheel, remain available under Further systems and through direct links. The printer demo includes two orientations of a glider flight-recorder cradle. Both fabrication demos accept supported job files.
 
 ## Sources and maintenance
 
