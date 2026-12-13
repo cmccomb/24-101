@@ -1,5 +1,5 @@
-import {coreSystems} from './core-systems.js?v=1.9.2';
-import {weeks} from './course.js?v=1.9.2';
+import {coreSystems} from './core-systems.js?v=1.9.3';
+import {weeks} from './course.js?v=1.9.3';
 // SI units inside all calculations; UI units converted explicitly at the boundary.
 const therm='https://openstax.org/books/university-physics-volume-2/pages/4-key-equations';
 const mech='https://openstax.org/books/university-physics-volume-1/pages/8-3-conservation-of-energy';
@@ -113,6 +113,6 @@ const originalSystems=[
 export const defaults=s=>Object.fromEntries(s.params.map(p=>[p.key,p.value]));
 
 const library=[...coreSystems,...originalSystems];
-export const systems=weeks.map(w=>library.find(s=>s.id===w.id));
-export const extraSystems=[...originalSystems,...coreSystems.filter(s=>s.id==='excavator')].filter(s=>!systems.some(active=>active.id===s.id));
+export const systems=weeks.filter(w=>w.id).map(w=>library.find(s=>s.id===w.id));
+export const extraSystems=[...originalSystems,...coreSystems].filter(s=>!systems.some(active=>active.id===s.id));
 export const allSystems=[...systems,...extraSystems];

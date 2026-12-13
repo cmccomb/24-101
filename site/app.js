@@ -1,9 +1,9 @@
-import {visualGuides} from './physics-models.js?v=1.9.2';
-import {weekFor, dateLabel, areas} from './course.js?v=1.9.2';
-import {systems, extraSystems, allSystems, defaults, fmt} from './systems.js?v=1.9.2';
-import {lessons, lessonFor, engineering, requirement, perturbation} from './engineering.js?v=1.9.2';
-import {machines, laserMaterials, maxFileBytes, jobSystem, finishJob} from './fabrication.js?v=1.9.2';
-import {createViewer} from './models.js?v=1.9.2';
+import {visualGuides} from './physics-models.js?v=1.9.3';
+import {weekFor, dateLabel, areas} from './course.js?v=1.9.3';
+import {systems, extraSystems, allSystems, defaults, fmt} from './systems.js?v=1.9.3';
+import {lessons, lessonFor, engineering, requirement, perturbation} from './engineering.js?v=1.9.3';
+import {machines, laserMaterials, maxFileBytes, jobSystem, finishJob} from './fabrication.js?v=1.9.3';
+import {createViewer} from './models.js?v=1.9.3';
 
 const $=id=>document.getElementById(id);
 const exampleParts={
@@ -58,8 +58,8 @@ function playbackLabel(){if(!viewer)return;$('play').textContent=viewer.playing?
 playbackLabel();
 
 function navigation(){
-  $('system-list').innerHTML=systems.map((s,i)=>`<button class="nav-item" data-system="${s.id}" ${s.id===current.id?'aria-current="page"':''}><span class="nav-number">${String(i+1).padStart(2,'0')}</span>${s.title}</button>`).join('')+`<details class="further-systems"><summary>Further systems</summary>${extraSystems.map(s=>`<button class="nav-item" data-system="${s.id}">${s.title}</button>`).join('')}</details>`;
-  $('system-select').innerHTML='<optgroup label="Monday systems">'+systems.map((s,i)=>`<option value="${s.id}">${i+1}. ${s.title}</option>`).join('')+'</optgroup><optgroup label="Further systems">'+extraSystems.map(s=>`<option value="${s.id}">${s.title}</option>`).join('')+'</optgroup>';
+  $('system-list').innerHTML=systems.map(s=>`<button class="nav-item" data-system="${s.id}" ${s.id===current.id?'aria-current="page"':''}><span class="nav-number">${String(weekFor(s.id).week).padStart(2,'0')}</span>${s.title}</button>`).join('')+`<details class="further-systems"><summary>Further systems</summary>${extraSystems.map(s=>`<button class="nav-item" data-system="${s.id}">${s.title}</button>`).join('')}</details>`;
+  $('system-select').innerHTML='<optgroup label="Monday systems">'+systems.map(s=>`<option value="${s.id}">${weekFor(s.id).week}. ${s.title}</option>`).join('')+'</optgroup><optgroup label="Further systems">'+extraSystems.map(s=>`<option value="${s.id}">${s.title}</option>`).join('')+'</optgroup>';
 
 }
 function controls(){
@@ -319,7 +319,7 @@ function showJobProgress(progress,elapsed,duration,height){
 }
 function parseInWorker(text,kind){
   parserWorker?.terminate();
-  const worker=new Worker(new URL('./fabrication-worker.js?v=1.9.2',import.meta.url),{type:'module'});
+  const worker=new Worker(new URL('./fabrication-worker.js?v=1.9.3',import.meta.url),{type:'module'});
   parserWorker=worker;
   return new Promise((resolve,reject)=>{
     worker.onmessage=({data})=>{worker.terminate();if(parserWorker===worker)parserWorker=null;data.error?reject(new Error(data.error)):resolve(data.job);};
@@ -342,7 +342,7 @@ async function loadJob(file,id=current.id,exampleFile=null){
     let job;
     if(extension==='svg'){
       if(file.size>2*1024*1024)throw new Error('Simplify the SVG to under 2 MB before previewing.');
-      const {parseSVG}=await import('./fabrication-svg.js?v=1.9.2');
+      const {parseSVG}=await import('./fabrication-svg.js?v=1.9.3');
       job=parseSVG(text);
     }else job=await parseInWorker(text,id);
     if(sequence!==loadSequence)return;

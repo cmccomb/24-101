@@ -2,7 +2,7 @@
 
 [Open the systems lab](https://cmccomb.com/24-101/) · [Open the methods lab](https://cmccomb.com/24-101/methods/) · [Course plan](https://cmccomb.com/24-101/course/) · [Shared course list](COURSE.md) · [Method-case review](METHODS_REVIEW.md) · [Physics model review](PHYSICS_REVIEW.md) · [Design reference](https://cmccomb.com/24-101/design/) · [Design specification](DESIGN.md) · [CMU 24-101](https://www.meche.engineering.cmu.edu/education/courses/24-101.html)
 
-Fourteen weekly mechanical systems introduce the breadth of CMU MechE through demonstrations, calculation breakdowns and design considerations. Laser cutting opens the course. FDM printing is taught in Week 5 alongside Project 2’s flight-recorder mount lab. Fourteen Wednesday product-development methods directly support three sequential projects lasting 3, 4 and 7 weeks. [The course plan](COURSE.md) records each system, method, project deliverable and core-area connection. Prior physics examples remain available under Further systems.
+Thirteen Monday systems introduce the breadth of CMU MechE through demonstrations, calculation breakdowns and design considerations. Laser cutting is the Week 2 demo. FDM printing is taught in Week 5 alongside Project 2’s flight-recorder mount lab. Fourteen Wednesday product-development methods directly support three sequential projects lasting 3, 4 and 7 weeks. [The course plan](COURSE.md) records each system, method, project deliverable and core-area connection. Prior physics examples remain available under Further systems.
 
 ## Practice a product-development method
 
@@ -104,7 +104,7 @@ These are transparent teaching models, not validated equipment simulations or fu
 
 The week 3 bicycle model uses a disc-brake torque and a tire-grip bound; a separate drivetrain example retains the lossless chain drive and prescribed cadence. The refrigerator uses a constant cabinet conductance and an assumed fraction of Carnot cooling COP. Laser cutting uses an assumed removal-energy budget. The EV and Buggy inputs are illustrative, not measurements of CMU team vehicles. The three-wheeled Buggy is shown on an exaggerated straight slope, not the actual course.
 
-The Physics section connects to the published 33-141 topics and identifies extensions into Physics II or later engineering courses. Exact lesson timing should be reviewed against the section's syllabus. Buggy is scheduled for Monday, April 12, 2027, immediately before Spring Carnival, and swaps with autoinjector to week 12. The first Monday is the MLK closure. Laser cutting and the robot arm share the first engineering science meeting on January 25.
+The Physics section connects to the published 33-141 topics and identifies extensions into Physics II or later engineering courses. Exact lesson timing should be reviewed against the section's syllabus. Buggy is scheduled for Monday, April 12, 2027, immediately before Spring Carnival, and swaps with autoinjector to week 12. The first Monday is the MLK closure. Laser cutting is the first Monday demo, on January 25. The robot arm is available under Further systems.
 
 ## Verification
 
