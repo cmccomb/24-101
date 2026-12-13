@@ -1,4 +1,7 @@
 import {methods} from './methods-data.js?v=1.9.3';
+import {projectOneMethods} from './project-1/case.js?v=1.9.3';
+
+export const courseMethods=[...projectOneMethods,...methods];
 
 // The candidate order is stable; a term calendar resolves the Carnival swap.
 export const candidateOrder=[null,'laser','bicycle','elevator','printer','press','pump','refrigerator','espresso','washer','quadcopter','autoinjector','buggy','datacenter'];
@@ -35,8 +38,8 @@ const sessions={
  datacenter:['Data-center cooling system',['thermo','heat','fluids','sensing','controls','modeling'],'Measure air temperatures across a heated box at several fan settings.','Calculate air heat balance and fan-power scaling; consider hot spots, recirculation, sensing and facility energy.','Explain an integrated tradeoff with measured evidence.']
 };
 export const weeks=resolveOrder(calendar.mondays,calendar.carnival).map((id,i)=>{
- const [title,coverage,demo,design,transfer]=id?sessions[id]:['No Monday class',[]],method=methods[i],monday=calendar.mondays[i],wed=new Date(monday+'T12:00:00Z');wed.setUTCDate(wed.getUTCDate()+2);
- return {week:i+1,id,title,coverage,demo,design,transfer,monday,meeting:id?monday:null,wednesday:wed.toISOString().slice(0,10),methodId:method.id,method:method.title,methodChapter:method.chapter,deliverable:method.deliverable,project:projects.find(p=>i+1>=p.start&&i+1<=p.end).id};
+ const [title,coverage,demo,design,transfer]=id?sessions[id]:['No Monday class',[]],method=courseMethods[i],monday=calendar.mondays[i],wed=new Date(monday+'T12:00:00Z');wed.setUTCDate(wed.getUTCDate()+2);
+ return {week:i+1,id,title,coverage,demo,design,transfer,monday,meeting:id?monday:null,wednesday:wed.toISOString().slice(0,10),methodId:method.id,methodPath:method.project===1?`week${i+1}/design/`:`methods/#${method.id}`,method:method.title,methodChapter:method.chapter,deliverable:method.deliverable,project:projects.find(p=>i+1>=p.start&&i+1<=p.end).id};
 });
 export const weekFor=id=>weeks.find(w=>w.id===id);
 export const dateLabel=date=>new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(date+'T12:00:00Z'));

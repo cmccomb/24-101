@@ -195,7 +195,7 @@ function load(id,readHash=false){
     $('demonstration').textContent=week.demo;
     $('design-considerations').textContent=week.design;
     $('coverage').textContent=week.coverage.map(key=>areas[key]).join(' · ');
-    $('wednesday-method').innerHTML=`Wednesday, ${dateLabel(week.wednesday)}: <a href="./methods/#${week.methodId}">${week.method}</a>. ${week.deliverable}`;
+    $('wednesday-method').innerHTML=`Wednesday, ${dateLabel(week.wednesday)}: <a href="./${week.methodPath}">${week.method}</a>. ${week.deliverable}`;
     $('project-transfer').textContent=week.transfer;
   }
   const schedule=week?.id==='buggy'?`Monday immediately before Spring Carnival · ${dateLabel(week.meeting)}, ${week.meeting.slice(0,4)}`:current.schedule;

@@ -65,7 +65,7 @@ GitHub Pages deploys the `site/` directory after every push to `main`, following
 
 ## Stable weekly links
 
-Use `/24-101/week1/` through `/24-101/week14/` for the course-plan rows. The course plan links directly to each system and design method. Run `npm run routes` after changing the set of instructional weeks. The test suite checks that the generated pages are current.
+Use `/24-101/week1/` through `/24-101/week14/` for the course-plan rows. The course plan links directly to each system and design method. Project 1 activities use `/24-101/week1/design/` through `/24-101/week3/design/` and share the tape-dispenser case in `site/project-1/`. Run `npm run routes` after changing the set of instructional weeks. The test suite checks that the generated pages are current.
 
 ## Source layout
 
@@ -92,7 +92,7 @@ Use `/24-101/week1/` through `/24-101/week14/` for the course-plan rows. The cou
 | `tests/physics.test.mjs` | Parameter bounds, conservation, scaling and numerical convergence checks |
 | `tests/engineering.test.mjs` | Conservation accounts, requirement equality and feasibility, input roles and applicability |
 | `tests/design.test.mjs` | Identity, contrast and asset-version checks |
-| `tests/methods.test.mjs` | Fourteen-method mapping, all 68 visible control effects and independent decision checks |
+| `tests/methods.test.mjs` | Fourteen-method mapping, Project 1 requirement checks and test coverage, and independent decision checks |
 | `tests/visual-models.test.mjs` | 126 animated scene configurations, physical directions, liquid conservation, attached springs, fixed brew flow and common-clock Buggy dynamics |
 | `tests/fabrication.test.mjs` | Parser modes, units, extrusion, curves, envelopes, material comparisons and timing |
 

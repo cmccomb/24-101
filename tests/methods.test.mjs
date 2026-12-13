@@ -1,15 +1,21 @@
 import assert from 'node:assert/strict';
 import {methods,methodFor,defaultsFor,evaluateMethod,textbook} from '../site/methods-data.js';
-import {weeks,projects} from '../site/course.js';
+import {weeks,projects,courseMethods} from '../site/course.js';
+import {
+ defaultRelationships,needs,passes,planTests,requirementComparisons,slideRequirement,
+ specifications,technicalPriorities,testBudget,
+} from '../site/project-1/case.js';
+import {checkNeed,checkRequirement} from '../site/project-1/feedback.js';
 
-assert.equal(methods.length,14);
-assert.equal(new Set(methods.map(method=>method.id)).size,14);
+assert.equal(courseMethods.length,14);
+assert.equal(new Set(courseMethods.map(method=>method.id)).size,14);
 assert.equal(textbook.edition,'7th edition');
 assert.equal(textbook.isbn,'9781260043655');
-assert.deepEqual(methods.map(method=>method.project),projects.flatMap(project=>Array(project.end-project.start+1).fill(project.id)));
-assert.deepEqual(weeks.map(week=>week.methodId),methods.map(method=>method.id));
-assert.deepEqual(methods.map(method=>method.title),[
- 'Opportunity sizing worksheet','Affinity diagram','House of Quality (QFD)','Critical Path Method (CPM)',
+assert.deepEqual(courseMethods.map(method=>method.project),projects.flatMap(project=>Array(project.end-project.start+1).fill(project.id)));
+assert.deepEqual(weeks.map(week=>week.methodId),courseMethods.map(method=>method.id));
+assert.deepEqual(weeks.slice(0,3).map(week=>week.methodPath),['week1/design/','week2/design/','week3/design/']);
+assert.deepEqual(courseMethods.map(method=>method.title),[
+ 'Interview to testable requirement','House of Quality','Prototype test coverage','Critical Path Method (CPM)',
  'Design-by-analogy concept generator','Morphological chart','Pugh matrix + sensitivity check',
  'Failure Modes and Effects Analysis','Confidence-interval concept test','Design Structure Matrix (DSM)',
  'Monte Carlo robustness assessment','Design-for-assembly worksheet','Break-even + service reserve',
@@ -39,12 +45,46 @@ for(const method of methods){
 
 const critical=evaluateMethod('critical-path',defaultsFor(methodFor('critical-path'))).visual;
 assert.equal(critical.total,8);assert.equal(critical.critical,'Frame');assert.equal(critical.margin,1);
-const sizing=evaluateMethod('mission',defaultsFor(methodFor('mission'))).visual;
-assert.equal(sizing.hours,160);assert.ok(Math.abs(sizing.material-28.8)<1e-9);assert.ok(sizing.clears);
-const affinity=evaluateMethod('needs',defaultsFor(methodFor('needs'))).visual;
-assert.equal(affinity.coverage,3);assert.equal(affinity.weak,0);assert.ok(affinity.fit>.8);
-const qfd=evaluateMethod('prototype',defaultsFor(methodFor('prototype'))).visual;
-assert.equal(qfd.scores[0].name,'Pad friction');assert.ok(qfd.gap>5);
+const expectedRequirement={syntax:true,condition:true,metric:true,threshold:true,units:true};
+assert.deepEqual(checkRequirement(slideRequirement),expectedRequirement);
+assert.deepEqual(checkRequirement(requirementComparisons[0].statement),expectedRequirement);
+assert.deepEqual(checkRequirement(slideRequirement.replace('When ','After ')),{...expectedRequirement,syntax:false});
+assert.deepEqual(checkRequirement(slideRequirement.replace('10 N','20 N')),{...expectedRequirement,condition:false});
+assert.deepEqual(checkRequirement(slideRequirement.replace('dry laminate','wet laminate')),{...expectedRequirement,condition:false});
+assert.deepEqual(checkRequirement(
+ 'When tape is pulled vertically with a force of 10 N on a horizontal dry laminate workbench, the dispenser shall slide no more than 5 mm.'
+),{...expectedRequirement,condition:false});
+assert.deepEqual(checkRequirement(slideRequirement.replace('slide','vibrate')),{...expectedRequirement,metric:false});
+assert.deepEqual(checkRequirement(slideRequirement.replace('no more than 5','at least 5')),{...expectedRequirement,threshold:false});
+assert.deepEqual(checkRequirement(slideRequirement.replace('no more than 5','less than 5')),{...expectedRequirement,threshold:false});
+assert.deepEqual(checkRequirement(slideRequirement.replace('5 mm','5 cm')),{...expectedRequirement,units:false});
+assert.deepEqual(checkRequirement(slideRequirement.replace('no more than 5 mm','≤ 5mm')),expectedRequirement);
+assert.deepEqual(checkNeed('I need to tear tape one-handed while holding my jig.'),{task:true,constraint:true,feature:false});
+assert.equal(checkNeed('I need rubber feet.').feature,true);
+assert.deepEqual(requirementComparisons.map(item=>item.classification),['duplicate','overlap','distinct']);
+
+const weights=needs.map(need=>need.weight);
+const priorities=technicalPriorities(weights,defaultRelationships);
+assert.deepEqual(priorities.map(spec=>spec.score),[81,59,23]);
+assert.equal(priorities.find(spec=>spec.leads).id,'R1');
+assert.ok(Math.abs(priorities.reduce((sum,spec)=>sum+spec.share,0)-100)<1e-9);
+assert.equal(technicalPriorities([5,1,2],[[1,9,1],[9,3,0],[0,1,9]]).find(spec=>spec.leads).id,'R2');
+assert.ok(technicalPriorities(weights,[[0,0,0],[0,0,0],[0,0,0]]).every(spec=>spec.share===0&&!spec.leads));
+
+const labPlan=planTests(['pull','partner']);
+assert.equal(labPlan.minutes,7);
+assert.equal(labPlan.remaining,1);
+assert.ok(labPlan.validatesTask);
+assert.deepEqual(labPlan.coverage.filter(spec=>!spec.tests.length).map(spec=>spec.id),['R3']);
+const overlappingPlan=planTests(['tear-tab','partner','partner']);
+assert.equal(overlappingPlan.minutes,testBudget);
+assert.deepEqual(overlappingPlan.coverage.map(spec=>spec.tests.length),[0,2,1]);
+assert.equal(planTests(['tear-tab','partner','pull']).remaining,-3);
+assert.equal(passes(specifications[0],7),false);
+assert.equal(passes(specifications[0],5),true);
+assert.equal(passes(specifications[2],14),true);
+assert.equal(passes(specifications[2],11.9),false);
+
 const test=evaluateMethod('concept-test',defaultsFor(methodFor('concept-test'))).visual;
 assert.ok(test.low<test.p&&test.p<test.high);assert.ok(test.low<test.threshold&&test.high>test.threshold);
 const analogy=evaluateMethod('specifications',defaultsFor(methodFor('specifications'))).visual;
@@ -65,4 +105,4 @@ const review=evaluateMethod('review',{requirement:27,predicted:25.5,measured:26,
 assert.equal(review.visual.ready,true);
 
 const controlCount=methods.reduce((sum,method)=>sum+method.controls.length,0);
-console.log(`Passed 14 textbook-supported system cases, ${controlCount} live controls, project mapping and independent decision checks.`);
+console.log(`Passed Project 1 feedback, priorities and test planning, and 11 other system cases with ${controlCount} live controls.`);

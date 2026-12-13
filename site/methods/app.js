@@ -1,10 +1,11 @@
 import {methods,methodFor,defaultsFor,evaluateMethod,textbook} from '../methods-data.js?v=1.9.3';
-import {weeks,dateLabel} from '../course.js?v=1.9.3';
+import {courseMethods,weeks,dateLabel} from '../course.js?v=1.9.3';
 
 const $=id=>document.getElementById(id),esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=value=>typeof value==='number'?new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(value):value;
 const states=Object.fromEntries(methods.map(method=>[method.id,defaultsFor(method)]));
 let current=methods[0];
+const retiredLinks = { mission: weeks[0], needs: weeks[0], prototype: weeks[1] };
 
 function bar(x,y,width,height,value,max,label,valueLabel,color='var(--red)'){
  const w=Math.max(0,Math.min(width,width*value/max));return `<text x="${x}" y="${y-5}" font-size="11">${esc(label)}</text><rect x="${x}" y="${y}" width="${width}" height="${height}" fill="white" stroke="var(--color-line)"/><rect x="${x}" y="${y}" width="${w}" height="${height}" fill="${color}"/><text x="${x+width+8}" y="${y+height-3}" font-size="11">${esc(valueLabel)}</text>`;
@@ -12,15 +13,6 @@ function bar(x,y,width,height,value,max,label,valueLabel,color='var(--red)'){
 function svg(content,view='0 0 720 230'){return `<svg viewBox="${view}" role="img" aria-label="Live method diagram">${content}</svg>`;}
 function visual(result){
  const v=result.visual;
- if(v.type==='mission'){
-  const hourMax=Math.max(v.hours,v.hourGate)*1.2,materialMax=Math.max(v.material,v.materialGate)*1.2;return svg(`<text x="45" y="28" font-size="11" class="muted">OPPORTUNITY EXPOSURE · 30-WEEK YEAR</text>${bar(45,55,500,26,v.hours,hourMax,'Avoidable setup time',fmt(v.hours)+' h')}${bar(45,120,500,26,v.material,materialMax,'Avoidable sheet area',fmt(v.material)+' m²','var(--color-reference)')}<text x="45" y="183" font-size="11">Gates: ${v.hourGate} h or ${v.materialGate} m² · evidence: ${v.observed} complete setups</text><text x="45" y="212" font-size="12" class="${v.evidenceReady&&v.clears?'blue':'red'}">${!v.evidenceReady?'Evidence gate not met':v.clears?'Opportunity gate met':'Opportunity gate not met'}</text>`);
- }
- if(v.type==='needs'){
-  const keys=['start','schedule','surface'];return svg(keys.map((key,i)=>{const x=18+i*232,cards=v.assigned.filter(card=>card.cluster===key);return `<rect x="${x}" y="28" width="216" height="170" class="soft"/><text x="${x+10}" y="49" font-size="12" class="${v.labelFlag?'red':'blue'}">${esc(v.labels[key])}</text><text x="${x+10}" y="70" font-size="9" class="muted">ANCHOR</text><foreignObject x="${x+10}" y="78" width="194" height="42"><div xmlns="http://www.w3.org/1999/xhtml" style="font:11px/1.25 Open Sans;color:#202124">${esc(v.clusters[key].anchor)}</div></foreignObject>${cards.map((card,j)=>`<rect x="${x+10}" y="${128+j*31}" width="194" height="25" fill="white" stroke="${card.score<.6?'var(--color-brand)':'var(--color-line)'}"/><text x="${x+17}" y="${145+j*31}" font-size="10">${esc(card.text)} · ${fmt(card.score*100)}%</text>`).join('')}`;}).join('')+`<text x="18" y="220" font-size="11" class="muted">Approximate cluster fit ${fmt(v.fit*100)}% · ${v.weak} weak assignment${v.weak===1?'':'s'}</text>`);
- }
- if(v.type==='prototype'){
-  const x0=270,y0=70,cw=132,ch=38,scoreMap=Object.fromEntries(v.scores.map(item=>[item.name,item]));return svg(`<path d="M${x0} ${y0-5} L${x0+cw*1.5} 14 L${x0+cw*3} ${y0-5} Z" fill="white" stroke="var(--color-line)"/><line x1="${x0+cw}" x2="${x0+cw*2}" y1="${y0-5}" y2="14" stroke="var(--color-brand)"/><text x="${x0+cw*1.5}" y="33" font-size="10" text-anchor="middle" class="red">− leverage ↔ travel</text>${v.names.map((name,j)=>`<text x="${x0+j*cw+cw/2}" y="${y0+13}" font-size="10" text-anchor="middle">${esc(name)}</text>`).join('')}${v.needs.map((need,i)=>`<text x="20" y="${y0+49+i*ch}" font-size="11">${esc(need.name)} · ${need.weight}</text>`+v.matrix[i].map((value,j)=>`<rect x="${x0+j*cw}" y="${y0+22+i*ch}" width="${cw}" height="${ch}" fill="white" stroke="var(--color-line)"/><text x="${x0+j*cw+cw/2}" y="${y0+47+i*ch}" font-size="12" text-anchor="middle">${value}</text>`).join('')).join('')}${v.names.map((name,j)=>`<text x="${x0+j*cw+cw/2}" y="222" font-size="11" text-anchor="middle" class="blue">${fmt(scoreMap[name].priority)}%</text>`).join('')}`);
- }
  if(v.type==='critical'){
   const horizon=Math.max(v.total,v.deadline),scale=560/horizon,x=125,ys={Requirements:35,Frame:78,'Drive + controls':121,'Safety test':164},branchStart=x+v.req*scale,branchEnd=branchStart+Math.max(v.frame,v.drive)*scale,rows=[['Requirements',0,v.req,true],['Frame',v.req,v.frame,v.critical==='Frame'],['Drive + controls',v.req,v.drive,v.critical==='Drive + controls'],['Safety test',v.req+Math.max(v.frame,v.drive),v.safety,true]];
   return svg(rows.map(([name,start,duration,critical])=>`<text x="10" y="${ys[name]+17}" font-size="11">${name}</text><rect x="${x+start*scale}" y="${ys[name]}" width="${Math.max(2,duration*scale)}" height="24" fill="${critical?'var(--color-brand)':'var(--color-reference)'}"/><text x="${x+start*scale+6}" y="${ys[name]+17}" font-size="10" fill="white">${duration} d</text>`).join('')+`<line x1="${branchStart}" x2="${branchStart}" y1="68" y2="150" stroke="var(--color-line)"/><line x1="${branchEnd}" x2="${branchEnd}" y1="68" y2="190" stroke="var(--color-line)"/><line x1="${x+v.deadline*scale}" x2="${x+v.deadline*scale}" y1="20" y2="202" stroke="var(--color-requirement)" stroke-width="2" stroke-dasharray="5 4"/><text x="${x+v.deadline*scale}" y="215" font-size="11" text-anchor="middle" class="blue">review day ${v.deadline}</text>`);
@@ -66,23 +58,41 @@ function output(){
  $('method-visual').innerHTML=visual(result);$('method-note').textContent=result.note;$('method-decision').textContent=result.decision;
 }
 function navigation(){
- $('method-list').innerHTML=methods.map((method,i)=>`<button class="nav-item" data-method="${method.id}" ${method.id===current.id?'aria-current="page"':''}><span class="nav-number">${String(i+1).padStart(2,'0')}</span>${esc(method.title)}</button>`).join('');
- $('method-select').innerHTML=methods.map((method,i)=>`<option value="${method.id}">${i+1}. ${esc(method.title)}</option>`).join('');
+ $('method-list').innerHTML=courseMethods.map((method,i)=>{
+  const label=`<span class="nav-number">${String(i+1).padStart(2,'0')}</span>${esc(method.title)}`;
+  return method.project===1 ? `<a class="nav-item" href="../${weeks[i].methodPath}">${label}</a>`
+   : `<button class="nav-item" data-method="${method.id}">${label}</button>`;
+ }).join('');
+ $('method-select').innerHTML=courseMethods.map((method,i)=>`<option value="${method.id}">${i+1}. ${esc(method.title)}</option>`).join('');
 }
 function updateHash(){const state=states[current.id],defaults=defaultsFor(current),query=new URLSearchParams();for(const control of current.controls)if(state[control.key]!==defaults[control.key])query.set(control.key,String(state[control.key]));history.replaceState(null,'',`#${current.id}${query.size?'?'+query:''}`);}
 function load(id,readHash=false){
+ const activity = Object.hasOwn(retiredLinks,id) ? retiredLinks[id] : weeks.find(week=>week.project===1&&week.methodId===id);
+ $('moved-method').hidden=!activity;
+ if(activity){
+  $('moved-method-link').href=`../${activity.methodPath}`;
+  $('moved-method-link').textContent=`Open Week ${activity.week} · ${activity.method}`;
+ }
  current=methodFor(id)||methods[0];const state=states[current.id];
  if(readHash){const query=new URLSearchParams(location.hash.split('?')[1]||'');for(const control of current.controls){if(!query.has(control.key))continue;const raw=query.get(control.key);if(control.type==='checkbox')state[control.key]=raw==='true';else if(control.type==='range'){const value=Number(raw);if(Number.isFinite(value))state[control.key]=Math.min(control.max,Math.max(control.min,value));}else if(control.options.some(option=>option.value===raw))state[control.key]=raw;}}
- const index=methods.indexOf(current),week=weeks[index];
+ const index=courseMethods.indexOf(current),week=weeks[index];
  $('method-number').textContent=String(index+1).padStart(2,'0');$('method-short').textContent=current.short;$('method-title').textContent=current.title;$('method-claim').textContent=current.claim;$('method-system').textContent=`System case · ${current.system}`;$('method-case').textContent=current.case;$('method-evidence').textContent=current.evidence;$('method-question').textContent=current.question;$('method-limit').textContent=current.limit;$('method-context').textContent=`Week ${index+1} · Project ${current.project} · Wednesday, ${dateLabel(week.wednesday)}`;$('method-steps').innerHTML=current.steps.map(step=>`<li>${esc(step)}</li>`).join('');$('method-deliverable').textContent=current.deliverable;$('method-chapter').textContent=current.chapter;$('textbook-reference').innerHTML=`Supported by <a href="${textbook.url}" target="_blank" rel="noopener"><cite>${textbook.title}</cite>, ${textbook.edition}</a> (${textbook.authors}; ISBN ${textbook.isbn}). The interactive example is original course material.`;document.title=`${current.title} · 24-101 methods`;
- $('method-select').value=current.id;for(const button of document.querySelectorAll('[data-method]'))button.toggleAttribute('aria-current',button.dataset.method===current.id);
+ $('method-select').value=current.id;
+ for(const button of document.querySelectorAll('[data-method]')){
+  if(button.dataset.method===current.id)button.setAttribute('aria-current','page');
+  else button.removeAttribute('aria-current');
+ }
  controls();output();
 }
 
 navigation();
 const initial=location.hash.slice(1).split('?')[0];load(initial,true);
 document.addEventListener('input',event=>{const input=event.target.closest('[data-key]');if(!input)return;const control=current.controls.find(c=>c.key===input.dataset.key);states[current.id][control.key]=control.type==='checkbox'?input.checked:control.type==='range'?input.valueAsNumber:input.value;if(control.type==='range')$(`value-${control.key}`).textContent=`${fmt(input.valueAsNumber)}${control.unit?' '+control.unit:''}`;output();updateHash();});
-document.addEventListener('change',event=>{const button=event.target.closest('[data-method]');if(button){location.hash=button.dataset.method;return;}if(event.target.id==='method-select')location.hash=event.target.value;});
+$('method-select').addEventListener('change',event=>{
+ const week=weeks.find(item=>item.methodId===event.target.value);
+ if(week?.project===1)location.assign(`../${week.methodPath}`);
+ else location.hash=event.target.value;
+});
 document.addEventListener('click',event=>{const button=event.target.closest('[data-method]');if(button)location.hash=button.dataset.method;});
 $('reset').addEventListener('click',()=>{states[current.id]=defaultsFor(current);controls();output();updateHash();});
 $('share').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);$('toast').textContent='Example link copied';$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800);}catch{$('toast').textContent='Copy this page address';$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800);}});
