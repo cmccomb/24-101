@@ -1,5 +1,6 @@
-import {methods,methodFor,defaultsFor,evaluateMethod,textbook} from '../methods-data.js?v=1.11.0';
-import {courseMethods,weeks,dateLabel} from '../course.js?v=1.11.0';
+import {methods,methodFor,defaultsFor,evaluateMethod,textbook} from '../methods-data.js?v=1.12.0';
+import {courseMethods,weeks} from '../course.js?v=1.12.0';
+import {demoLocation,demoURL,isPlainClick} from '../demo-links.js?v=1.12.0';
 
 const $=id=>document.getElementById(id),esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=value=>typeof value==='number'?new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(value):value;
@@ -58,42 +59,73 @@ function output(){
  $('method-visual').innerHTML=visual(result);$('method-note').textContent=result.note;$('method-decision').textContent=result.decision;
 }
 function navigation(){
- $('method-list').innerHTML=courseMethods.map((method,i)=>{
-  const label=esc(method.title);
-  return method.project===1 ? `<a class="nav-item" href="../${weeks[i].methodPath}">${label}</a>`
-   : `<button class="nav-item" data-method="${method.id}">${label}</button>`;
- }).join('');
+ $('method-list').innerHTML=courseMethods.map(method=>
+  `<a class="nav-item" data-method="${method.id}" href="${demoURL('methods',method.id)}">${esc(method.title)}</a>`
+ ).join('');
  $('method-select').innerHTML=courseMethods.map(method=>`<option value="${method.id}">${esc(method.title)}</option>`).join('');
 }
-function updateHash(){const state=states[current.id],defaults=defaultsFor(current),query=new URLSearchParams();for(const control of current.controls)if(state[control.key]!==defaults[control.key])query.set(control.key,String(state[control.key]));history.replaceState(null,'',`#${current.id}${query.size?'?'+query:''}`);}
-function load(id,readHash=false){
+let activeMethodRoute;
+function methodParameters(){
+ const state=states[current.id],defaults=defaultsFor(current),query=new URLSearchParams();
+ for(const control of current.controls)if(state[control.key]!==defaults[control.key])query.set(control.key,String(state[control.key]));
+ return query;
+}
+function updateAddress(){
+ const query=methodParameters();
+ history.replaceState(null,'',demoURL('methods',current.id,query));
+ activeMethodRoute=`${current.id}?${query}`;
+}
+function load(id,query){
  const activity = Object.hasOwn(retiredLinks,id) ? retiredLinks[id] : weeks.find(week=>week.project===1&&week.methodId===id);
  $('moved-method').hidden=!activity;
+ $('share').hidden=Boolean(activity);
  if(activity){
-  $('moved-method-link').href=`../${activity.methodPath}`;
+  $('moved-method-link').href=demoURL('methods',activity.methodId);
   $('moved-method-link').textContent=`Open Week ${activity.week} · ${activity.method}`;
  }
  current=methodFor(id)||methods[0];const state=states[current.id];
- if(readHash){const query=new URLSearchParams(location.hash.split('?')[1]||'');for(const control of current.controls){if(!query.has(control.key))continue;const raw=query.get(control.key);if(control.type==='checkbox')state[control.key]=raw==='true';else if(control.type==='range'){const value=Number(raw);if(Number.isFinite(value))state[control.key]=Math.min(control.max,Math.max(control.min,value));}else if(control.options.some(option=>option.value===raw))state[control.key]=raw;}}
- const index=courseMethods.indexOf(current),week=weeks[index];
- $('method-short').textContent=current.short;$('method-title').textContent=current.title;$('method-claim').textContent=current.claim;$('method-system').textContent=`System case · ${current.system}`;$('method-case').textContent=current.case;$('method-evidence').textContent=current.evidence;$('method-question').textContent=current.question;$('method-limit').textContent=current.limit;$('method-context').textContent=`Week ${index+1} · Project ${current.project} · ${dateLabel(week.wednesday)}`;$('method-steps').innerHTML=current.steps.map(step=>`<li>${esc(step)}</li>`).join('');$('method-deliverable').textContent=current.deliverable;$('method-chapter').textContent=current.chapter;$('textbook-reference').innerHTML=`Supported by <a href="${textbook.url}" target="_blank" rel="noopener"><cite>${textbook.title}</cite>, ${textbook.edition}</a> (${textbook.authors}; ISBN ${textbook.isbn}). The interactive example is original course material.`;document.title=`${current.title} · 24-101 methods`;
- $('method-select').value=current.id;
+ if(query?.size){for(const control of current.controls){if(!query.has(control.key))continue;const raw=query.get(control.key);if(control.type==='checkbox')state[control.key]=raw==='true';else if(control.type==='range'){const value=Number(raw);if(Number.isFinite(value))state[control.key]=Math.min(control.max,Math.max(control.min,value));}else if(control.options.some(option=>option.value===raw))state[control.key]=raw;}}
+ const week=weeks.find(item=>item.methodId===current.id);
+ $('method-short').textContent=current.short;$('method-title').textContent=current.title;$('method-claim').textContent=current.claim;$('method-system').textContent=`System case · ${current.system}`;$('method-case').textContent=current.case;$('method-evidence').textContent=current.evidence;$('method-question').textContent=current.question;$('method-limit').textContent=current.limit;$('method-context').textContent=`Week ${week.week} · Project ${week.project}`;$('method-steps').innerHTML=current.steps.map(step=>`<li>${esc(step)}</li>`).join('');$('method-deliverable').textContent=current.deliverable;$('method-chapter').textContent=current.chapter;$('textbook-reference').innerHTML=`Supported by <a href="${textbook.url}" target="_blank" rel="noopener"><cite>${textbook.title}</cite>, ${textbook.edition}</a> (${textbook.authors}; ISBN ${textbook.isbn}). The interactive example is original course material.`;document.title=`${current.title} · 24-101 methods`;
+ $('method-select').value=activity?.methodId ?? current.id;
  for(const button of document.querySelectorAll('[data-method]')){
-  if(button.dataset.method===current.id)button.setAttribute('aria-current','page');
+  if(button.dataset.method===(activity?.methodId ?? current.id))button.setAttribute('aria-current','page');
   else button.removeAttribute('aria-current');
  }
  controls();output();
 }
 
+function syncMethodRoute(){
+ const route=demoLocation('methods');
+ const known=courseMethods.some(method=>method.id===route.id)||Object.hasOwn(retiredLinks,route.id);
+ if(route.id&&!known&&activeMethodRoute)return;
+ const id=known?route.id:methods[0].id;
+ const key=`${id}?${route.parameters}`;
+ if(key===activeMethodRoute)return;
+ activeMethodRoute=key;
+ load(id,route.parameters);
+}
+function openMethod(id){
+ const destination=demoURL('methods',id);
+ if(destination.href===location.href)return;
+ if(!methodFor(id)){
+  location.assign(destination);
+  return;
+ }
+ history.pushState(null,'',destination);
+ syncMethodRoute();
+ window.scrollTo(0,0);
+}
 navigation();
-const initial=location.hash.slice(1).split('?')[0];load(initial,true);
-document.addEventListener('input',event=>{const input=event.target.closest('[data-key]');if(!input)return;const control=current.controls.find(c=>c.key===input.dataset.key);states[current.id][control.key]=control.type==='checkbox'?input.checked:control.type==='range'?input.valueAsNumber:input.value;if(control.type==='range')$(`value-${control.key}`).textContent=`${fmt(input.valueAsNumber)}${control.unit?' '+control.unit:''}`;output();updateHash();});
-$('method-select').addEventListener('change',event=>{
- const week=weeks.find(item=>item.methodId===event.target.value);
- if(week?.project===1)location.assign(`../${week.methodPath}`);
- else location.hash=event.target.value;
+syncMethodRoute();
+document.addEventListener('input',event=>{const input=event.target.closest('[data-key]');if(!input)return;const control=current.controls.find(c=>c.key===input.dataset.key);states[current.id][control.key]=control.type==='checkbox'?input.checked:control.type==='range'?input.valueAsNumber:input.value;if(control.type==='range')$(`value-${control.key}`).textContent=`${fmt(input.valueAsNumber)}${control.unit?' '+control.unit:''}`;output();updateAddress();});
+$('method-select').addEventListener('change',event=>openMethod(event.target.value));
+$('method-list').addEventListener('click',event=>{
+ const link=event.target.closest('[data-method]');
+ if(!link||!isPlainClick(event))return;
+ event.preventDefault();
+ openMethod(link.dataset.method);
 });
-document.addEventListener('click',event=>{const button=event.target.closest('[data-method]');if(button)location.hash=button.dataset.method;});
-$('reset').addEventListener('click',()=>{states[current.id]=defaultsFor(current);controls();output();updateHash();});
-$('share').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);$('toast').textContent='Example link copied';$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800);}catch{$('toast').textContent='Copy this page address';$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800);}});
-addEventListener('hashchange',()=>load(location.hash.slice(1).split('?')[0],true));
+$('reset').addEventListener('click',()=>{states[current.id]=defaultsFor(current);controls();output();updateAddress();});
+$('share').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(demoURL('methods',current.id,methodParameters()).href);$('toast').textContent='Example link copied';$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800);}catch{$('toast').textContent='Copy this page address';$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800);}});
+for(const event of ['popstate','hashchange'])window.addEventListener(event,syncMethodRoute);

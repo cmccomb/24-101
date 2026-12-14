@@ -1,5 +1,6 @@
-import {methods} from './methods-data.js?v=1.11.0';
-import {projectOneMethods} from './project-1/case.js?v=1.11.0';
+import {demoPath} from './demo-links.js?v=1.12.0';
+import {methods} from './methods-data.js?v=1.12.0';
+import {projectOneMethods} from './project-1/case.js?v=1.12.0';
 
 export const courseMethods=[...projectOneMethods,...methods];
 
@@ -39,7 +40,7 @@ const sessions={
 };
 export const weeks=resolveOrder(calendar.mondays,calendar.carnival).map((id,i)=>{
  const [title,coverage,demo,design,transfer]=id?sessions[id]:['No systems session',[]],method=courseMethods[i],monday=calendar.mondays[i],wed=new Date(monday+'T12:00:00Z');wed.setUTCDate(wed.getUTCDate()+2);
- return {week:i+1,id,title,coverage,demo,design,transfer,monday,meeting:id?monday:null,wednesday:wed.toISOString().slice(0,10),methodId:method.id,methodPath:method.project===1?`week${i+1}/design/`:`methods/#${method.id}`,method:method.title,methodChapter:method.chapter,deliverable:method.deliverable,project:projects.find(p=>i+1>=p.start&&i+1<=p.end).id};
+ return {week:i+1,id,title,coverage,demo,design,transfer,monday,meeting:id?monday:null,wednesday:wed.toISOString().slice(0,10),methodId:method.id,methodPath:demoPath('methods',method.id),method:method.title,methodChapter:method.chapter,deliverable:method.deliverable,project:projects.find(p=>i+1>=p.start&&i+1<=p.end).id};
 });
 export const weekFor=id=>weeks.find(w=>w.id===id);
 export const dateLabel=date=>new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(date+'T12:00:00Z'));

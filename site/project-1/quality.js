@@ -1,9 +1,9 @@
-import { needs, specifications, targetLabel } from './case.js?v=1.11.0';
+import { needs, specifications, targetLabel } from './case.js?v=1.12.0';
 import {
   adjustedWeights, benchmarks, defaultGoals, defaultRelationships, ratingScale,
   relationshipScale, roofPairs, roofScale, startingPriorities, targetShortfall,
   technicalPriorities,
-} from './quality-model.js?v=1.11.0';
+} from './quality-model.js?v=1.12.0';
 
 const format = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
 const number = value => format.format(value);

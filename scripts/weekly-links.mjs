@@ -1,5 +1,8 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { courseMethods, dateLabel, weeks } from '../site/course.js';
+import { posix } from 'node:path';
+import { courseMethods, weeks } from '../site/course.js';
+import { demoPath } from '../site/demo-links.js';
+import { allSystems } from '../site/systems.js';
 
 const check = process.argv.includes('--check');
 const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
@@ -44,8 +47,8 @@ function activityPage(week) {
 <body class="methods-lab project-one-method">
   <a class="skip" href="#main">Skip to activity</a>
   <header class="site-header">
-    <a class="course-title" href="../../"><strong>24-101</strong><span>Fundamentals of Mechanical Engineering</span></a>
-    <div class="header-links"><a href="../../">Engineering systems</a><a href="../../course/#week${week.week}">Course plan</a><a href="https://github.com/cmccomb/24-101">Source</a></div>
+    <a class="course-title" href="../../systems/"><strong>24-101</strong><span>Fundamentals of Mechanical Engineering</span></a>
+    <div class="header-links"><a href="../../systems/">Engineering systems</a><a href="../" aria-current="true">Design methods</a></div>
   </header>
   <div class="page methods-page">
     <aside class="sidebar" aria-label="Design methods">
@@ -61,7 +64,7 @@ ${navigation}
 ${options}
           </select>
         </label>
-        <p class="course-context">Week ${week.week} · Project ${week.project} · ${dateLabel(week.wednesday)}</p>
+        <p class="course-context">Week ${week.week} · Project ${week.project}</p>
         <p class="system-name">${method.system}</p>
         <h1>${method.title}</h1>
       </header>
@@ -80,10 +83,31 @@ ${options}
 `;
 }
 
-function writeRoute(path, html) {
+function demoPage(template, depth, title) {
+  const prefix = '../'.repeat(depth);
+  return template.replace(/(href|src)="(\.\.?\/[^"]*)"/g,
+    (_, attribute, path) => `${attribute}="${posix.normalize(prefix + path)}"`
+  ).replace(/<title>[^<]+<\/title>/, `<title>${title} · 24-101</title>`);
+}
+
+function oldCoursePage() {
+  const paths = weeks.map(week => `../${week.methodPath}`);
+  return redirectPage('Design methods', '../methods/').replace(
+    '  <meta http-equiv="refresh" content="0; url=../methods/">',
+    `  <script>
+    const weeklyDemos = ${JSON.stringify(paths)};
+    const week = /^#week([1-9]|1[0-4])$/.exec(location.hash);
+    location.replace(week ? weeklyDemos[Number(week[1]) - 1] : '../methods/');
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=../methods/"></noscript>`
+  );
+}
+
+function writeRoute(path, html, generated = false) {
   const directory = new URL(`../site/${path}`, import.meta.url);
   const file = new URL('index.html', directory);
   if (check) {
+    if (generated) return;
     if (readFileSync(file, 'utf8') !== html) {
       throw Error(`${file.pathname} is out of date. Run npm run routes.`);
     }
@@ -93,7 +117,19 @@ function writeRoute(path, html) {
   }
 }
 
+const systemsTemplate = readFileSync(new URL('../site/index.html', import.meta.url), 'utf8');
+const methodsTemplate = readFileSync(new URL('../site/methods/index.html', import.meta.url), 'utf8');
+
+writeRoute('course/', oldCoursePage());
+writeRoute('systems/', demoPage(systemsTemplate, 1, 'Engineering systems'), true);
+for (const system of allSystems) {
+  writeRoute(demoPath('systems', system.id), demoPage(systemsTemplate, 2, system.title), true);
+}
 for (const week of weeks) {
-  writeRoute(`week${week.week}/`, redirectPage(`Week ${week.week} plan`, `../course/#week${week.week}`));
-  if (week.project === 1) writeRoute(week.methodPath, activityPage(week));
+  writeRoute(`week${week.week}/`, redirectPage(week.method, `../${week.methodPath}`));
+  if (week.project === 1) {
+    writeRoute(`week${week.week}/design/`, redirectPage(week.method, `../../${week.methodPath}`));
+  }
+  const html = week.project === 1 ? activityPage(week) : demoPage(methodsTemplate, 1, week.method);
+  writeRoute(week.methodPath, html, true);
 }

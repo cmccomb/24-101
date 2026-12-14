@@ -1,14 +1,14 @@
 # 24-101 · MechE Systems + Methods Lab
 
-[Open the systems lab](https://cmccomb.com/24-101/) · [Open the methods lab](https://cmccomb.com/24-101/methods/) · [Course plan](https://cmccomb.com/24-101/course/) · [Shared course list](COURSE.md) · [Method-case review](METHODS_REVIEW.md) · [Physics model review](PHYSICS_REVIEW.md) · [Design reference](https://cmccomb.com/24-101/design/) · [Design specification](DESIGN.md) · [CMU 24-101](https://www.meche.engineering.cmu.edu/education/courses/24-101.html)
+[Engineering systems](https://cmccomb.com/24-101/systems/) · [Design methods](https://cmccomb.com/24-101/methods/)
 
-Thirteen engineering systems introduce the breadth of CMU MechE through demonstrations, calculation breakdowns and design considerations. Laser cutting is the Week 2 demo. FDM printing is taught in Week 5 alongside Project 2’s flight-recorder mount lab. Fourteen design methods directly support three sequential projects lasting 3, 4 and 7 weeks. [The course plan](COURSE.md) records each system, method, project deliverable and core-area connection. The alphabetical catalogue includes further physics examples.
+The engineering systems catalogue uses demonstrations, calculations and design considerations to introduce mechanical engineering. Fourteen design methods connect to the three projects.
 
 ## Practice a product-development method
 
 The methods lab turns the adopted seventh edition of *Product Design and Development* by Karl T. Ulrich, Steven Eppinger and Maria C. Yang into a project-facing sequence. It is a content spine, not a chapter-by-chapter march through the book.
 
-Project 1 follows one synthetic tape-dispenser case from interview and testable requirement to House of Quality and prototype test coverage. Students compare requirements, confirm a build decision, and choose tests within a time budget. Open the three activities from the [course plan](https://cmccomb.com/24-101/course/).
+Project 1 follows one synthetic tape-dispenser case. Students compare requirements, confirm a build decision, and choose tests within a time budget. [Interview to testable requirement](https://cmccomb.com/24-101/methods/interview-requirement/) · [House of Quality](https://cmccomb.com/24-101/methods/house-of-quality/) · [Prototype test coverage](https://cmccomb.com/24-101/methods/test-coverage/)
 
 Projects 2 and 3 use eleven system-specific examples, including the Critical Path Method, design by analogy, a morphological chart, a Pugh matrix, FMEA, a confidence-interval concept test, a Design Structure Matrix, Monte Carlo robustness, design for assembly, break-even analysis, and a requirements verification matrix. Their shared links preserve non-default assumptions in the URL. All examples run in the browser using original course material and synthetic case data.
 
@@ -45,7 +45,7 @@ There are no student accounts, analytics or external runtime dependencies. Three
 
 ## Run locally
 
-Requires Python 3 for the development server; Node.js 24 is used for tests.
+Requires Python 3 and Node.js 24.
 
 ```sh
 git clone https://github.com/cmccomb/24-101.git
@@ -53,7 +53,7 @@ cd 24-101
 npm start
 ```
 
-Open http://localhost:8765. No dependency installation or build is needed. Use a server rather than opening `index.html` with `file://`, because browsers restrict JavaScript modules on local files.
+Open http://localhost:8765. The start command generates the demo pages and serves them over HTTP.
 
 ```sh
 npm test
@@ -61,18 +61,18 @@ npm test
 
 ## Publish
 
-GitHub Pages deploys the `site/` directory after every push to `main`, following successful calculation and syntax checks. Pull requests run validation without deploying. The workflow is in [`.github/workflows/pages.yml`](.github/workflows/pages.yml).
+After validation on `main`, GitHub Pages generates the demo pages and deploys the `site/` directory. [Deployment workflow](.github/workflows/pages.yml)
 
-## Stable weekly links
+## Demo links
 
-Use `/24-101/week1/` through `/24-101/week14/` for the course-plan rows. The course plan links directly to each system and design method. Project 1 activities use `/24-101/week1/design/` through `/24-101/week3/design/` and share the tape-dispenser case in `site/project-1/`. Run `npm run routes` after changing the set of instructional weeks. The test suite checks that the generated pages are current.
+Each catalogue uses a matching structure. Systems open at `/24-101/systems/<id>/`, and design methods open at `/24-101/methods/<id>/`. The previous weekly addresses redirect to their associated activity. Older share links can still load their saved inputs.
 
 ## Source layout
 
 | File | Purpose |
 | --- | --- |
 | `site/course.js` | Canonical 14-week schedule, 3/4/7 project blocks, teaching notes, coverage and Carnival swap |
-| `site/course/` | Public course plan and core-area coverage map |
+| `site/demo-links.js` | Named demo routes and compatibility with older share links |
 | `site/project-1/` | Shared tape-dispenser case, requirement feedback, and the three Project 1 activities |
 | `site/methods-data.js` | Methods, textbook mapping, controls, and decision calculations for Projects 2 and 3 |
 | `site/methods/` | Responsive working examples for the design methods |
