@@ -53,7 +53,7 @@ Project 1 follows a synthetic tape-dispenser case from interview to build decisi
 - **System case:** One-handed tape dispenser.
 - **Textbook support:** Chapter 6 · Product Specifications.
 - **Decision:** Use weighted needs and engineering metrics to decide what to change first.
-- **Evidence available:** Three needs and their provisional relationships to slide distance, tear time, and exposed tape length.
+- **Evidence available:** Three needs, provisional technical relationships, and synthetic user ratings and engineering benchmarks for three designs.
 - **Question:** Which metric deserves attention, and what feature will you change or keep before cutting?
 - **Model boundary:** Weights and relationship strengths are judgments. Test results establish whether the prototype meets the targets.
 - **Project evidence:** P1: bring partner evidence and draft CAD on January 27. Confirm one build decision before exporting the DXFs due that evening.

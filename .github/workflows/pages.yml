@@ -34,6 +34,7 @@ jobs:
           node --check site/course/plan.js
           node --check site/methods/app.js
           node --check site/project-1/activity.js
+          node --check site/project-1/quality.js
           node --check site/systems.js
           node --check site/engineering.js
           node --check site/fabrication.js
