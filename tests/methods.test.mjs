@@ -2,10 +2,12 @@ import assert from 'node:assert/strict';
 import {methods,methodFor,defaultsFor,evaluateMethod,textbook} from '../site/methods-data.js';
 import {weeks,projects,courseMethods} from '../site/course.js';
 import {
- defaultRelationships,needs,passes,planTests,requirementComparisons,slideRequirement,
- specifications,technicalPriorities,testBudget,
+ needs,passes,planTests,requirementComparisons,slideRequirement,specifications,testBudget,
 } from '../site/project-1/case.js';
 import {checkNeed,checkRequirement} from '../site/project-1/feedback.js';
+import {
+ adjustedWeights,benchmarks,defaultRelationships,defaultGoals,roofPairs,targetShortfall,technicalPriorities,
+} from '../site/project-1/quality-model.js';
 
 assert.equal(courseMethods.length,14);
 assert.equal(new Set(courseMethods.map(method=>method.id)).size,14);
@@ -70,6 +72,17 @@ assert.equal(priorities.find(spec=>spec.leads).id,'R1');
 assert.ok(Math.abs(priorities.reduce((sum,spec)=>sum+spec.share,0)-100)<1e-9);
 assert.equal(technicalPriorities([5,1,2],[[1,9,1],[9,3,0],[0,1,9]]).find(spec=>spec.leads).id,'R2');
 assert.ok(technicalPriorities(weights,[[0,0,0],[0,0,0],[0,0,0]]).every(spec=>spec.share===0&&!spec.leads));
+assert.deepEqual(technicalPriorities(weights,[[9,9,0],[0,0,0],[0,0,0]]).filter(spec=>spec.leads).map(spec=>spec.id),['R1','R2']);
+assert.deepEqual(adjustedWeights(weights,defaultGoals),[10,8,2]);
+assert.deepEqual(technicalPriorities(adjustedWeights(weights,defaultGoals),defaultRelationships).map(spec=>spec.score),[162,116,28]);
+assert.deepEqual(roofPairs.map(pair=>pair.metrics.join('–')).sort(),['R1–R2','R1–R3','R2–R3']);
+for (const benchmark of benchmarks) {
+ assert.equal(benchmark.ratings.length,needs.length);
+ assert.deepEqual(Object.keys(benchmark.estimates),specifications.map(spec=>spec.id));
+}
+assert.equal(targetShortfall(specifications[0],benchmarks[0].estimates.R1),3);
+assert.equal(targetShortfall(specifications[0],benchmarks[1].estimates.R1),0);
+assert.equal(targetShortfall(specifications[2],benchmarks[2].estimates.R3),3);
 
 const labPlan=planTests(['pull','partner']);
 assert.equal(labPlan.minutes,7);

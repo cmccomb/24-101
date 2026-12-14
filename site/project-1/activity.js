@@ -1,9 +1,9 @@
 import {
-  defaultRelationships, interview, needs, passes, planTests,
-  pullForce, relationshipScale, requirementComparisons, slideRequirement, specifications, targetLabel,
-  technicalPriorities, testBudget, testOptions, workSurface,
-} from './case.js?v=1.10.1';
-import { checkNeed, checkRequirement } from './feedback.js?v=1.10.1';
+  interview, passes, planTests, pullForce, requirementComparisons,
+  slideRequirement, specifications, targetLabel, testBudget, testOptions, workSurface,
+} from './case.js?v=1.11.0';
+import { checkNeed, checkRequirement } from './feedback.js?v=1.11.0';
+import { houseOfQuality } from './quality.js?v=1.11.0';
 
 const byId = id => document.getElementById(id);
 const activity = byId('activity');
@@ -96,91 +96,6 @@ function interviewExercise() {
         comparison.explanation : 'Compare the test conditions, the measured quantity, and the limit. Try again.';
     });
   }
-}
-
-function relationshipOptions(values, chosen) {
-  return values.map(value => `<option${value === chosen ? ' selected' : ''}>${value}</option>`).join('');
-}
-
-function houseOfQuality() {
-  activity.innerHTML = `
-    <section>
-      <h2>Need–metric matrix</h2>
-      <p>The user wants to tear tape with one hand while holding a workpiece. Change one need weight and one relationship, then see whether the leading metric changes.</p>
-      <p class="muted">Need weight ranges from 1 to 5. Relationships are 0 (none), 1 (weak), 3 (moderate), or 9 (strong). The starting judgments and targets are synthetic.</p>
-      <div class="table-frame" role="region" aria-label="Editable House of Quality matrix" tabindex="0">
-        <table id="matrix" class="matrix">
-          <colgroup span="2"></colgroup><colgroup span="3"></colgroup>
-          <thead>
-            <tr><th colspan="2" scope="colgroup">User needs</th><th colspan="3" scope="colgroup">Engineering metrics</th></tr>
-            <tr><th scope="col">Need</th><th scope="col">Weight</th>${specifications.map(spec =>
-              `<th scope="col">${spec.id} · ${spec.metric}<br><small>${targetLabel(spec)}</small></th>`).join('')}</tr>
-          </thead>
-          <tbody>${needs.map((need, row) => `
-            <tr>
-              <th scope="row">${need.name}</th>
-              <td><select name="weight" aria-label="Weight for ${need.name}">${relationshipOptions([1, 2, 3, 4, 5], need.weight)}</select></td>
-              ${specifications.map((spec, column) => `
-                <td><select name="relationship" data-row="${row}" data-column="${column}" aria-label="${need.name} to ${spec.metric}">${relationshipOptions(relationshipScale, defaultRelationships[row][column])}</select></td>`).join('')}
-            </tr>`).join('')}</tbody>
-          <tfoot><tr><th colspan="2" scope="row">Technical priority</th>${specifications.map(spec =>
-            `<td id="score-${spec.id}"></td>`).join('')}</tr></tfoot>
-        </table>
-      </div>
-      <p id="priority" class="callout" role="status"></p>
-      <p class="muted">For each metric, add up weight × relationship across the three needs. The percentages show each metric’s share of the total.</p>
-      <p><b>Technical tradeoff (roof)</b> Moving the cutter closer to the tape guide may make tearing faster and leave a shorter tape end to grasp. Check both R2 and R3 if you move it.</p>
-      <details class="example"><summary>Specification conditions</summary>${requirementsList()}</details>
-    </section>
-    <form id="build-form" class="activity-section record-form">
-      <h2>Build decision before DXF export</h2>
-      <label for="build-metric">Metric your decision addresses</label>
-      <select id="build-metric" required>
-        <option value="">Choose a metric</option>
-        ${specifications.map(spec => `<option value="${spec.id}">${spec.id} · ${spec.metric}</option>`).join('')}
-      </select>
-      <label for="build-decision">What will you change or keep, and why?</label>
-      <textarea id="build-decision" rows="2" maxlength="350" required></textarea>
-      <button class="primary" type="submit">Confirm build decision</button>
-      <p id="build-summary" class="callout" role="status" hidden></p>
-    </form>`;
-
-  const matrix = byId('matrix');
-  const summary = byId('build-summary');
-  const form = byId('build-form');
-
-  function updatePriorities() {
-    const weights = Array.from(matrix.querySelectorAll('[name="weight"]'), select => Number(select.value));
-    const relationships = weights.map(() => []);
-    for (const select of matrix.querySelectorAll('[name="relationship"]')) {
-      relationships[select.dataset.row][select.dataset.column] = Number(select.value);
-    }
-    const priorities = technicalPriorities(weights, relationships);
-    for (const metric of priorities) {
-      const cell = byId(`score-${metric.id}`);
-      cell.classList.toggle('leader', metric.leads);
-      cell.innerHTML = `<strong>${metric.score}</strong><br><small>${metric.share.toFixed(1)}%</small>`;
-    }
-    const leaders = priorities.filter(metric => metric.leads).map(metric => `${metric.id} · ${metric.metric}`);
-    byId('priority').textContent = leaders.length === 0 ? 'Set a relationship above zero to rank the metrics.'
-      : leaders.length === 1 ? `Highest priority — ${leaders[0]}` : `Tied for highest priority — ${leaders.join(' and ')}`;
-    summary.hidden = true;
-  }
-
-  matrix.addEventListener('change', updatePriorities);
-  form.addEventListener('input', () => { summary.hidden = true; });
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    const decision = byId('build-decision').value.trim();
-    if (!decision) {
-      byId('build-decision').focus();
-      return;
-    }
-    const spec = specifications.find(item => item.id === byId('build-metric').value);
-    summary.textContent = `Confirmed for ${spec.id} (${spec.metric}, ${targetLabel(spec)}). ${decision}`;
-    summary.hidden = false;
-  });
-  updatePriorities();
 }
 
 function testCoverage() {
@@ -287,7 +202,7 @@ function testCoverage() {
 
 const initialize = {
   'interview-requirement': interviewExercise,
-  'house-of-quality': houseOfQuality,
+  'house-of-quality': () => houseOfQuality(activity, requirementsList()),
   'test-coverage': testCoverage,
 };
 

@@ -22,12 +22,12 @@ export const projectOneMethods = [
     title: 'House of Quality',
     chapter: 'Chapter 6 · Product Specifications',
     claim: 'Use weighted needs and engineering metrics to decide what to change first.',
-    evidence: 'Three needs and their provisional relationships to slide distance, tear time, and exposed tape length.',
+    evidence: 'Three needs, provisional technical relationships, and synthetic user ratings and engineering benchmarks for three designs.',
     question: 'Which metric deserves attention, and what feature will you change or keep before cutting?',
     limit: 'Weights and relationship strengths are judgments. Test results establish whether the prototype meets the targets.',
     application: 'Use a technical priority and your user evidence to confirm a feature decision before making cut files.',
     deliverable: 'P1: bring partner evidence and draft CAD on January 27. Confirm one build decision before exporting the DXFs due that evening.',
-    steps: ['Adjust one need weight and one relationship, then compare the metric priorities.', 'Explain a tradeoff and decide which feature to change or keep.', 'Apply that reasoning to your project CAD before exporting.'],
+    steps: ['Adjust a need weight or relationship and inspect the priority calculation.', 'Compare concept benchmarks with the targets and use the roof to identify a metric at risk.', 'Apply that reasoning to your project CAD before exporting.'],
   },
   {
     id: 'test-coverage',
@@ -93,23 +93,6 @@ export const requirementComparisons = [
 
 export function targetLabel({ maximum, limit, unit }) {
   return `${maximum ? '≤' : '≥'} ${limit} ${unit}`;
-}
-
-export const relationshipScale = [0, 1, 3, 9];
-export const defaultRelationships = [[9, 9, 1], [9, 3, 0], [0, 1, 9]];
-
-export function technicalPriorities(weights, relationships) {
-  const scores = specifications.map((_, column) =>
-    weights.reduce((sum, weight, row) => sum + weight * relationships[row][column], 0)
-  );
-  const total = scores.reduce((sum, score) => sum + score, 0);
-
-  return scores.map((score, index) => ({
-    ...specifications[index],
-    score,
-    share: total ? 100 * score / total : 0,
-    leads: score > 0 && score === Math.max(...scores),
-  }));
 }
 
 export const testBudget = 8;
