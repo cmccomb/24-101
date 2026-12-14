@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {methods,methodFor,defaultsFor,evaluateMethod,textbook} from '../site/methods-data.js';
 import {weeks,projects,courseMethods} from '../site/course.js';
+import {demoLocation,demoURL} from '../site/demo-links.js';
 import {
  needs,passes,planTests,requirementComparisons,slideRequirement,specifications,testBudget,
 } from '../site/project-1/case.js';
@@ -15,7 +16,16 @@ assert.equal(textbook.edition,'7th edition');
 assert.equal(textbook.isbn,'9781260043655');
 assert.deepEqual(courseMethods.map(method=>method.project),projects.flatMap(project=>Array(project.end-project.start+1).fill(project.id)));
 assert.deepEqual(weeks.map(week=>week.methodId),courseMethods.map(method=>method.id));
-assert.deepEqual(weeks.slice(0,3).map(week=>week.methodPath),['week1/design/','week2/design/','week3/design/']);
+assert.deepEqual(weeks.map(week=>week.methodPath),courseMethods.map(method=>`methods/${method.id}/`));
+for(const [catalogue,id,key] of [['systems','laser','speed'],['methods','critical-path','frame']]){
+ const canonical=demoURL(catalogue,id,new URLSearchParams({[key]:'4'}));
+ const legacy=new URL(`../#${id}?${key}=4`,canonical);
+ for(const url of [canonical,legacy]){
+  const route=demoLocation(catalogue,url);
+  assert.equal(route.id,id);
+  assert.equal(route.parameters.get(key),'4');
+ }
+}
 assert.deepEqual(courseMethods.map(method=>method.title),[
  'Interview to testable requirement','House of Quality','Prototype test coverage','Critical Path Method (CPM)',
  'Design-by-analogy concept generator','Morphological chart','Pugh matrix + sensitivity check',

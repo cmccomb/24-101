@@ -1,11 +1,11 @@
 {
   "name": "24-101-systems-lab",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "private": true,
   "type": "module",
   "repository": "github:cmccomb/24-101",
   "scripts": {
-    "start": "python3 -m http.server 8765 --directory site",
+    "start": "node scripts/weekly-links.mjs && python3 -m http.server 8765 --directory site",
     "tokens": "node scripts/design-tokens.mjs",
     "routes": "node scripts/weekly-links.mjs",
     "test": "node scripts/design-tokens.mjs --check && node tests/design.test.mjs && node tests/physics.test.mjs && node tests/engineering.test.mjs && node tests/fabrication.test.mjs && node scripts/course-plan.mjs --check && node scripts/weekly-links.mjs --check && node tests/course.test.mjs && node tests/methods.test.mjs && node tests/visual-models.test.mjs"

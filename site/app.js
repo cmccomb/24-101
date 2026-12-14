@@ -1,9 +1,10 @@
-import {visualGuides} from './physics-models.js?v=1.11.0';
-import {weekFor, dateLabel, areas} from './course.js?v=1.11.0';
-import {systems, allSystems, defaults, fmt} from './systems.js?v=1.11.0';
-import {lessons, lessonFor, engineering, requirement, perturbation} from './engineering.js?v=1.11.0';
-import {machines, laserMaterials, maxFileBytes, jobSystem, finishJob} from './fabrication.js?v=1.11.0';
-import {createViewer} from './models.js?v=1.11.0';
+import {visualGuides} from './physics-models.js?v=1.12.0';
+import {weekFor, areas} from './course.js?v=1.12.0';
+import {demoLocation, demoURL, isPlainClick} from './demo-links.js?v=1.12.0';
+import {systems, allSystems, defaults, fmt} from './systems.js?v=1.12.0';
+import {lessons, lessonFor, engineering, requirement, perturbation} from './engineering.js?v=1.12.0';
+import {machines, laserMaterials, maxFileBytes, jobSystem, finishJob} from './fabrication.js?v=1.12.0';
+import {createViewer} from './models.js?v=1.12.0';
 
 const $=id=>document.getElementById(id);
 const exampleParts={
@@ -59,7 +60,7 @@ playbackLabel();
 
 function navigation(){
   const catalogue=[...allSystems].sort((a,b)=>a.title.localeCompare(b.title,'en'));
-  $('system-list').innerHTML=catalogue.map(s=>`<button class="nav-item" data-system="${s.id}">${s.title}</button>`).join('');
+  $('system-list').innerHTML=catalogue.map(s=>`<a class="nav-item" data-system="${s.id}" href="${demoURL('systems',s.id)}">${s.title}</a>`).join('');
   $('system-select').innerHTML=catalogue.map(s=>`<option value="${s.id}">${s.title}</option>`).join('');
 }
 function controls(){
@@ -171,35 +172,32 @@ function showLocalResponse(){
   $('local-response').textContent=`Changing ${p.label.toLowerCase()} from ${fmt(probe.from,3)} to ${fmt(probe.to,3)} ${p.unit} changes ${m.label.toLowerCase()} by ${delta>0?'+':''}${fmt(delta,3)} ${m.unit==='%'?'percentage points':m.unit}.`;
 }
 function update(){result=current.calc(params);account=engineering(current,params,result);showResults();showAccount();showRequirement();chart();showLocalResponse();showEquations();showJobSummary();}
-function load(id,readHash=false){
+function load(id,query){
   const source=allSystems.find(s=>s.id===id)||systems[0];
-  const file=files[source.id],query=new URLSearchParams(location.hash.split('?')[1]||'');
-  if(readHash&&file&&query.get('mode')==='file'){
+  const file=files[source.id];
+  if(file&&query?.get('mode')==='file'){
     file.enabled=true;
     if(laserMaterials[query.get('material')])file.material=query.get('material');
   }
   current=file?.enabled?jobSystem(source,file.job,file.material):source;
   stateKey=current.job?`${current.id}:file:${file.sequence}`:current.id;
   const lesson=lessonFor(current);
-  const needsFile=readHash&&current.id===id&&query.get('mode')==='file'&&!current.job;
+  const needsFile=current.id===id&&query?.get('mode')==='file'&&!current.job;
   if(needsFile)pendingFileSettings[current.id]=query;
   params={...(designs[stateKey]||defaults(current))};target=targets[stateKey]??lesson.criterion.target;
-  if(readHash&&!needsFile&&current.id===id){const q=new URLSearchParams(location.hash.split('?')[1]||'');for(const p of current.params){if(q.has(p.key)){const value=Number(q.get(p.key));if(Number.isFinite(value))params[p.key]=normalize(p,value);}}if(q.has('limit')){const value=Number(q.get('limit'));if(Number.isFinite(value)&&value>=0&&value<=(lesson.criterion.maxTarget??1e9))target=value;}}
+  if(query&&!needsFile&&current.id===id){for(const p of current.params){if(query.has(p.key)){const value=Number(query.get(p.key));if(Number.isFinite(value))params[p.key]=normalize(p,value);}}if(query.has('limit')){const value=Number(query.get('limit'));if(Number.isFinite(value)&&value>=0&&value<=(lesson.criterion.maxTarget??1e9))target=value;}}
   references[stateKey]??={params:defaults(current),result:current.calc(defaults(current)),material:current.material};
   designs[stateKey]={...params};targets[stateKey]=target;sweepKey=lesson.sweep[0];sweepIndex=lesson.sweep[1];result=current.calc(params);
   $('system-name').textContent=current.title;$('claim').textContent=lesson.claim;$('problem').textContent=lesson.problem;document.title=`${current.title} · 24-101`;
   const week=weekFor(current.id);
-  $('course-context').textContent=week?`Week ${week.week} · Project ${week.project} · ${week.meeting?dateLabel(week.meeting):'Make-up date TBD'}`:'Further exploration';
   $('system-plan').hidden=!week;
   if(week){
     $('demonstration').textContent=week.demo;
     $('design-considerations').textContent=week.design;
     $('coverage').textContent=week.coverage.map(key=>areas[key]).join(' · ');
-    $('project-method').innerHTML=`<a href="./${week.methodPath}">${week.method}</a> · ${dateLabel(week.wednesday)}. ${week.deliverable}`;
+    $('project-method').innerHTML=`<a href="${demoURL('methods',week.methodId)}">${week.method}</a>`;
     $('project-transfer').textContent=week.transfer;
   }
-  const schedule=week?.id==='buggy'?`Before Spring Carnival · ${dateLabel(week.meeting)}, ${week.meeting.slice(0,4)}`:current.schedule;
-  $('schedule').hidden=!schedule;$('schedule').textContent=schedule||'';
   $('physics-topics').textContent=current.physics;$('assumptions').textContent=current.assumptions;$('cmu').textContent=current.cmu;$('physics-connection').textContent=connections[current.id]||lesson.interpretation;$('prompt').textContent=current.prompt;
   $('sources').innerHTML=current.sources.map(([label,url])=>`<a href="${url}" target="_blank" rel="noopener">${label}</a>`).join('');
   $('system-select').value=current.id;
@@ -256,7 +254,7 @@ function announce(){
   $('result-announcement').textContent=`${m.label}: ${fmt(m.value)} ${m.unit}. ${$('requirement-status').textContent}.`;
 }
 function toast(message){$('toast').textContent=message;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200);}
-function designURL(){const q=new URLSearchParams({...params,limit:target,...(current.job?{mode:'file',material:current.material||'pla'}:{})});return`${location.origin}${location.pathname}#${current.id}?${q}`;}
+function designURL(){const q=new URLSearchParams({...params,limit:target,...(current.job?{mode:'file',material:current.material||'pla'}:{})});return demoURL('systems',current.id,q).href;}
 
 function buildModel(reset){
   if(!viewer)return;
@@ -319,7 +317,7 @@ function showJobProgress(progress,elapsed,duration,height){
 }
 function parseInWorker(text,kind){
   parserWorker?.terminate();
-  const worker=new Worker(new URL('./fabrication-worker.js?v=1.11.0',import.meta.url),{type:'module'});
+  const worker=new Worker(new URL('./fabrication-worker.js?v=1.12.0',import.meta.url),{type:'module'});
   parserWorker=worker;
   return new Promise((resolve,reject)=>{
     worker.onmessage=({data})=>{worker.terminate();if(parserWorker===worker)parserWorker=null;data.error?reject(new Error(data.error)):resolve(data.job);};
@@ -342,7 +340,7 @@ async function loadJob(file,id=current.id,exampleFile=null){
     let job;
     if(extension==='svg'){
       if(file.size>2*1024*1024)throw new Error('Simplify the SVG to under 2 MB before previewing.');
-      const {parseSVG}=await import('./fabrication-svg.js?v=1.11.0');
+      const {parseSVG}=await import('./fabrication-svg.js?v=1.12.0');
       job=parseSVG(text);
     }else job=await parseInWorker(text,id);
     if(sequence!==loadSequence)return;
@@ -415,8 +413,13 @@ $('job-seek').addEventListener('input',e=>{viewer?.setPlaying(false);viewer?.set
 $('job-rate').addEventListener('change',e=>viewer?.setRate(Number(e.target.value)));
 $('machine-view').addEventListener('click',()=>viewer?.machineView(current.id));
 
-$('system-list').addEventListener('click',e=>{const button=e.target.closest('[data-system]');if(button)location.hash=button.dataset.system;});
-$('system-select').addEventListener('change',e=>{location.hash=e.target.value;});
+$('system-list').addEventListener('click',event=>{
+  const link=event.target.closest('[data-system]');
+  if(!link||!isPlainClick(event))return;
+  event.preventDefault();
+  openSystem(link.dataset.system);
+});
+$('system-select').addEventListener('change',event=>openSystem(event.target.value));
 $('parameters').addEventListener('input',e=>change(e.target));
 $('parameters').addEventListener('change',e=>change(e.target,true));
 $('parameters').addEventListener('focusout',e=>{
@@ -454,16 +457,28 @@ $('camera').addEventListener('click',()=>viewer?.resetCamera(current.id));
 $('cutaway').addEventListener('change',e=>viewer?.setCutaway(e.target.checked));
 $('share').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(designURL());toast(current.job?'Settings link copied. Load the same file to restore the job.':'Design link copied.');}catch{const input=document.createElement('textarea');input.value=designURL();document.body.append(input);input.select();const ok=document.execCommand('copy');input.remove();toast(ok?'Design link copied.':'Clipboard unavailable. The selected system is in the address bar.');}});
 $('csv').addEventListener('click',()=>{const p=current.params.find(p=>p.key===sweepKey),m=result.metrics[sweepIndex],quote=v=>'"'+String(v).replaceAll('"','""')+'"';const csv=[`${quote(p.label+' ('+p.unit+')')},${quote(m.label+' ('+m.unit+')')},within_model_assumptions`,...samples.map(s=>`${s.x},${s.y},${s.valid}`)].join('\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'})),link=document.createElement('a');link.href=url;link.download=`${current.id}-${sweepKey}-study.csv`;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);});
-function hashSystem(){return location.hash.slice(1).split('?')[0];}
-window.addEventListener('hashchange',()=>{
-  const id=hashSystem();
-  if(!id||allSystems.some(s=>s.id===id)){
-    load(id||'laser',true);
-    window.scrollTo(0,0);
-  }
-});
+let activeSystemRoute;
+function syncSystemRoute(scroll=false){
+  const route=demoLocation('systems');
+  const known=allSystems.some(system=>system.id===route.id);
+  if(route.id&&!known&&activeSystemRoute)return;
+  const id=known?route.id:systems[0].id;
+  const parameters=known&&route.parameters.size?route.parameters:undefined;
+  const key=`${id}?${parameters??''}`;
+  if(key===activeSystemRoute)return;
+  activeSystemRoute=key;
+  load(id,parameters);
+  if(scroll)window.scrollTo(0,0);
+}
+function openSystem(id){
+  const destination=demoURL('systems',id);
+  if(destination.href===location.href)return;
+  history.pushState(null,'',destination);
+  syncSystemRoute(true);
+}
+for(const event of ['popstate','hashchange'])window.addEventListener(event,()=>syncSystemRoute(true));
 navigation();
-load(hashSystem()||'laser',true);
+syncSystemRoute();
 const chartObserver=new ResizeObserver(chart);
 chartObserver.observe($('chart'));
 const evidenceObserver=new ResizeObserver(entries=>{

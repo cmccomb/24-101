@@ -1,9 +1,9 @@
 import {
   interview, passes, planTests, pullForce, requirementComparisons,
   slideRequirement, specifications, targetLabel, testBudget, testOptions, workSurface,
-} from './case.js?v=1.11.0';
-import { checkNeed, checkRequirement } from './feedback.js?v=1.11.0';
-import { houseOfQuality } from './quality.js?v=1.11.0';
+} from './case.js?v=1.12.0';
+import { checkNeed, checkRequirement } from './feedback.js?v=1.12.0';
+import { houseOfQuality } from './quality.js?v=1.12.0';
 
 const byId = id => document.getElementById(id);
 const activity = byId('activity');

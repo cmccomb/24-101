@@ -2,7 +2,7 @@
 
 14 instructional weeks. Projects run sequentially for 3, 4 and 7 weeks. Engineering systems introduce demonstrations, calculations and design considerations. The design methods give students evidence they can use in the active project. The schedule draws on the seventh edition of *Product Design and Development*.
 
-[Interactive systems](https://cmccomb.com/24-101/) · [Interactive methods](https://cmccomb.com/24-101/methods/) · [Course plan and coverage](https://cmccomb.com/24-101/course/)
+[Engineering systems](https://cmccomb.com/24-101/systems/) · [Design methods](https://cmccomb.com/24-101/methods/)
 
 ## Project sequence
 
@@ -18,20 +18,20 @@ Buggy meets **April 12, 2027**, before Carnival, April 15–17. It swaps with th
 
 | Week | Project | Engineering system | Design method and deliverable |
 | --- | --- | --- | --- |
-| 1 | 1 | No systems session | 2027-01-20: [Interview to testable requirement](https://cmccomb.com/24-101/week1/design/) · Chapters 5–6 · Customer Needs and Product Specifications. P1: use your partner interview and selected concept to write one priority need and one testable requirement for Week 1 Integration. |
-| 2 | 1 | [Laser cutter](https://cmccomb.com/24-101/#laser) · 2027-01-25 | 2027-01-27: [House of Quality](https://cmccomb.com/24-101/week2/design/) · Chapter 6 · Product Specifications. P1: bring partner evidence and draft CAD on January 27. Confirm one build decision before exporting the DXFs due that evening. |
-| 3 | 1 | [Bicycle brake and wheel](https://cmccomb.com/24-101/#bicycle) · 2027-02-01 | 2027-02-03: [Prototype test coverage](https://cmccomb.com/24-101/week3/design/) · Chapter 14 · Prototyping, using Chapter 6 targets. P1: bring your Week 2 Integration test plan to the Week 3 lab. Report one target, measured result, partner observation, and proposed revision in the design memo. |
-| 4 | 2 | [Elevator](https://cmccomb.com/24-101/#elevator) · 2027-02-08 | 2027-02-10: [Critical Path Method (CPM)](https://cmccomb.com/24-101/methods/#critical-path) · Chapter 19 · Project Management. P2: submit a precedence network, critical path and owner-level schedule. |
-| 5 | 2 | [FDM 3D printer](https://cmccomb.com/24-101/#printer) · 2027-02-15 | 2027-02-17: [Design-by-analogy concept generator](https://cmccomb.com/24-101/methods/#specifications) · Chapter 7 · Concept Generation. P2: submit three analogy chains, sketches and the assumptions behind the most promising concept. |
-| 6 | 2 | [Hydraulic press](https://cmccomb.com/24-101/#press) · 2027-02-22 | 2027-02-24: [Morphological chart](https://cmccomb.com/24-101/methods/#combination) · Chapter 7 · Concept Generation. P2: submit a morphological chart and at least three complete concepts. |
-| 7 | 2 | [Centrifugal pump and piping loop](https://cmccomb.com/24-101/#pump) · 2027-03-01 | 2027-03-03: [Pugh matrix + sensitivity check](https://cmccomb.com/24-101/methods/#selection) · Chapter 8 · Concept Selection. P2: submit a Pugh matrix, datum choice and sensitivity check. |
-| 8 | 3 | [Refrigerator / heat pump](https://cmccomb.com/24-101/#refrigerator) · 2027-03-15 | 2027-03-17: [Failure Modes and Effects Analysis](https://cmccomb.com/24-101/methods/#opportunity) · Chapters 12–15 · DfE, DFM, Prototyping and Robust Design. P3: submit an FMEA row, mitigation owner and verification action. |
-| 9 | 3 | [Espresso machine](https://cmccomb.com/24-101/#espresso) · 2027-03-22 | 2027-03-24: [Confidence-interval concept test](https://cmccomb.com/24-101/methods/#concept-test) · Chapter 9 · Concept Testing. P3: submit a test protocol, Wilson interval, task-success result and decision. |
-| 10 | 3 | [Washing machine suspension](https://cmccomb.com/24-101/#washer) · 2027-03-29 | 2027-03-31: [Design Structure Matrix (DSM)](https://cmccomb.com/24-101/methods/#architecture) · Chapters 10–11 · Product Architecture and Industrial Design. P3: submit a DSM, proposed module boundary and named interface owners. |
-| 11 | 3 | [Quadcopter](https://cmccomb.com/24-101/#quadcopter) · 2027-04-05 | 2027-04-07: [Monte Carlo robustness assessment](https://cmccomb.com/24-101/methods/#robust) · Chapter 15 · Robust Design. P3: submit a variation model, simulated yield and sensitivity result. |
-| 12 | 3 | [CMU Buggy](https://cmccomb.com/24-101/#buggy) · 2027-04-12 | 2027-04-14: [Design-for-assembly worksheet](https://cmccomb.com/24-101/methods/#dfx) · Chapters 12–13 · Design for Environment; Design for Manufacturing and Supply Chain. P3: submit a DFA worksheet, timed build and one part-elimination decision. |
-| 13 | 3 | [Autoinjector](https://cmccomb.com/24-101/#autoinjector) · 2027-04-19 | 2027-04-21: [Break-even + service reserve](https://cmccomb.com/24-101/methods/#economics) · Chapters 17–18 · Service Design and Product Development Economics. P3: submit unit economics, service reserve and break-even sensitivity. |
-| 14 | 3 | [Data-center cooling system](https://cmccomb.com/24-101/#datacenter) · 2027-04-26 | 2027-04-28: [Requirements verification matrix](https://cmccomb.com/24-101/methods/#review) · Chapters 2, 14 and 19 · Process, Prototyping and Project Management. P3: submit a verification matrix, evidence links, decision and unresolved-risk owner. |
+| 1 | 1 | No systems session | 2027-01-20: [Interview to testable requirement](https://cmccomb.com/24-101/methods/interview-requirement/) · Chapters 5–6 · Customer Needs and Product Specifications. P1: use your partner interview and selected concept to write one priority need and one testable requirement for Week 1 Integration. |
+| 2 | 1 | [Laser cutter](https://cmccomb.com/24-101/systems/laser/) · 2027-01-25 | 2027-01-27: [House of Quality](https://cmccomb.com/24-101/methods/house-of-quality/) · Chapter 6 · Product Specifications. P1: bring partner evidence and draft CAD on January 27. Confirm one build decision before exporting the DXFs due that evening. |
+| 3 | 1 | [Bicycle brake and wheel](https://cmccomb.com/24-101/systems/bicycle/) · 2027-02-01 | 2027-02-03: [Prototype test coverage](https://cmccomb.com/24-101/methods/test-coverage/) · Chapter 14 · Prototyping, using Chapter 6 targets. P1: bring your Week 2 Integration test plan to the Week 3 lab. Report one target, measured result, partner observation, and proposed revision in the design memo. |
+| 4 | 2 | [Elevator](https://cmccomb.com/24-101/systems/elevator/) · 2027-02-08 | 2027-02-10: [Critical Path Method (CPM)](https://cmccomb.com/24-101/methods/critical-path/) · Chapter 19 · Project Management. P2: submit a precedence network, critical path and owner-level schedule. |
+| 5 | 2 | [FDM 3D printer](https://cmccomb.com/24-101/systems/printer/) · 2027-02-15 | 2027-02-17: [Design-by-analogy concept generator](https://cmccomb.com/24-101/methods/specifications/) · Chapter 7 · Concept Generation. P2: submit three analogy chains, sketches and the assumptions behind the most promising concept. |
+| 6 | 2 | [Hydraulic press](https://cmccomb.com/24-101/systems/press/) · 2027-02-22 | 2027-02-24: [Morphological chart](https://cmccomb.com/24-101/methods/combination/) · Chapter 7 · Concept Generation. P2: submit a morphological chart and at least three complete concepts. |
+| 7 | 2 | [Centrifugal pump and piping loop](https://cmccomb.com/24-101/systems/pump/) · 2027-03-01 | 2027-03-03: [Pugh matrix + sensitivity check](https://cmccomb.com/24-101/methods/selection/) · Chapter 8 · Concept Selection. P2: submit a Pugh matrix, datum choice and sensitivity check. |
+| 8 | 3 | [Refrigerator / heat pump](https://cmccomb.com/24-101/systems/refrigerator/) · 2027-03-15 | 2027-03-17: [Failure Modes and Effects Analysis](https://cmccomb.com/24-101/methods/opportunity/) · Chapters 12–15 · DfE, DFM, Prototyping and Robust Design. P3: submit an FMEA row, mitigation owner and verification action. |
+| 9 | 3 | [Espresso machine](https://cmccomb.com/24-101/systems/espresso/) · 2027-03-22 | 2027-03-24: [Confidence-interval concept test](https://cmccomb.com/24-101/methods/concept-test/) · Chapter 9 · Concept Testing. P3: submit a test protocol, Wilson interval, task-success result and decision. |
+| 10 | 3 | [Washing machine suspension](https://cmccomb.com/24-101/systems/washer/) · 2027-03-29 | 2027-03-31: [Design Structure Matrix (DSM)](https://cmccomb.com/24-101/methods/architecture/) · Chapters 10–11 · Product Architecture and Industrial Design. P3: submit a DSM, proposed module boundary and named interface owners. |
+| 11 | 3 | [Quadcopter](https://cmccomb.com/24-101/systems/quadcopter/) · 2027-04-05 | 2027-04-07: [Monte Carlo robustness assessment](https://cmccomb.com/24-101/methods/robust/) · Chapter 15 · Robust Design. P3: submit a variation model, simulated yield and sensitivity result. |
+| 12 | 3 | [CMU Buggy](https://cmccomb.com/24-101/systems/buggy/) · 2027-04-12 | 2027-04-14: [Design-for-assembly worksheet](https://cmccomb.com/24-101/methods/dfx/) · Chapters 12–13 · Design for Environment; Design for Manufacturing and Supply Chain. P3: submit a DFA worksheet, timed build and one part-elimination decision. |
+| 13 | 3 | [Autoinjector](https://cmccomb.com/24-101/systems/autoinjector/) · 2027-04-19 | 2027-04-21: [Break-even + service reserve](https://cmccomb.com/24-101/methods/economics/) · Chapters 17–18 · Service Design and Product Development Economics. P3: submit unit economics, service reserve and break-even sensitivity. |
+| 14 | 3 | [Data-center cooling system](https://cmccomb.com/24-101/systems/datacenter/) · 2027-04-26 | 2027-04-28: [Requirements verification matrix](https://cmccomb.com/24-101/methods/review/) · Chapters 2, 14 and 19 · Process, Prototyping and Project Management. P3: submit a verification matrix, evidence links, decision and unresolved-risk owner. |
 
 ## Design methods and working examples
 
@@ -46,7 +46,7 @@ Project 1 follows a synthetic tape-dispenser case from interview to build decisi
 - **Question:** Can a teammate reproduce the check and decide whether the dispenser passes?
 - **Model boundary:** The checker recognizes a restricted event-driven pattern and common phrasings for this practice case.
 - **Project evidence:** P1: use your partner interview and selected concept to write one priority need and one testable requirement for Week 1 Integration.
-- **Working example:** [Open the live method](https://cmccomb.com/24-101/week1/design/).
+- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/interview-requirement/).
 
 ### House of Quality
 
@@ -57,7 +57,7 @@ Project 1 follows a synthetic tape-dispenser case from interview to build decisi
 - **Question:** Which metric deserves attention, and what feature will you change or keep before cutting?
 - **Model boundary:** Weights and relationship strengths are judgments. Test results establish whether the prototype meets the targets.
 - **Project evidence:** P1: bring partner evidence and draft CAD on January 27. Confirm one build decision before exporting the DXFs due that evening.
-- **Working example:** [Open the live method](https://cmccomb.com/24-101/week2/design/).
+- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/house-of-quality/).
 
 ### Prototype test coverage
 
@@ -68,7 +68,7 @@ Project 1 follows a synthetic tape-dispenser case from interview to build decisi
 - **Question:** What can you test in eight minutes, and what change would the results support?
 - **Model boundary:** Coverage means a selected test can check a target. The synthetic results represent one prototype and one partner trial.
 - **Project evidence:** P1: bring your Week 2 Integration test plan to the Week 3 lab. Report one target, measured result, partner observation, and proposed revision in the design memo.
-- **Working example:** [Open the live method](https://cmccomb.com/24-101/week3/design/).
+- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/test-coverage/).
 
 ### Critical Path Method (CPM)
 
@@ -79,7 +79,7 @@ Project 1 follows a synthetic tape-dispenser case from interview to build decisi
 - **Question:** Which branch controls the review date, and where is schedule margin actually available?
 - **Model boundary:** This deterministic network omits shared people, rework and uncertain task durations; those belong in the team risk register.
 - **Project evidence:** P2: submit a precedence network, critical path and owner-level schedule.
-- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#critical-path).
+- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/critical-path/).
 
 ### Design-by-analogy concept generator
 
@@ -90,7 +90,7 @@ Project 1 follows a synthetic tape-dispenser case from interview to build decisi
 - **Question:** Does the generated concept combine plausible transfer with useful novelty and complete functional coverage?
 - **Model boundary:** Novelty and fit scores are approximate feedback from a small declared lookup table; they do not predict grip force, durability or patentability.
 - **Project evidence:** P2: submit three analogy chains, sketches and the assumptions behind the most promising concept.
-- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#specifications).
+- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/specifications/).
 
 ### Morphological chart
 
@@ -101,7 +101,7 @@ Project 1 follows a synthetic tape-dispenser case from interview to build decisi
 - **Question:** Does the assembled concept cover every function without an unresolved control or alignment interface?
 - **Model boundary:** Compatibility flags identify questions; they do not establish pressure rating, structural strength or guarding compliance.
 - **Project evidence:** P2: submit a morphological chart and at least three complete concepts.
-- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#combination).
+- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/combination/).
 
 ### Pugh matrix + sensitivity check
 
@@ -112,7 +112,7 @@ Project 1 follows a synthetic tape-dispenser case from interview to build decisi
 - **Question:** Which concept leads relative to the flooded-pump datum, and when does the ranking reverse?
 - **Model boundary:** The matrix includes only three estimated criteria; +/0/− ratings discard magnitude and omitted safety, noise or cost criteria may reverse the result.
 - **Project evidence:** P2: submit a Pugh matrix, datum choice and sensitivity check.
-- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#selection).
+- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/selection/).
 
 ### Failure Modes and Effects Analysis
 
@@ -123,7 +123,7 @@ Project 1 follows a synthetic tape-dispenser case from interview to build decisi
 - **Question:** Which failure mode requires action, and how much does the selected mitigation change its residual priority?
 - **Model boundary:** RPN is an ordinal screening product, not a probability or expected-loss calculation; teams must also review high-severity modes directly.
 - **Project evidence:** P3: submit an FMEA row, mitigation owner and verification action.
-- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#opportunity).
+- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/opportunity/).
 
 ### Confidence-interval concept test
 
@@ -134,7 +134,7 @@ Project 1 follows a synthetic tape-dispenser case from interview to build decisi
 - **Question:** Does the interface clear both the preference threshold and a 90% task-success gate?
 - **Model boundary:** A confidence interval cannot correct recruitment bias, novelty effects or unequal prototype fidelity.
 - **Project evidence:** P3: submit a test protocol, Wilson interval, task-success result and decision.
-- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#concept-test).
+- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/concept-test/).
 
 ### Design Structure Matrix (DSM)
 
@@ -145,7 +145,7 @@ Project 1 follows a synthetic tape-dispenser case from interview to build decisi
 - **Question:** Which allocation reduces unwanted coupling while preserving the stated service priority?
 - **Model boundary:** The DSM counts named interfaces but does not quantify interface difficulty, vibration performance or control stability.
 - **Project evidence:** P3: submit a DSM, proposed module boundary and named interface owners.
-- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#architecture).
+- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/architecture/).
 
 ### Monte Carlo robustness assessment
 
@@ -156,7 +156,7 @@ Project 1 follows a synthetic tape-dispenser case from interview to build decisi
 - **Question:** Across 500 simulated builds, what fraction retains vertical thrust margin?
 - **Model boundary:** The simulation assumes independent normal rotor thrust and a vertical static gust load; it does not model correlation, controls or flight dynamics.
 - **Project evidence:** P3: submit a variation model, simulated yield and sensitivity result.
-- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#robust).
+- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/robust/).
 
 ### Design-for-assembly worksheet
 
@@ -167,7 +167,7 @@ Project 1 follows a synthetic tape-dispenser case from interview to build decisi
 - **Question:** Can the cover reduce assembly work while preserving brake access and material separation?
 - **Model boundary:** Times and recovery factors are teaching estimates, not a supplier study or life-cycle assessment; replace them with one observed build.
 - **Project evidence:** P3: submit a DFA worksheet, timed build and one part-elimination decision.
-- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#dfx).
+- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/dfx/).
 
 ### Break-even + service reserve
 
@@ -178,7 +178,7 @@ Project 1 follows a synthetic tape-dispenser case from interview to build decisi
 - **Question:** Does expected annual volume recover fixed investment after the service reserve?
 - **Model boundary:** This break-even model omits cash timing, demand uncertainty and the clinical value of training outcomes.
 - **Project evidence:** P3: submit unit economics, service reserve and break-even sensitivity.
-- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#economics).
+- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/economics/).
 
 ### Requirements verification matrix
 
@@ -189,7 +189,7 @@ Project 1 follows a synthetic tape-dispenser case from interview to build decisi
 - **Question:** Does the 95% confidence-interval upper edge meet the requirement, and is every evidence link review-ready?
 - **Model boundary:** The synthetic data cover one operating point and one thermal requirement; they do not qualify a real facility design.
 - **Project evidence:** P3: submit a verification matrix, evidence links, decision and unresolved-risk owner.
-- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#review).
+- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/review/).
 
 ## Engineering systems and demonstrations
 
@@ -314,4 +314,4 @@ Week 8 uses the refrigerator model with a heat-pump alternative. The engineering
 - [CMU MechE curriculum](https://coursecatalog.web.cmu.edu/schools-colleges/collegeofengineering/departmentofmechanicalengineering/mechanical-engineering-bs/)
 - Course structure and system decisions: Chris McComb, companion textbook-planning discussion and systems-course update, November 13, 2026. Method-lab direction: Chris McComb, November 21–22, 2026.
 
-The canonical schedule, project blocks, coverage tags and weekly teaching notes live in [site/course.js](site/course.js). The Project 1 case lives in [site/project-1/case.js](site/project-1/case.js). The other methods use [site/methods-data.js](site/methods-data.js). This file is generated with `node scripts/course-plan.mjs`; `npm test` checks it for drift. The course-plan page and lesson context read the same data.
+The canonical schedule, project blocks, coverage tags and weekly teaching notes live in [site/course.js](site/course.js). The Project 1 case lives in [site/project-1/case.js](site/project-1/case.js). The other methods use [site/methods-data.js](site/methods-data.js). This file is generated with `node scripts/course-plan.mjs`; `npm test` checks it for drift. The demos read the same data.
