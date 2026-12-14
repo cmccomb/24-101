@@ -1,5 +1,5 @@
-import {methods} from './methods-data.js?v=1.9.3';
-import {projectOneMethods} from './project-1/case.js?v=1.9.3';
+import {methods} from './methods-data.js?v=1.10.0';
+import {projectOneMethods} from './project-1/case.js?v=1.10.0';
 
 export const courseMethods=[...projectOneMethods,...methods];
 

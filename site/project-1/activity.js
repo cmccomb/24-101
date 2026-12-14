@@ -2,8 +2,8 @@ import {
   defaultRelationships, interview, needs, passes, planTests,
   pullForce, relationshipScale, requirementComparisons, slideRequirement, specifications, targetLabel,
   technicalPriorities, testBudget, testOptions, workSurface,
-} from './case.js?v=1.9.3';
-import { checkNeed, checkRequirement } from './feedback.js?v=1.9.3';
+} from './case.js?v=1.10.0';
+import { checkNeed, checkRequirement } from './feedback.js?v=1.10.0';
 
 const byId = id => document.getElementById(id);
 const activity = byId('activity');

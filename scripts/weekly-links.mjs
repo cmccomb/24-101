@@ -2,6 +2,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { courseMethods, weeks } from '../site/course.js';
 
 const check = process.argv.includes('--check');
+const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 
 function redirectPage(title, target) {
   return `<!doctype html>
@@ -32,9 +33,9 @@ function activityPage(week) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${method.title} · 24-101</title>
-  <link rel="stylesheet" href="../../tokens.css?v=1.9.3">
-  <link rel="stylesheet" href="../../style.css?v=1.9.3">
-  <link rel="stylesheet" href="../../project-1/activity.css?v=1.9.3">
+  <link rel="stylesheet" href="../../tokens.css?v=${version}">
+  <link rel="stylesheet" href="../../style.css?v=${version}">
+  <link rel="stylesheet" href="../../project-1/activity.css?v=${version}">
 </head>
 <body>
   <a class="skip" href="#main">Skip to activity</a>
@@ -57,7 +58,7 @@ ${navigation}
     </section>
     <footer><span>Chris McComb · Carnegie Mellon University</span><span>Practice responses stay in this browser tab.</span></footer>
   </main>
-  <script type="module" src="../../project-1/activity.js?v=1.9.3"></script>
+  <script type="module" src="../../project-1/activity.js?v=${version}"></script>
 </body>
 </html>
 `;

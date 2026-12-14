@@ -1,4 +1,4 @@
-import { pullForce, specifications } from './case.js?v=1.9.3';
+import { pullForce, specifications } from './case.js?v=1.10.0';
 
 const number = String.raw`[+-]?(?:\d+(?:\.\d+)?|\.\d+)`;
 const lengthUnits = 'mm|cm|m|inches|inch|in|millimet(?:er|re)s?|centimet(?:er|re)s?|met(?:er|re)s?';
