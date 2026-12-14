@@ -8,9 +8,9 @@ Thirteen Monday systems introduce the breadth of CMU MechE through demonstration
 
 The methods lab turns the adopted seventh edition of *Product Design and Development* by Karl T. Ulrich, Steven Eppinger and Maria C. Yang into a project-facing sequence. It is a content spine, not a chapter-by-chapter march through the book.
 
-Each method now uses a named, reusable tool tied to that week’s mechanical system. Students receive a situation, evidence packet, decision question and model boundary, then complete or perturb a visible calculation or assessment. The sequence includes opportunity sizing, affinity clustering, a House of Quality, CPM, design-by-analogy feedback, a morphological chart, a Pugh matrix, FMEA, a confidence-interval concept test, a DSM, Monte Carlo robustness, DFA, break-even analysis and a requirements verification matrix.
+Project 1 follows one synthetic tape-dispenser case from interview and testable requirement to House of Quality and prototype test coverage. Students compare requirements, confirm a build decision, and choose tests within a time budget. Open the three activities from the [course plan](https://cmccomb.com/24-101/course/).
 
-The 68 controls change the visible diagram, calculation or recommendation. Examples include approximate affinity-cluster fit, weighted QFD priorities, analogy fit and novelty feedback, evidence-derived Pugh ratings, residual FMEA RPN, DSM coupling density, fixed-seed Monte Carlo yield, DFA part-count efficiency and a Student-t thermal confidence bound. Shared links preserve non-default assumptions in the URL. All examples run in the browser; they are original course material, not copied textbook exhibits or real user, supplier or life-cycle data.
+Projects 2 and 3 use eleven system-specific examples, including the Critical Path Method, design by analogy, a morphological chart, a Pugh matrix, FMEA, a confidence-interval concept test, a Design Structure Matrix, Monte Carlo robustness, design for assembly, break-even analysis, and a requirements verification matrix. Their shared links preserve non-default assumptions in the URL. All examples run in the browser using original course material and synthetic case data.
 
 ## Explore
 
@@ -65,7 +65,7 @@ GitHub Pages deploys the `site/` directory after every push to `main`, following
 
 ## Stable weekly links
 
-Use `/24-101/week1/` through `/24-101/week14/` for the course-plan rows. The course plan links directly to each system and design method. Run `npm run routes` after changing the set of instructional weeks. The test suite checks that the generated pages are current.
+Use `/24-101/week1/` through `/24-101/week14/` for the course-plan rows. The course plan links directly to each system and design method. Project 1 activities use `/24-101/week1/design/` through `/24-101/week3/design/` and share the tape-dispenser case in `site/project-1/`. Run `npm run routes` after changing the set of instructional weeks. The test suite checks that the generated pages are current.
 
 ## Source layout
 
@@ -73,9 +73,10 @@ Use `/24-101/week1/` through `/24-101/week14/` for the course-plan rows. The cou
 | --- | --- |
 | `site/course.js` | Canonical 14-week schedule, 3/4/7 project blocks, teaching notes, coverage and Carnival swap |
 | `site/course/` | Public course plan and core-area coverage map |
-| `site/methods-data.js` | Canonical 14-method sequence, textbook mapping, controls and decision calculations |
+| `site/project-1/` | Shared tape-dispenser case, requirement feedback, and the three Project 1 activities |
+| `site/methods-data.js` | Methods, textbook mapping, controls, and decision calculations for Projects 2 and 3 |
 | `site/methods/` | Responsive working examples for the Wednesday methods |
-| `METHODS_REVIEW.md` | Adversarial review of every method case and the acceptance standard for future examples |
+| `METHODS_REVIEW.md` | November 2026 review and acceptance standards for future examples |
 | `site/core-systems.js` | Brakes, elevator, robot, hydraulic press, pump, washer, quadcopter and autoinjector calculations; retained excavator model |
 | `site/systems.js` | Parameters, SI conversions, calculation models, assumptions, prompts and sources |
 | `site/engineering.js` | Lesson claims, boundaries, conservation accounts, requirements and model-applicability checks |
@@ -92,7 +93,7 @@ Use `/24-101/week1/` through `/24-101/week14/` for the course-plan rows. The cou
 | `tests/physics.test.mjs` | Parameter bounds, conservation, scaling and numerical convergence checks |
 | `tests/engineering.test.mjs` | Conservation accounts, requirement equality and feasibility, input roles and applicability |
 | `tests/design.test.mjs` | Identity, contrast and asset-version checks |
-| `tests/methods.test.mjs` | Fourteen-method mapping, all 68 visible control effects and independent decision checks |
+| `tests/methods.test.mjs` | Fourteen-method mapping, Project 1 requirement checks and test coverage, and independent decision checks |
 | `tests/visual-models.test.mjs` | 126 animated scene configurations, physical directions, liquid conservation, attached springs, fixed brew flow and common-clock Buggy dynamics |
 | `tests/fabrication.test.mjs` | Parser modes, units, extrusion, curves, envelopes, material comparisons and timing |
 

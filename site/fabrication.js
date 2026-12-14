@@ -1,4 +1,4 @@
-import {fmt} from './systems.js?v=1.9.3';
+import {fmt} from './systems.js?v=1.10.0';
 
 export const machines = {
   printer: {

@@ -1,10 +1,10 @@
 import {readFileSync,writeFileSync} from 'node:fs';
-import {weeks,projects,areas,calendar,candidateOrder} from '../site/course.js';
-import {methods,textbook} from '../site/methods-data.js';
+import {weeks,projects,areas,calendar,candidateOrder,courseMethods} from '../site/course.js';
+import {textbook} from '../site/methods-data.js';
 
 const projectSequence=projects.map(project=>`- **Project ${project.id}, weeks ${project.start}–${project.end}: ${project.title}.** ${project.outcome}`).join('\n');
-const schedule=weeks.map(week=>`| ${week.week} | ${week.project} | ${week.id?`[${week.title}](https://cmccomb.com/24-101/#${week.id}) · ${week.meeting}`:week.title} | ${week.wednesday}: [${week.method}](https://cmccomb.com/24-101/methods/#${week.methodId}) · ${week.methodChapter}. ${week.deliverable} |`).join('\n');
-const methodCases=methods.map((method,index)=>`### ${index+1}. ${method.title}
+const schedule=weeks.map(week=>`| ${week.week} | ${week.project} | ${week.id?`[${week.title}](https://cmccomb.com/24-101/#${week.id}) · ${week.meeting}`:week.title} | ${week.wednesday}: [${week.method}](https://cmccomb.com/24-101/${week.methodPath}) · ${week.methodChapter}. ${week.deliverable} |`).join('\n');
+const methodCases=courseMethods.map((method,index)=>`### ${index+1}. ${method.title}
 
 - **System case:** ${method.system}.
 - **Textbook support:** ${method.chapter}.
@@ -13,7 +13,7 @@ const methodCases=methods.map((method,index)=>`### ${index+1}. ${method.title}
 - **Question:** ${method.question}
 - **Model boundary:** ${method.limit}
 - **Project evidence:** ${method.deliverable}
-- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#${method.id}).
+- **Working example:** [Open the live method](https://cmccomb.com/24-101/${weeks[index].methodPath}).
 `).join('\n');
 const mondayCases=weeks.filter(week=>week.id).map(week=>`### ${week.week}. ${week.title}
 
@@ -27,7 +27,7 @@ const candidates=candidateOrder.map((id,index)=>`${index+1}. ${weeks.find(week=>
 
 const plan=`# 24-101 course plan
 
-14 instructional weeks. Projects run sequentially for 3, 4 and 7 weeks. Engineering science meetings introduce mechanical systems through demonstrations, calculations and design considerations. Wednesdays teach product design and development methods that directly support the active project. The adopted seventh edition of *Product Design and Development* supplies a content spine rather than a chapter-by-chapter syllabus. Specific project topics remain open.
+14 instructional weeks. Projects run sequentially for 3, 4 and 7 weeks. Engineering science meetings introduce mechanical systems through demonstrations, calculations and design considerations. Wednesdays teach product design and development methods that directly support the active project. The adopted seventh edition of *Product Design and Development* supplies a content spine rather than a chapter-by-chapter syllabus.
 
 [Interactive systems](https://cmccomb.com/24-101/) · [Interactive methods](https://cmccomb.com/24-101/methods/) · [Course plan and coverage](https://cmccomb.com/24-101/course/)
 
@@ -47,7 +47,7 @@ ${schedule}
 
 ## Wednesday methods and working examples
 
-The method lab uses fourteen system-specific case files. Each case names the evidence available, the decision to make and the model boundary before students change an input. The examples are original course material; they are not copied textbook exhibits, real user research, supplier quotes or life-cycle inventory data.
+Project 1 follows a synthetic tape-dispenser case from interview to build decision to prototype test. The class practices on the same case each Wednesday and applies the method to their own partner’s device. The other Wednesday cases each use a different system.
 
 ${methodCases}
 ## Monday demonstrations, calculations and design
@@ -75,7 +75,7 @@ Week 8 uses the refrigerator model with the heat-pump alternative retained. Othe
 - [CMU MechE curriculum](https://coursecatalog.web.cmu.edu/schools-colleges/collegeofengineering/departmentofmechanicalengineering/mechanical-engineering-bs/)
 - Course structure and system decisions: Chris McComb, companion textbook-planning discussion and systems-course update, November 13, 2026. Method-lab direction: Chris McComb, November 21–22, 2026.
 
-The canonical schedule, project blocks, coverage tags and weekly teaching notes live in [site/course.js](site/course.js). Method metadata and working calculations live in [site/methods-data.js](site/methods-data.js). This file is generated with \`node scripts/course-plan.mjs\`; \`npm test\` checks it for drift. The course-plan page and lesson context read the same data.
+The canonical schedule, project blocks, coverage tags and weekly teaching notes live in [site/course.js](site/course.js). The Project 1 case lives in [site/project-1/case.js](site/project-1/case.js). The other methods use [site/methods-data.js](site/methods-data.js). This file is generated with \`node scripts/course-plan.mjs\`; \`npm test\` checks it for drift. The course-plan page and lesson context read the same data.
 `;
 
 const file=new URL('../COURSE.md',import.meta.url);

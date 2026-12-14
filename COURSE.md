@@ -1,6 +1,6 @@
 # 24-101 course plan
 
-14 instructional weeks. Projects run sequentially for 3, 4 and 7 weeks. Engineering science meetings introduce mechanical systems through demonstrations, calculations and design considerations. Wednesdays teach product design and development methods that directly support the active project. The adopted seventh edition of *Product Design and Development* supplies a content spine rather than a chapter-by-chapter syllabus. Specific project topics remain open.
+14 instructional weeks. Projects run sequentially for 3, 4 and 7 weeks. Engineering science meetings introduce mechanical systems through demonstrations, calculations and design considerations. Wednesdays teach product design and development methods that directly support the active project. The adopted seventh edition of *Product Design and Development* supplies a content spine rather than a chapter-by-chapter syllabus.
 
 [Interactive systems](https://cmccomb.com/24-101/) · [Interactive methods](https://cmccomb.com/24-101/methods/) · [Course plan and coverage](https://cmccomb.com/24-101/course/)
 
@@ -18,9 +18,9 @@ Buggy is **Monday, April 12, 2027**, immediately before Carnival, April 15–17.
 
 | Week | Project | Monday system / session | Wednesday method / deliverable |
 | --- | --- | --- | --- |
-| 1 | 1 | No Monday class | 2027-01-20: [Opportunity sizing worksheet](https://cmccomb.com/24-101/methods/#mission) · Chapters 3–4 · Opportunity Identification and Product Planning. P1: submit an opportunity calculation, evidence gap and bounded project brief. |
-| 2 | 1 | [Laser cutter](https://cmccomb.com/24-101/#laser) · 2027-01-25 | 2027-01-27: [Affinity diagram](https://cmccomb.com/24-101/methods/#needs) · Chapter 5 · Identifying Customer Needs. P1: submit an affinity diagram, cluster labels and unresolved cards. |
-| 3 | 1 | [Bicycle brake and wheel](https://cmccomb.com/24-101/#bicycle) · 2027-02-01 | 2027-02-03: [House of Quality (QFD)](https://cmccomb.com/24-101/methods/#prototype) · Chapters 5–6 · Customer Needs and Product Specifications. P1: submit a completed House of Quality and one prioritized measurement plan. |
+| 1 | 1 | No Monday class | 2027-01-20: [Interview to testable requirement](https://cmccomb.com/24-101/week1/design/) · Chapters 5–6 · Customer Needs and Product Specifications. P1: use your partner interview and selected concept to write one priority need and one testable requirement for Week 1 Integration. |
+| 2 | 1 | [Laser cutter](https://cmccomb.com/24-101/#laser) · 2027-01-25 | 2027-01-27: [House of Quality](https://cmccomb.com/24-101/week2/design/) · Chapter 6 · Product Specifications. P1: bring partner evidence and draft CAD on January 27. Confirm one build decision before exporting the DXFs due that evening. |
+| 3 | 1 | [Bicycle brake and wheel](https://cmccomb.com/24-101/#bicycle) · 2027-02-01 | 2027-02-03: [Prototype test coverage](https://cmccomb.com/24-101/week3/design/) · Chapter 14 · Prototyping, using Chapter 6 targets. P1: bring your Week 2 Integration test plan to the Week 3 lab. Report one target, measured result, partner observation, and proposed revision in the design memo. |
 | 4 | 2 | [Elevator](https://cmccomb.com/24-101/#elevator) · 2027-02-08 | 2027-02-10: [Critical Path Method (CPM)](https://cmccomb.com/24-101/methods/#critical-path) · Chapter 19 · Project Management. P2: submit a precedence network, critical path and owner-level schedule. |
 | 5 | 2 | [FDM 3D printer](https://cmccomb.com/24-101/#printer) · 2027-02-15 | 2027-02-17: [Design-by-analogy concept generator](https://cmccomb.com/24-101/methods/#specifications) · Chapter 7 · Concept Generation. P2: submit three analogy chains, sketches and the assumptions behind the most promising concept. |
 | 6 | 2 | [Hydraulic press](https://cmccomb.com/24-101/#press) · 2027-02-22 | 2027-02-24: [Morphological chart](https://cmccomb.com/24-101/methods/#combination) · Chapter 7 · Concept Generation. P2: submit a morphological chart and at least three complete concepts. |
@@ -35,40 +35,40 @@ Buggy is **Monday, April 12, 2027**, immediately before Carnival, April 15–17.
 
 ## Wednesday methods and working examples
 
-The method lab uses fourteen system-specific case files. Each case names the evidence available, the decision to make and the model boundary before students change an input. The examples are original course material; they are not copied textbook exhibits, real user research, supplier quotes or life-cycle inventory data.
+Project 1 follows a synthetic tape-dispenser case from interview to build decision to prototype test. The class practices on the same case each Wednesday and applies the method to their own partner’s device. The other Wednesday cases each use a different system.
 
-### 1. Opportunity sizing worksheet
+### 1. Interview to testable requirement
 
-- **System case:** Laser cutter.
-- **Textbook support:** Chapters 3–4 · Opportunity Identification and Product Planning.
-- **Decision:** Convert observed setup loss into hours and material before writing a project brief.
-- **Evidence available:** A small observation sample records avoidable setup time and scrap; weekly job volume is a planning estimate.
-- **Question:** Does the measured exposure clear a stated project gate, or is more observation the next action?
-- **Model boundary:** The worksheet extrapolates a short observation period and values only time and sheet area; it does not establish user value or implementation cost.
-- **Project evidence:** P1: submit an opportunity calculation, evidence gap and bounded project brief.
-- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#mission).
-
-### 2. Affinity diagram
-
-- **System case:** FDM 3D printer.
-- **Textbook support:** Chapter 5 · Identifying Customer Needs.
-- **Decision:** Affinity clustering turns observation cards into need themes while keeping ambiguous assignments visible.
-- **Evidence available:** Each movable card has a transparent, synthetic similarity profile derived from its wording; three anchor cards fix the intended lens.
-- **Question:** Do the assignments form coherent, complete, solution-neutral clusters?
-- **Model boundary:** Similarity feedback is an approximate teaching heuristic, not a semantic model or a correct answer; teams must defend alternative groupings.
-- **Project evidence:** P1: submit an affinity diagram, cluster labels and unresolved cards.
-- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#needs).
-
-### 3. House of Quality (QFD)
-
-- **System case:** Bicycle brake and wheel.
+- **System case:** One-handed tape dispenser.
 - **Textbook support:** Chapters 5–6 · Customer Needs and Product Specifications.
-- **Decision:** A House of Quality makes need importance, need–metric relationships and technical conflicts inspectable.
-- **Evidence available:** Three rider needs and a provisional 1–3–9 relationship matrix connect stopping, wet performance and modulation to pad friction, mechanical advantage and lever travel.
-- **Question:** Which technical characteristic has the highest weighted priority, and is that result robust to uncertain relationships?
-- **Model boundary:** The 1–3–9 values are ordinal judgments, not physical sensitivities; the roof flags direction of conflict but does not quantify it.
-- **Project evidence:** P1: submit a completed House of Quality and one prioritized measurement plan.
-- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#prototype).
+- **Decision:** Turn one interview observation into a user need and a requirement another person can test.
+- **Evidence available:** A classmate needs to tear tape with one hand while holding a workpiece. The case supplies one pull condition and a displacement limit.
+- **Question:** Can a teammate reproduce the check and decide whether the dispenser passes?
+- **Model boundary:** The checker recognizes a restricted event-driven pattern and common phrasings for this practice case.
+- **Project evidence:** P1: use your partner interview and selected concept to write one priority need and one testable requirement for Week 1 Integration.
+- **Working example:** [Open the live method](https://cmccomb.com/24-101/week1/design/).
+
+### 2. House of Quality
+
+- **System case:** One-handed tape dispenser.
+- **Textbook support:** Chapter 6 · Product Specifications.
+- **Decision:** Use weighted needs and engineering metrics to decide what to change first.
+- **Evidence available:** Three needs and their provisional relationships to slide distance, tear time, and exposed tape length.
+- **Question:** Which metric deserves attention, and what feature will you change or keep before cutting?
+- **Model boundary:** Weights and relationship strengths are judgments. Test results establish whether the prototype meets the targets.
+- **Project evidence:** P1: bring partner evidence and draft CAD on January 27. Confirm one build decision before exporting the DXFs due that evening.
+- **Working example:** [Open the live method](https://cmccomb.com/24-101/week2/design/).
+
+### 3. Prototype test coverage
+
+- **System case:** One-handed tape dispenser.
+- **Textbook support:** Chapter 14 · Prototyping, using Chapter 6 targets.
+- **Decision:** Choose a set of tests that fits the available time and shows what evidence is missing.
+- **Evidence available:** Three specification targets from Week 2 and timed test options, including an uncoached partner task trial.
+- **Question:** What can you test in eight minutes, and what change would the results support?
+- **Model boundary:** Coverage means a selected test can check a target. The synthetic results represent one prototype and one partner trial.
+- **Project evidence:** P1: bring your Week 2 Integration test plan to the Week 3 lab. Report one target, measured result, partner observation, and proposed revision in the design memo.
+- **Working example:** [Open the live method](https://cmccomb.com/24-101/week3/design/).
 
 ### 4. Critical Path Method (CPM)
 
@@ -329,4 +329,4 @@ Week 8 uses the refrigerator model with the heat-pump alternative retained. Othe
 - [CMU MechE curriculum](https://coursecatalog.web.cmu.edu/schools-colleges/collegeofengineering/departmentofmechanicalengineering/mechanical-engineering-bs/)
 - Course structure and system decisions: Chris McComb, companion textbook-planning discussion and systems-course update, November 13, 2026. Method-lab direction: Chris McComb, November 21–22, 2026.
 
-The canonical schedule, project blocks, coverage tags and weekly teaching notes live in [site/course.js](site/course.js). Method metadata and working calculations live in [site/methods-data.js](site/methods-data.js). This file is generated with `node scripts/course-plan.mjs`; `npm test` checks it for drift. The course-plan page and lesson context read the same data.
+The canonical schedule, project blocks, coverage tags and weekly teaching notes live in [site/course.js](site/course.js). The Project 1 case lives in [site/project-1/case.js](site/project-1/case.js). The other methods use [site/methods-data.js](site/methods-data.js). This file is generated with `node scripts/course-plan.mjs`; `npm test` checks it for drift. The course-plan page and lesson context read the same data.

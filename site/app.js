@@ -1,9 +1,9 @@
-import {visualGuides} from './physics-models.js?v=1.9.3';
-import {weekFor, dateLabel, areas} from './course.js?v=1.9.3';
-import {systems, extraSystems, allSystems, defaults, fmt} from './systems.js?v=1.9.3';
-import {lessons, lessonFor, engineering, requirement, perturbation} from './engineering.js?v=1.9.3';
-import {machines, laserMaterials, maxFileBytes, jobSystem, finishJob} from './fabrication.js?v=1.9.3';
-import {createViewer} from './models.js?v=1.9.3';
+import {visualGuides} from './physics-models.js?v=1.10.0';
+import {weekFor, dateLabel, areas} from './course.js?v=1.10.0';
+import {systems, extraSystems, allSystems, defaults, fmt} from './systems.js?v=1.10.0';
+import {lessons, lessonFor, engineering, requirement, perturbation} from './engineering.js?v=1.10.0';
+import {machines, laserMaterials, maxFileBytes, jobSystem, finishJob} from './fabrication.js?v=1.10.0';
+import {createViewer} from './models.js?v=1.10.0';
 
 const $=id=>document.getElementById(id);
 const exampleParts={
@@ -195,7 +195,7 @@ function load(id,readHash=false){
     $('demonstration').textContent=week.demo;
     $('design-considerations').textContent=week.design;
     $('coverage').textContent=week.coverage.map(key=>areas[key]).join(' · ');
-    $('wednesday-method').innerHTML=`Wednesday, ${dateLabel(week.wednesday)}: <a href="./methods/#${week.methodId}">${week.method}</a>. ${week.deliverable}`;
+    $('wednesday-method').innerHTML=`Wednesday, ${dateLabel(week.wednesday)}: <a href="./${week.methodPath}">${week.method}</a>. ${week.deliverable}`;
     $('project-transfer').textContent=week.transfer;
   }
   const schedule=week?.id==='buggy'?`Monday immediately before Spring Carnival · ${dateLabel(week.meeting)}, ${week.meeting.slice(0,4)}`:current.schedule;
@@ -319,7 +319,7 @@ function showJobProgress(progress,elapsed,duration,height){
 }
 function parseInWorker(text,kind){
   parserWorker?.terminate();
-  const worker=new Worker(new URL('./fabrication-worker.js?v=1.9.3',import.meta.url),{type:'module'});
+  const worker=new Worker(new URL('./fabrication-worker.js?v=1.10.0',import.meta.url),{type:'module'});
   parserWorker=worker;
   return new Promise((resolve,reject)=>{
     worker.onmessage=({data})=>{worker.terminate();if(parserWorker===worker)parserWorker=null;data.error?reject(new Error(data.error)):resolve(data.job);};
@@ -342,7 +342,7 @@ async function loadJob(file,id=current.id,exampleFile=null){
     let job;
     if(extension==='svg'){
       if(file.size>2*1024*1024)throw new Error('Simplify the SVG to under 2 MB before previewing.');
-      const {parseSVG}=await import('./fabrication-svg.js?v=1.9.3');
+      const {parseSVG}=await import('./fabrication-svg.js?v=1.10.0');
       job=parseSVG(text);
     }else job=await parseInWorker(text,id);
     if(sequence!==loadSequence)return;
