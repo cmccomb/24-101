@@ -1,9 +1,9 @@
-import { needs, specifications, targetLabel } from './case.js?v=1.12.0';
+import { needs, specifications, targetLabel } from './case.js?v=1.12.1';
 import {
   adjustedWeights, benchmarks, defaultGoals, defaultRelationships, ratingScale,
   relationshipScale, roofPairs, roofScale, startingPriorities, targetShortfall,
   technicalPriorities,
-} from './quality-model.js?v=1.12.0';
+} from './quality-model.js?v=1.12.1';
 
 const format = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
 const number = value => format.format(value);
@@ -129,7 +129,7 @@ export function houseOfQuality(activity, conditions) {
           <summary>Starting roof assumptions and test conditions</summary>
           <ul>${roofPairs.map(pair => `<li><b>${pair.metrics.join(' ↔ ')}</b> ${pair.reason}</li>`).join('')}</ul>
           ${conditions}
-          <p><a href="https://asq.org/quality-resources/house-of-quality">ASQ House of Quality guide</a></p>
+          <p><a href="https://ocw.mit.edu/courses/22-033-nuclear-systems-design-project-fall-2011/resources/lecture-4-quality-function-deployment-qfd-and-house-of-quality/">MIT OpenCourseWare House of Quality lecture</a></p>
         </details>
       </div>
     </form>

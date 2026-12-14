@@ -1,4 +1,4 @@
-import {stepResponse} from './core-systems.js?v=1.12.0';
+import {stepResponse} from './core-systems.js?v=1.12.1';
 // These are explanatory schematics. Numeric labels retain physical units;
 // dimensions, vector lengths and playback speeds use explicit display scales.
 export const visualGuides={
