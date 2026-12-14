@@ -1,5 +1,5 @@
-import {methods} from './methods-data.js?v=1.10.0';
-import {projectOneMethods} from './project-1/case.js?v=1.10.0';
+import {methods} from './methods-data.js?v=1.10.1';
+import {projectOneMethods} from './project-1/case.js?v=1.10.1';
 
 export const courseMethods=[...projectOneMethods,...methods];
 
@@ -13,13 +13,13 @@ export const projects=[
 export const areas={manufacturing:'Manufacturing and materials',solids:'Statics and solids',mechanisms:'Mechanisms',thermo:'Thermodynamics',heat:'Heat transfer',fluids:'Fluids',dynamics:'Dynamics and vibration',sensing:'Sensing and actuation',controls:'Controls',modeling:'Numerical or experimental modeling',human:'Human-centered product design'};
 export const calendar={term:'Spring 2027',carnival:'2027-04-15',source:'https://www.cmu.edu/hub/calendar/docs/2627-academic-calendar.pdf',carnivalSource:'https://www.cmu.edu/engage/events/spring-carnival',
  mondays:['2027-01-18','2027-01-25','2027-02-01','2027-02-08','2027-02-15','2027-02-22','2027-03-01','2027-03-15','2027-03-22','2027-03-29','2027-04-05','2027-04-12','2027-04-19','2027-04-26'],
- note:'Classes begin Tuesday, January 19. Monday, January 18 is the MLK closure. Laser cutting is the Week 2 demo on January 25. The FDM 3D printer meets February 15 in Week 5, before the Project 2 fabrication lab. Spring break is March 8–12. Carnival is April 15–17.'};
+ note:'Classes begin January 19. The January 18 MLK Day closure cancels the first systems session. Laser cutting is the Week 2 demo on January 25. The FDM 3D printer meets February 15 in Week 5, before the Project 2 fabrication lab. Spring break is March 8–12. Carnival is April 15–17.'};
 export function resolveOrder(mondays,carnival){
- if(mondays.length!==14||new Set(mondays).size!==14||mondays.some((d,i)=>new Date(d+'T12:00:00Z').getUTCDay()!==1||(i>0&&d<=mondays[i-1])))throw Error('Provide 14 distinct, ordered instructional Mondays.');
+ if(mondays.length!==14||new Set(mondays).size!==14||mondays.some((d,i)=>new Date(d+'T12:00:00Z').getUTCDay()!==1||(i>0&&d<=mondays[i-1])))throw Error('Provide 14 distinct systems session dates in order.');
  const day=new Date(carnival+'T12:00:00Z');if(!Number.isFinite(+day))throw Error('Invalid Carnival date.');
  const daysBack=(day.getUTCDay()+6)%7||7;day.setUTCDate(day.getUTCDate()-daysBack);
  const monday=day.toISOString().slice(0,10),slot=mondays.indexOf(monday),order=[...candidateOrder];
- if(slot<2)throw Error('Carnival Monday must be an instructional week after the Week 2 laser cutter.');
+ if(slot<2)throw Error('The pre-Carnival session must be an instructional week after the Week 2 laser cutter.');
  const from=order.indexOf('buggy');[order[slot],order[from]]=[order[from],order[slot]];return order;
 }
 const sessions={
@@ -38,7 +38,7 @@ const sessions={
  datacenter:['Data-center cooling system',['thermo','heat','fluids','sensing','controls','modeling'],'Measure air temperatures across a heated box at several fan settings.','Calculate air heat balance and fan-power scaling; consider hot spots, recirculation, sensing and facility energy.','Explain an integrated tradeoff with measured evidence.']
 };
 export const weeks=resolveOrder(calendar.mondays,calendar.carnival).map((id,i)=>{
- const [title,coverage,demo,design,transfer]=id?sessions[id]:['No Monday class',[]],method=courseMethods[i],monday=calendar.mondays[i],wed=new Date(monday+'T12:00:00Z');wed.setUTCDate(wed.getUTCDate()+2);
+ const [title,coverage,demo,design,transfer]=id?sessions[id]:['No systems session',[]],method=courseMethods[i],monday=calendar.mondays[i],wed=new Date(monday+'T12:00:00Z');wed.setUTCDate(wed.getUTCDate()+2);
  return {week:i+1,id,title,coverage,demo,design,transfer,monday,meeting:id?monday:null,wednesday:wed.toISOString().slice(0,10),methodId:method.id,methodPath:method.project===1?`week${i+1}/design/`:`methods/#${method.id}`,method:method.title,methodChapter:method.chapter,deliverable:method.deliverable,project:projects.find(p=>i+1>=p.start&&i+1<=p.end).id};
 });
 export const weekFor=id=>weeks.find(w=>w.id===id);

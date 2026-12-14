@@ -2,8 +2,8 @@ import {
   defaultRelationships, interview, needs, passes, planTests,
   pullForce, relationshipScale, requirementComparisons, slideRequirement, specifications, targetLabel,
   technicalPriorities, testBudget, testOptions, workSurface,
-} from './case.js?v=1.10.0';
-import { checkNeed, checkRequirement } from './feedback.js?v=1.10.0';
+} from './case.js?v=1.10.1';
+import { checkNeed, checkRequirement } from './feedback.js?v=1.10.1';
 
 const byId = id => document.getElementById(id);
 const activity = byId('activity');
@@ -290,5 +290,13 @@ const initialize = {
   'house-of-quality': houseOfQuality,
   'test-coverage': testCoverage,
 };
+
+const methodSelect = byId('method-select');
+const currentMethodPath = methodSelect.value;
+methodSelect.addEventListener('change', () => {
+  const nextMethodPath = methodSelect.value;
+  methodSelect.value = currentMethodPath;
+  location.assign(nextMethodPath);
+});
 
 initialize[activity.dataset.method]();

@@ -1,5 +1,5 @@
-import {methods,methodFor,defaultsFor,evaluateMethod,textbook} from '../methods-data.js?v=1.10.0';
-import {courseMethods,weeks,dateLabel} from '../course.js?v=1.10.0';
+import {methods,methodFor,defaultsFor,evaluateMethod,textbook} from '../methods-data.js?v=1.10.1';
+import {courseMethods,weeks,dateLabel} from '../course.js?v=1.10.1';
 
 const $=id=>document.getElementById(id),esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=value=>typeof value==='number'?new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(value):value;
@@ -59,11 +59,11 @@ function output(){
 }
 function navigation(){
  $('method-list').innerHTML=courseMethods.map((method,i)=>{
-  const label=`<span class="nav-number">${String(i+1).padStart(2,'0')}</span>${esc(method.title)}`;
+  const label=esc(method.title);
   return method.project===1 ? `<a class="nav-item" href="../${weeks[i].methodPath}">${label}</a>`
    : `<button class="nav-item" data-method="${method.id}">${label}</button>`;
  }).join('');
- $('method-select').innerHTML=courseMethods.map((method,i)=>`<option value="${method.id}">${i+1}. ${esc(method.title)}</option>`).join('');
+ $('method-select').innerHTML=courseMethods.map(method=>`<option value="${method.id}">${esc(method.title)}</option>`).join('');
 }
 function updateHash(){const state=states[current.id],defaults=defaultsFor(current),query=new URLSearchParams();for(const control of current.controls)if(state[control.key]!==defaults[control.key])query.set(control.key,String(state[control.key]));history.replaceState(null,'',`#${current.id}${query.size?'?'+query:''}`);}
 function load(id,readHash=false){
@@ -76,7 +76,7 @@ function load(id,readHash=false){
  current=methodFor(id)||methods[0];const state=states[current.id];
  if(readHash){const query=new URLSearchParams(location.hash.split('?')[1]||'');for(const control of current.controls){if(!query.has(control.key))continue;const raw=query.get(control.key);if(control.type==='checkbox')state[control.key]=raw==='true';else if(control.type==='range'){const value=Number(raw);if(Number.isFinite(value))state[control.key]=Math.min(control.max,Math.max(control.min,value));}else if(control.options.some(option=>option.value===raw))state[control.key]=raw;}}
  const index=courseMethods.indexOf(current),week=weeks[index];
- $('method-number').textContent=String(index+1).padStart(2,'0');$('method-short').textContent=current.short;$('method-title').textContent=current.title;$('method-claim').textContent=current.claim;$('method-system').textContent=`System case · ${current.system}`;$('method-case').textContent=current.case;$('method-evidence').textContent=current.evidence;$('method-question').textContent=current.question;$('method-limit').textContent=current.limit;$('method-context').textContent=`Week ${index+1} · Project ${current.project} · Wednesday, ${dateLabel(week.wednesday)}`;$('method-steps').innerHTML=current.steps.map(step=>`<li>${esc(step)}</li>`).join('');$('method-deliverable').textContent=current.deliverable;$('method-chapter').textContent=current.chapter;$('textbook-reference').innerHTML=`Supported by <a href="${textbook.url}" target="_blank" rel="noopener"><cite>${textbook.title}</cite>, ${textbook.edition}</a> (${textbook.authors}; ISBN ${textbook.isbn}). The interactive example is original course material.`;document.title=`${current.title} · 24-101 methods`;
+ $('method-short').textContent=current.short;$('method-title').textContent=current.title;$('method-claim').textContent=current.claim;$('method-system').textContent=`System case · ${current.system}`;$('method-case').textContent=current.case;$('method-evidence').textContent=current.evidence;$('method-question').textContent=current.question;$('method-limit').textContent=current.limit;$('method-context').textContent=`Week ${index+1} · Project ${current.project} · ${dateLabel(week.wednesday)}`;$('method-steps').innerHTML=current.steps.map(step=>`<li>${esc(step)}</li>`).join('');$('method-deliverable').textContent=current.deliverable;$('method-chapter').textContent=current.chapter;$('textbook-reference').innerHTML=`Supported by <a href="${textbook.url}" target="_blank" rel="noopener"><cite>${textbook.title}</cite>, ${textbook.edition}</a> (${textbook.authors}; ISBN ${textbook.isbn}). The interactive example is original course material.`;document.title=`${current.title} · 24-101 methods`;
  $('method-select').value=current.id;
  for(const button of document.querySelectorAll('[data-method]')){
   if(button.dataset.method===current.id)button.setAttribute('aria-current','page');
