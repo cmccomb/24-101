@@ -1,6 +1,6 @@
-import {demoPath} from './demo-links.js?v=1.12.0';
-import {methods} from './methods-data.js?v=1.12.0';
-import {projectOneMethods} from './project-1/case.js?v=1.12.0';
+import {demoPath} from './demo-links.js?v=1.12.1';
+import {methods} from './methods-data.js?v=1.12.1';
+import {projectOneMethods} from './project-1/case.js?v=1.12.1';
 
 export const courseMethods=[...projectOneMethods,...methods];
 

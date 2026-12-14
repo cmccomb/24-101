@@ -1,6 +1,6 @@
-import {methods,methodFor,defaultsFor,evaluateMethod,textbook} from '../methods-data.js?v=1.12.0';
-import {courseMethods,weeks} from '../course.js?v=1.12.0';
-import {demoLocation,demoURL,isPlainClick} from '../demo-links.js?v=1.12.0';
+import {methods,methodFor,defaultsFor,evaluateMethod,textbook} from '../methods-data.js?v=1.12.1';
+import {courseMethods,weeks} from '../course.js?v=1.12.1';
+import {demoLocation,demoURL,isPlainClick} from '../demo-links.js?v=1.12.1';
 
 const $=id=>document.getElementById(id),esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=value=>typeof value==='number'?new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(value):value;
