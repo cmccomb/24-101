@@ -1,6 +1,6 @@
 # 24-101 course plan
 
-14 instructional weeks. Projects run sequentially for 3, 4 and 7 weeks. Engineering science meetings introduce mechanical systems through demonstrations, calculations and design considerations. Wednesdays teach product design and development methods that directly support the active project. The adopted seventh edition of *Product Design and Development* supplies a content spine rather than a chapter-by-chapter syllabus.
+14 instructional weeks. Projects run sequentially for 3, 4 and 7 weeks. Engineering systems introduce demonstrations, calculations and design considerations. The design methods give students evidence they can use in the active project. The schedule draws on the seventh edition of *Product Design and Development*.
 
 [Interactive systems](https://cmccomb.com/24-101/) · [Interactive methods](https://cmccomb.com/24-101/methods/) · [Course plan and coverage](https://cmccomb.com/24-101/course/)
 
@@ -12,13 +12,13 @@
 
 ## Spring 2027 schedule
 
-Classes begin Tuesday, January 19. Monday, January 18 is the MLK closure. Laser cutting is the Week 2 demo on January 25. The FDM 3D printer meets February 15 in Week 5, before the Project 2 fabrication lab. Spring break is March 8–12. Carnival is April 15–17.
+Classes begin January 19. The January 18 MLK Day closure cancels the first systems session. Laser cutting is the Week 2 demo on January 25. The FDM 3D printer meets February 15 in Week 5, before the Project 2 fabrication lab. Spring break is March 8–12. Carnival is April 15–17.
 
-Buggy is **Monday, April 12, 2027**, immediately before Carnival, April 15–17. This swaps candidate week 13 (Buggy) with candidate week 12 (autoinjector). For a different term, resolve the Carnival Monday again; do not carry these dates forward. The opening closure and the Week 2 laser-cutter session stay fixed.
+Buggy meets **April 12, 2027**, before Carnival, April 15–17. It swaps with the autoinjector session in the candidate schedule. Resolve the pre-Carnival date again when planning a different term.
 
-| Week | Project | Monday system / session | Wednesday method / deliverable |
+| Week | Project | Engineering system | Design method and deliverable |
 | --- | --- | --- | --- |
-| 1 | 1 | No Monday class | 2027-01-20: [Interview to testable requirement](https://cmccomb.com/24-101/week1/design/) · Chapters 5–6 · Customer Needs and Product Specifications. P1: use your partner interview and selected concept to write one priority need and one testable requirement for Week 1 Integration. |
+| 1 | 1 | No systems session | 2027-01-20: [Interview to testable requirement](https://cmccomb.com/24-101/week1/design/) · Chapters 5–6 · Customer Needs and Product Specifications. P1: use your partner interview and selected concept to write one priority need and one testable requirement for Week 1 Integration. |
 | 2 | 1 | [Laser cutter](https://cmccomb.com/24-101/#laser) · 2027-01-25 | 2027-01-27: [House of Quality](https://cmccomb.com/24-101/week2/design/) · Chapter 6 · Product Specifications. P1: bring partner evidence and draft CAD on January 27. Confirm one build decision before exporting the DXFs due that evening. |
 | 3 | 1 | [Bicycle brake and wheel](https://cmccomb.com/24-101/#bicycle) · 2027-02-01 | 2027-02-03: [Prototype test coverage](https://cmccomb.com/24-101/week3/design/) · Chapter 14 · Prototyping, using Chapter 6 targets. P1: bring your Week 2 Integration test plan to the Week 3 lab. Report one target, measured result, partner observation, and proposed revision in the design memo. |
 | 4 | 2 | [Elevator](https://cmccomb.com/24-101/#elevator) · 2027-02-08 | 2027-02-10: [Critical Path Method (CPM)](https://cmccomb.com/24-101/methods/#critical-path) · Chapter 19 · Project Management. P2: submit a precedence network, critical path and owner-level schedule. |
@@ -33,11 +33,11 @@ Buggy is **Monday, April 12, 2027**, immediately before Carnival, April 15–17.
 | 13 | 3 | [Autoinjector](https://cmccomb.com/24-101/#autoinjector) · 2027-04-19 | 2027-04-21: [Break-even + service reserve](https://cmccomb.com/24-101/methods/#economics) · Chapters 17–18 · Service Design and Product Development Economics. P3: submit unit economics, service reserve and break-even sensitivity. |
 | 14 | 3 | [Data-center cooling system](https://cmccomb.com/24-101/#datacenter) · 2027-04-26 | 2027-04-28: [Requirements verification matrix](https://cmccomb.com/24-101/methods/#review) · Chapters 2, 14 and 19 · Process, Prototyping and Project Management. P3: submit a verification matrix, evidence links, decision and unresolved-risk owner. |
 
-## Wednesday methods and working examples
+## Design methods and working examples
 
-Project 1 follows a synthetic tape-dispenser case from interview to build decision to prototype test. The class practices on the same case each Wednesday and applies the method to their own partner’s device. The other Wednesday cases each use a different system.
+Project 1 follows a synthetic tape-dispenser case from interview to build decision to prototype test. Students use the shared case in class and apply each method to their partner’s device. The other cases each use a different system.
 
-### 1. Interview to testable requirement
+### Interview to testable requirement
 
 - **System case:** One-handed tape dispenser.
 - **Textbook support:** Chapters 5–6 · Customer Needs and Product Specifications.
@@ -48,7 +48,7 @@ Project 1 follows a synthetic tape-dispenser case from interview to build decisi
 - **Project evidence:** P1: use your partner interview and selected concept to write one priority need and one testable requirement for Week 1 Integration.
 - **Working example:** [Open the live method](https://cmccomb.com/24-101/week1/design/).
 
-### 2. House of Quality
+### House of Quality
 
 - **System case:** One-handed tape dispenser.
 - **Textbook support:** Chapter 6 · Product Specifications.
@@ -59,7 +59,7 @@ Project 1 follows a synthetic tape-dispenser case from interview to build decisi
 - **Project evidence:** P1: bring partner evidence and draft CAD on January 27. Confirm one build decision before exporting the DXFs due that evening.
 - **Working example:** [Open the live method](https://cmccomb.com/24-101/week2/design/).
 
-### 3. Prototype test coverage
+### Prototype test coverage
 
 - **System case:** One-handed tape dispenser.
 - **Textbook support:** Chapter 14 · Prototyping, using Chapter 6 targets.
@@ -70,7 +70,7 @@ Project 1 follows a synthetic tape-dispenser case from interview to build decisi
 - **Project evidence:** P1: bring your Week 2 Integration test plan to the Week 3 lab. Report one target, measured result, partner observation, and proposed revision in the design memo.
 - **Working example:** [Open the live method](https://cmccomb.com/24-101/week3/design/).
 
-### 4. Critical Path Method (CPM)
+### Critical Path Method (CPM)
 
 - **System case:** Elevator.
 - **Textbook support:** Chapter 19 · Project Management.
@@ -81,7 +81,7 @@ Project 1 follows a synthetic tape-dispenser case from interview to build decisi
 - **Project evidence:** P2: submit a precedence network, critical path and owner-level schedule.
 - **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#critical-path).
 
-### 5. Design-by-analogy concept generator
+### Design-by-analogy concept generator
 
 - **System case:** Robot arm and gripper.
 - **Textbook support:** Chapter 7 · Concept Generation.
@@ -92,7 +92,7 @@ Project 1 follows a synthetic tape-dispenser case from interview to build decisi
 - **Project evidence:** P2: submit three analogy chains, sketches and the assumptions behind the most promising concept.
 - **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#specifications).
 
-### 6. Morphological chart
+### Morphological chart
 
 - **System case:** Hydraulic press.
 - **Textbook support:** Chapter 7 · Concept Generation.
@@ -103,7 +103,7 @@ Project 1 follows a synthetic tape-dispenser case from interview to build decisi
 - **Project evidence:** P2: submit a morphological chart and at least three complete concepts.
 - **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#combination).
 
-### 7. Pugh matrix + sensitivity check
+### Pugh matrix + sensitivity check
 
 - **System case:** Centrifugal pump and piping loop.
 - **Textbook support:** Chapter 8 · Concept Selection.
@@ -114,7 +114,7 @@ Project 1 follows a synthetic tape-dispenser case from interview to build decisi
 - **Project evidence:** P2: submit a Pugh matrix, datum choice and sensitivity check.
 - **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#selection).
 
-### 8. Failure Modes and Effects Analysis
+### Failure Modes and Effects Analysis
 
 - **System case:** Refrigerator / heat pump.
 - **Textbook support:** Chapters 12–15 · DfE, DFM, Prototyping and Robust Design.
@@ -125,7 +125,7 @@ Project 1 follows a synthetic tape-dispenser case from interview to build decisi
 - **Project evidence:** P3: submit an FMEA row, mitigation owner and verification action.
 - **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#opportunity).
 
-### 9. Confidence-interval concept test
+### Confidence-interval concept test
 
 - **System case:** Espresso machine.
 - **Textbook support:** Chapter 9 · Concept Testing.
@@ -136,7 +136,7 @@ Project 1 follows a synthetic tape-dispenser case from interview to build decisi
 - **Project evidence:** P3: submit a test protocol, Wilson interval, task-success result and decision.
 - **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#concept-test).
 
-### 10. Design Structure Matrix (DSM)
+### Design Structure Matrix (DSM)
 
 - **System case:** Washing machine suspension.
 - **Textbook support:** Chapters 10–11 · Product Architecture and Industrial Design.
@@ -147,7 +147,7 @@ Project 1 follows a synthetic tape-dispenser case from interview to build decisi
 - **Project evidence:** P3: submit a DSM, proposed module boundary and named interface owners.
 - **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#architecture).
 
-### 11. Monte Carlo robustness assessment
+### Monte Carlo robustness assessment
 
 - **System case:** Quadcopter.
 - **Textbook support:** Chapter 15 · Robust Design.
@@ -158,7 +158,7 @@ Project 1 follows a synthetic tape-dispenser case from interview to build decisi
 - **Project evidence:** P3: submit a variation model, simulated yield and sensitivity result.
 - **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#robust).
 
-### 12. Design-for-assembly worksheet
+### Design-for-assembly worksheet
 
 - **System case:** CMU Buggy.
 - **Textbook support:** Chapters 12–13 · Design for Environment; Design for Manufacturing and Supply Chain.
@@ -169,7 +169,7 @@ Project 1 follows a synthetic tape-dispenser case from interview to build decisi
 - **Project evidence:** P3: submit a DFA worksheet, timed build and one part-elimination decision.
 - **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#dfx).
 
-### 13. Break-even + service reserve
+### Break-even + service reserve
 
 - **System case:** Autoinjector.
 - **Textbook support:** Chapters 17–18 · Service Design and Product Development Economics.
@@ -180,7 +180,7 @@ Project 1 follows a synthetic tape-dispenser case from interview to build decisi
 - **Project evidence:** P3: submit unit economics, service reserve and break-even sensitivity.
 - **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#economics).
 
-### 14. Requirements verification matrix
+### Requirements verification matrix
 
 - **System case:** Data-center cooling system.
 - **Textbook support:** Chapters 2, 14 and 19 · Process, Prototyping and Project Management.
@@ -191,135 +191,120 @@ Project 1 follows a synthetic tape-dispenser case from interview to build decisi
 - **Project evidence:** P3: submit a verification matrix, evidence links, decision and unresolved-risk owner.
 - **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/#review).
 
-## Monday demonstrations, calculations and design
+## Engineering systems and demonstrations
 
-### 2. Laser cutter
-
-- **Demonstrate:** Cut a kerf-fit coupon; measure slot fit against the drawing.
-- **Calculate and design:** Compare line energy and removal demand, then examine kerf, stock thickness, joints and material selection.
-- **Project connection:** Treat fit as a measurable user requirement.
-- **MechE coverage:** Manufacturing and materials; Heat transfer; Numerical or experimental modeling; Human-centered product design.
-
-### 3. Bicycle brake and wheel
-
-- **Demonstrate:** Spin a wheel and apply a disc brake; compare hand effort and stopping distance.
-- **Calculate and design:** Draw the lever, rotor and tire free-body diagrams; calculate torque, grip limit, stopping distance and heat.
-- **Project connection:** Translate hand comfort and stopping performance into requirements.
-- **MechE coverage:** Statics and solids; Mechanisms; Dynamics and vibration; Human-centered product design.
-
-### 4. Elevator
-
-- **Demonstrate:** Raise a model car and counterweight with different payloads.
-- **Calculate and design:** Calculate rope tensions, axial stress and signed shaft power; consider braking, redundancy and accessible ride quality.
-- **Project connection:** Separate stakeholder needs from technical specifications.
-- **MechE coverage:** Statics and solids; Mechanisms; Sensing and actuation; Controls; Human-centered product design.
-
-### 5. FDM 3D printer
-
-- **Demonstrate:** Replay the same glider flight-recorder cradle printed flat and on end. Compare deposition heights, material use and nominal motion time.
-- **Calculate and design:** Connect deposition rate to heater demand. Compare how orientation changes the layer direction at the recorder fit surfaces. Use the slicer to check supports and print time.
-- **Project connection:** Choose an orientation for your glider’s recorder mount. Measure fit and installed mass, then verify balance before practice flights.
-- **MechE coverage:** Manufacturing and materials; Heat transfer; Sensing and actuation; Controls; Numerical or experimental modeling.
-
-### 6. Hydraulic press
-
-- **Demonstrate:** Push two connected syringe pistons of different diameters; compare force and travel.
-- **Calculate and design:** Apply Pascal’s principle, pressure-area force, displaced volume and work conservation; consider frame stress, seals and relief valves.
-- **Project connection:** Compare concepts using the same load case and constraints.
-- **MechE coverage:** Manufacturing and materials; Statics and solids; Mechanisms; Fluids; Sensing and actuation.
-
-### 7. Centrifugal pump and piping loop
-
-- **Demonstrate:** Measure flow and pressure in a transparent recirculating loop.
-- **Calculate and design:** Intersect pump and system curves; compare static lift, pipe loss and input power with measurements.
-- **Project connection:** Test the chosen concept against its measurable requirement.
-- **MechE coverage:** Fluids; Sensing and actuation; Numerical or experimental modeling.
-
-### 8. Refrigerator / heat pump
-
-- **Demonstrate:** Measure cabinet and room temperatures and observe compressor cycling.
-- **Calculate and design:** Calculate heat leak, COP, cooling capacity and duty; reverse the heat-pump viewpoint and consider insulation and service access.
-- **Project connection:** Define stakeholders and system boundaries for the integrated project.
-- **MechE coverage:** Thermodynamics; Heat transfer; Controls; Numerical or experimental modeling; Human-centered product design.
-
-### 9. Espresso machine
-
-- **Demonstrate:** Time a water-only boiler warm-up and compare a pressure reading with brew-face force.
-- **Calculate and design:** Break down water and boiler heat capacity, heat-up time and hydraulic power; consider cleaning, ergonomics and thermal control.
-- **Project connection:** Use an order-of-magnitude estimate to screen concepts.
-- **MechE coverage:** Thermodynamics; Heat transfer; Fluids; Sensing and actuation; Human-centered product design.
-
-### 10. Washing machine suspension
-
-- **Demonstrate:** Sweep the speed of an eccentric-mass rig through resonance.
-- **Calculate and design:** Calculate forced vibration, natural frequency and transmitted force; consider damping, isolation, balance and noise.
-- **Project connection:** Allocate interfaces and performance budgets across subsystems.
-- **MechE coverage:** Dynamics and vibration; Statics and solids; Numerical or experimental modeling; Human-centered product design.
-
-### 11. Quadcopter
-
-- **Demonstrate:** Use the simulation or a restrained rig to compare roll feedback gains.
-- **Calculate and design:** Calculate hover thrust and ideal induced power, then roll response; consider IMU feedback, mass placement and guards.
-- **Project connection:** Plan repeatable tests and record a model-versus-test discrepancy.
-- **MechE coverage:** Dynamics and vibration; Fluids; Sensing and actuation; Controls; Numerical or experimental modeling.
-
-### 12. CMU Buggy
-
-- **Demonstrate:** Compare coast-down predictions with a small cart or recorded freeroll data.
-- **Calculate and design:** Account for gravitational energy, rolling loss and aerodynamic drag; consider braking, visibility, driver fit and structure.
-- **Project connection:** Evaluate materials, fabrication and sustainability before final build.
-- **MechE coverage:** Dynamics and vibration; Statics and solids; Fluids; Numerical or experimental modeling; Human-centered product design.
-
-### 13. Autoinjector
+### Autoinjector
 
 - **Demonstrate:** Use a spring-driven bench syringe with a generic liquid and a visible plunger.
 - **Calculate and design:** Calculate spring force, pressure, viscous resistance and displacement; consider trigger force, indication and manufacturing tolerances.
 - **Project connection:** Refine the design using cost, service and user evidence.
 - **MechE coverage:** Mechanisms; Fluids; Statics and solids; Human-centered product design; Numerical or experimental modeling.
 
-### 14. Data-center cooling system
+### Bicycle brake and wheel
+
+- **Demonstrate:** Spin a wheel and apply a disc brake; compare hand effort and stopping distance.
+- **Calculate and design:** Draw the lever, rotor and tire free-body diagrams; calculate torque, grip limit, stopping distance and heat.
+- **Project connection:** Translate hand comfort and stopping performance into requirements.
+- **MechE coverage:** Statics and solids; Mechanisms; Dynamics and vibration; Human-centered product design.
+
+### Centrifugal pump and piping loop
+
+- **Demonstrate:** Measure flow and pressure in a transparent recirculating loop.
+- **Calculate and design:** Intersect pump and system curves; compare static lift, pipe loss and input power with measurements.
+- **Project connection:** Test the chosen concept against its measurable requirement.
+- **MechE coverage:** Fluids; Sensing and actuation; Numerical or experimental modeling.
+
+### CMU Buggy
+
+- **Demonstrate:** Compare coast-down predictions with a small cart or recorded freeroll data.
+- **Calculate and design:** Account for gravitational energy, rolling loss and aerodynamic drag; consider braking, visibility, driver fit and structure.
+- **Project connection:** Evaluate materials, fabrication and sustainability before final build.
+- **MechE coverage:** Dynamics and vibration; Statics and solids; Fluids; Numerical or experimental modeling; Human-centered product design.
+
+### Data-center cooling system
 
 - **Demonstrate:** Measure air temperatures across a heated box at several fan settings.
 - **Calculate and design:** Calculate air heat balance and fan-power scaling; consider hot spots, recirculation, sensing and facility energy.
 - **Project connection:** Explain an integrated tradeoff with measured evidence.
 - **MechE coverage:** Thermodynamics; Heat transfer; Fluids; Sensing and actuation; Controls; Numerical or experimental modeling.
 
+### Elevator
+
+- **Demonstrate:** Raise a model car and counterweight with different payloads.
+- **Calculate and design:** Calculate rope tensions, axial stress and signed shaft power; consider braking, redundancy and accessible ride quality.
+- **Project connection:** Separate stakeholder needs from technical specifications.
+- **MechE coverage:** Statics and solids; Mechanisms; Sensing and actuation; Controls; Human-centered product design.
+
+### Espresso machine
+
+- **Demonstrate:** Time a water-only boiler warm-up and compare a pressure reading with brew-face force.
+- **Calculate and design:** Break down water and boiler heat capacity, heat-up time and hydraulic power; consider cleaning, ergonomics and thermal control.
+- **Project connection:** Use an order-of-magnitude estimate to screen concepts.
+- **MechE coverage:** Thermodynamics; Heat transfer; Fluids; Sensing and actuation; Human-centered product design.
+
+### FDM 3D printer
+
+- **Demonstrate:** Replay the same glider flight-recorder cradle printed flat and on end. Compare deposition heights, material use and nominal motion time.
+- **Calculate and design:** Connect deposition rate to heater demand. Compare how orientation changes the layer direction at the recorder fit surfaces. Use the slicer to check supports and print time.
+- **Project connection:** Choose an orientation for your glider’s recorder mount. Measure fit and installed mass, then verify balance before practice flights.
+- **MechE coverage:** Manufacturing and materials; Heat transfer; Sensing and actuation; Controls; Numerical or experimental modeling.
+
+### Hydraulic press
+
+- **Demonstrate:** Push two connected syringe pistons of different diameters; compare force and travel.
+- **Calculate and design:** Apply Pascal’s principle, pressure-area force, displaced volume and work conservation; consider frame stress, seals and relief valves.
+- **Project connection:** Compare concepts using the same load case and constraints.
+- **MechE coverage:** Manufacturing and materials; Statics and solids; Mechanisms; Fluids; Sensing and actuation.
+
+### Laser cutter
+
+- **Demonstrate:** Cut a kerf-fit coupon; measure slot fit against the drawing.
+- **Calculate and design:** Compare line energy and removal demand, then examine kerf, stock thickness, joints and material selection.
+- **Project connection:** Treat fit as a measurable user requirement.
+- **MechE coverage:** Manufacturing and materials; Heat transfer; Numerical or experimental modeling; Human-centered product design.
+
+### Quadcopter
+
+- **Demonstrate:** Use the simulation or a restrained rig to compare roll feedback gains.
+- **Calculate and design:** Calculate hover thrust and ideal induced power, then roll response; consider IMU feedback, mass placement and guards.
+- **Project connection:** Plan repeatable tests and record a model-versus-test discrepancy.
+- **MechE coverage:** Dynamics and vibration; Fluids; Sensing and actuation; Controls; Numerical or experimental modeling.
+
+### Refrigerator / heat pump
+
+- **Demonstrate:** Measure cabinet and room temperatures and observe compressor cycling.
+- **Calculate and design:** Calculate heat leak, COP, cooling capacity and duty; reverse the heat-pump viewpoint and consider insulation and service access.
+- **Project connection:** Define stakeholders and system boundaries for the integrated project.
+- **MechE coverage:** Thermodynamics; Heat transfer; Controls; Numerical or experimental modeling; Human-centered product design.
+
+### Washing machine suspension
+
+- **Demonstrate:** Sweep the speed of an eccentric-mass rig through resonance.
+- **Calculate and design:** Calculate forced vibration, natural frequency and transmitted force; consider damping, isolation, balance and noise.
+- **Project connection:** Allocate interfaces and performance budgets across subsystems.
+- **MechE coverage:** Dynamics and vibration; Statics and solids; Numerical or experimental modeling; Human-centered product design.
+
 ## Coverage map
 
 | CMU MechE core area | Teaching examples |
 | --- | --- |
-| Manufacturing and materials | 2. Laser cutter; 5. FDM 3D printer; 6. Hydraulic press |
-| Statics and solids | 3. Bicycle brake and wheel; 4. Elevator; 6. Hydraulic press; 10. Washing machine suspension; 12. CMU Buggy; 13. Autoinjector |
-| Mechanisms | 3. Bicycle brake and wheel; 4. Elevator; 6. Hydraulic press; 13. Autoinjector |
-| Thermodynamics | 8. Refrigerator / heat pump; 9. Espresso machine; 14. Data-center cooling system |
-| Heat transfer | 2. Laser cutter; 5. FDM 3D printer; 8. Refrigerator / heat pump; 9. Espresso machine; 14. Data-center cooling system |
-| Fluids | 6. Hydraulic press; 7. Centrifugal pump and piping loop; 9. Espresso machine; 11. Quadcopter; 12. CMU Buggy; 13. Autoinjector; 14. Data-center cooling system |
-| Dynamics and vibration | 3. Bicycle brake and wheel; 10. Washing machine suspension; 11. Quadcopter; 12. CMU Buggy |
-| Sensing and actuation | 4. Elevator; 5. FDM 3D printer; 6. Hydraulic press; 7. Centrifugal pump and piping loop; 9. Espresso machine; 11. Quadcopter; 14. Data-center cooling system |
-| Controls | 4. Elevator; 5. FDM 3D printer; 8. Refrigerator / heat pump; 11. Quadcopter; 14. Data-center cooling system |
-| Numerical or experimental modeling | 2. Laser cutter; 5. FDM 3D printer; 7. Centrifugal pump and piping loop; 8. Refrigerator / heat pump; 10. Washing machine suspension; 11. Quadcopter; 12. CMU Buggy; 13. Autoinjector; 14. Data-center cooling system |
-| Human-centered product design | 2. Laser cutter; 3. Bicycle brake and wheel; 4. Elevator; 8. Refrigerator / heat pump; 9. Espresso machine; 10. Washing machine suspension; 12. CMU Buggy; 13. Autoinjector |
+| Manufacturing and materials | FDM 3D printer; Hydraulic press; Laser cutter |
+| Statics and solids | Autoinjector; Bicycle brake and wheel; CMU Buggy; Elevator; Hydraulic press; Washing machine suspension |
+| Mechanisms | Autoinjector; Bicycle brake and wheel; Elevator; Hydraulic press |
+| Thermodynamics | Data-center cooling system; Espresso machine; Refrigerator / heat pump |
+| Heat transfer | Data-center cooling system; Espresso machine; FDM 3D printer; Laser cutter; Refrigerator / heat pump |
+| Fluids | Autoinjector; Centrifugal pump and piping loop; CMU Buggy; Data-center cooling system; Espresso machine; Hydraulic press; Quadcopter |
+| Dynamics and vibration | Bicycle brake and wheel; CMU Buggy; Quadcopter; Washing machine suspension |
+| Sensing and actuation | Centrifugal pump and piping loop; Data-center cooling system; Elevator; Espresso machine; FDM 3D printer; Hydraulic press; Quadcopter |
+| Controls | Data-center cooling system; Elevator; FDM 3D printer; Quadcopter; Refrigerator / heat pump |
+| Numerical or experimental modeling | Autoinjector; Centrifugal pump and piping loop; CMU Buggy; Data-center cooling system; FDM 3D printer; Laser cutter; Quadcopter; Refrigerator / heat pump; Washing machine suspension |
+| Human-centered product design | Autoinjector; Bicycle brake and wheel; CMU Buggy; Elevator; Espresso machine; Laser cutter; Refrigerator / heat pump; Washing machine suspension |
 
 Coverage describes introductory calculations, demonstrations and design discussions. It does not imply that the simplified interactive models implement every real subsystem.
 
-## Candidate order and alternatives
+## System alternatives
 
-1. No Monday class
-2. Laser cutter
-3. Bicycle brake and wheel
-4. Elevator
-5. FDM 3D printer
-6. Hydraulic press
-7. Centrifugal pump and piping loop
-8. Refrigerator / heat pump
-9. Espresso machine
-10. Washing machine suspension
-11. Quadcopter
-12. Autoinjector
-13. CMU Buggy
-14. Data-center cooling system
-
-Week 8 uses the refrigerator model with the heat-pump alternative retained. Other systems, including the robot arm and the bicycle drivetrain and wheel, remain available under Further systems and through direct links. The printer demo includes two orientations of a glider flight-recorder cradle. Both fabrication demos accept supported job files.
+Week 8 uses the refrigerator model with a heat-pump alternative. The engineering systems catalogue includes the robot arm and the bicycle drivetrain and wheel. The printer demo includes two orientations of a glider flight-recorder cradle. Both fabrication demos accept supported job files.
 
 ## Sources and maintenance
 

@@ -1,9 +1,9 @@
-import {visualGuides} from './physics-models.js?v=1.10.0';
-import {weekFor, dateLabel, areas} from './course.js?v=1.10.0';
-import {systems, extraSystems, allSystems, defaults, fmt} from './systems.js?v=1.10.0';
-import {lessons, lessonFor, engineering, requirement, perturbation} from './engineering.js?v=1.10.0';
-import {machines, laserMaterials, maxFileBytes, jobSystem, finishJob} from './fabrication.js?v=1.10.0';
-import {createViewer} from './models.js?v=1.10.0';
+import {visualGuides} from './physics-models.js?v=1.10.1';
+import {weekFor, dateLabel, areas} from './course.js?v=1.10.1';
+import {systems, allSystems, defaults, fmt} from './systems.js?v=1.10.1';
+import {lessons, lessonFor, engineering, requirement, perturbation} from './engineering.js?v=1.10.1';
+import {machines, laserMaterials, maxFileBytes, jobSystem, finishJob} from './fabrication.js?v=1.10.1';
+import {createViewer} from './models.js?v=1.10.1';
 
 const $=id=>document.getElementById(id);
 const exampleParts={
@@ -58,9 +58,9 @@ function playbackLabel(){if(!viewer)return;$('play').textContent=viewer.playing?
 playbackLabel();
 
 function navigation(){
-  $('system-list').innerHTML=systems.map(s=>`<button class="nav-item" data-system="${s.id}" ${s.id===current.id?'aria-current="page"':''}><span class="nav-number">${String(weekFor(s.id).week).padStart(2,'0')}</span>${s.title}</button>`).join('')+`<details class="further-systems"><summary>Further systems</summary>${extraSystems.map(s=>`<button class="nav-item" data-system="${s.id}">${s.title}</button>`).join('')}</details>`;
-  $('system-select').innerHTML='<optgroup label="Monday systems">'+systems.map(s=>`<option value="${s.id}">${weekFor(s.id).week}. ${s.title}</option>`).join('')+'</optgroup><optgroup label="Further systems">'+extraSystems.map(s=>`<option value="${s.id}">${s.title}</option>`).join('')+'</optgroup>';
-
+  const catalogue=[...allSystems].sort((a,b)=>a.title.localeCompare(b.title,'en'));
+  $('system-list').innerHTML=catalogue.map(s=>`<button class="nav-item" data-system="${s.id}">${s.title}</button>`).join('');
+  $('system-select').innerHTML=catalogue.map(s=>`<option value="${s.id}">${s.title}</option>`).join('');
 }
 function controls(){
   const lesson=lessonFor(current);
@@ -187,18 +187,18 @@ function load(id,readHash=false){
   if(readHash&&!needsFile&&current.id===id){const q=new URLSearchParams(location.hash.split('?')[1]||'');for(const p of current.params){if(q.has(p.key)){const value=Number(q.get(p.key));if(Number.isFinite(value))params[p.key]=normalize(p,value);}}if(q.has('limit')){const value=Number(q.get('limit'));if(Number.isFinite(value)&&value>=0&&value<=(lesson.criterion.maxTarget??1e9))target=value;}}
   references[stateKey]??={params:defaults(current),result:current.calc(defaults(current)),material:current.material};
   designs[stateKey]={...params};targets[stateKey]=target;sweepKey=lesson.sweep[0];sweepIndex=lesson.sweep[1];result=current.calc(params);
-  $('system-name').textContent=current.title;$('number').textContent=weekFor(current.id)?String(weekFor(current.id).week).padStart(2,'0'):'+';$('claim').textContent=lesson.claim;$('problem').textContent=lesson.problem;document.title=`${current.title} · 24-101`;
+  $('system-name').textContent=current.title;$('claim').textContent=lesson.claim;$('problem').textContent=lesson.problem;document.title=`${current.title} · 24-101`;
   const week=weekFor(current.id);
   $('course-context').textContent=week?`Week ${week.week} · Project ${week.project} · ${week.meeting?dateLabel(week.meeting):'Make-up date TBD'}`:'Further exploration';
-  $('monday-plan').hidden=!week;
+  $('system-plan').hidden=!week;
   if(week){
     $('demonstration').textContent=week.demo;
     $('design-considerations').textContent=week.design;
     $('coverage').textContent=week.coverage.map(key=>areas[key]).join(' · ');
-    $('wednesday-method').innerHTML=`Wednesday, ${dateLabel(week.wednesday)}: <a href="./${week.methodPath}">${week.method}</a>. ${week.deliverable}`;
+    $('project-method').innerHTML=`<a href="./${week.methodPath}">${week.method}</a> · ${dateLabel(week.wednesday)}. ${week.deliverable}`;
     $('project-transfer').textContent=week.transfer;
   }
-  const schedule=week?.id==='buggy'?`Monday immediately before Spring Carnival · ${dateLabel(week.meeting)}, ${week.meeting.slice(0,4)}`:current.schedule;
+  const schedule=week?.id==='buggy'?`Before Spring Carnival · ${dateLabel(week.meeting)}, ${week.meeting.slice(0,4)}`:current.schedule;
   $('schedule').hidden=!schedule;$('schedule').textContent=schedule||'';
   $('physics-topics').textContent=current.physics;$('assumptions').textContent=current.assumptions;$('cmu').textContent=current.cmu;$('physics-connection').textContent=connections[current.id]||lesson.interpretation;$('prompt').textContent=current.prompt;
   $('sources').innerHTML=current.sources.map(([label,url])=>`<a href="${url}" target="_blank" rel="noopener">${label}</a>`).join('');
@@ -319,7 +319,7 @@ function showJobProgress(progress,elapsed,duration,height){
 }
 function parseInWorker(text,kind){
   parserWorker?.terminate();
-  const worker=new Worker(new URL('./fabrication-worker.js?v=1.10.0',import.meta.url),{type:'module'});
+  const worker=new Worker(new URL('./fabrication-worker.js?v=1.10.1',import.meta.url),{type:'module'});
   parserWorker=worker;
   return new Promise((resolve,reject)=>{
     worker.onmessage=({data})=>{worker.terminate();if(parserWorker===worker)parserWorker=null;data.error?reject(new Error(data.error)):resolve(data.job);};
@@ -342,7 +342,7 @@ async function loadJob(file,id=current.id,exampleFile=null){
     let job;
     if(extension==='svg'){
       if(file.size>2*1024*1024)throw new Error('Simplify the SVG to under 2 MB before previewing.');
-      const {parseSVG}=await import('./fabrication-svg.js?v=1.10.0');
+      const {parseSVG}=await import('./fabrication-svg.js?v=1.10.1');
       job=parseSVG(text);
     }else job=await parseInWorker(text,id);
     if(sequence!==loadSequence)return;

@@ -2,7 +2,7 @@
 
 [Open the systems lab](https://cmccomb.com/24-101/) · [Open the methods lab](https://cmccomb.com/24-101/methods/) · [Course plan](https://cmccomb.com/24-101/course/) · [Shared course list](COURSE.md) · [Method-case review](METHODS_REVIEW.md) · [Physics model review](PHYSICS_REVIEW.md) · [Design reference](https://cmccomb.com/24-101/design/) · [Design specification](DESIGN.md) · [CMU 24-101](https://www.meche.engineering.cmu.edu/education/courses/24-101.html)
 
-Thirteen Monday systems introduce the breadth of CMU MechE through demonstrations, calculation breakdowns and design considerations. Laser cutting is the Week 2 demo. FDM printing is taught in Week 5 alongside Project 2’s flight-recorder mount lab. Fourteen Wednesday product-development methods directly support three sequential projects lasting 3, 4 and 7 weeks. [The course plan](COURSE.md) records each system, method, project deliverable and core-area connection. Prior physics examples remain available under Further systems.
+Thirteen engineering systems introduce the breadth of CMU MechE through demonstrations, calculation breakdowns and design considerations. Laser cutting is the Week 2 demo. FDM printing is taught in Week 5 alongside Project 2’s flight-recorder mount lab. Fourteen design methods directly support three sequential projects lasting 3, 4 and 7 weeks. [The course plan](COURSE.md) records each system, method, project deliverable and core-area connection. The alphabetical catalogue includes further physics examples.
 
 ## Practice a product-development method
 
@@ -75,7 +75,7 @@ Use `/24-101/week1/` through `/24-101/week14/` for the course-plan rows. The cou
 | `site/course/` | Public course plan and core-area coverage map |
 | `site/project-1/` | Shared tape-dispenser case, requirement feedback, and the three Project 1 activities |
 | `site/methods-data.js` | Methods, textbook mapping, controls, and decision calculations for Projects 2 and 3 |
-| `site/methods/` | Responsive working examples for the Wednesday methods |
+| `site/methods/` | Responsive working examples for the design methods |
 | `METHODS_REVIEW.md` | November 2026 review and acceptance standards for future examples |
 | `site/core-systems.js` | Brakes, elevator, robot, hydraulic press, pump, washer, quadcopter and autoinjector calculations; retained excavator model |
 | `site/systems.js` | Parameters, SI conversions, calculation models, assumptions, prompts and sources |
@@ -105,7 +105,7 @@ These are transparent teaching models, not validated equipment simulations or fu
 
 The week 3 bicycle model uses a disc-brake torque and a tire-grip bound; a separate drivetrain example retains the lossless chain drive and prescribed cadence. The refrigerator uses a constant cabinet conductance and an assumed fraction of Carnot cooling COP. Laser cutting uses an assumed removal-energy budget. The EV and Buggy inputs are illustrative, not measurements of CMU team vehicles. The three-wheeled Buggy is shown on an exaggerated straight slope, not the actual course.
 
-The Physics section connects to the published 33-141 topics and identifies extensions into Physics II or later engineering courses. Exact lesson timing should be reviewed against the section's syllabus. Buggy is scheduled for Monday, April 12, 2027, immediately before Spring Carnival, and swaps with autoinjector to week 12. The first Monday is the MLK closure. Laser cutting is the first Monday demo, on January 25. The robot arm is available under Further systems.
+The Physics section connects to the published 33-141 topics and identifies extensions into Physics II or later engineering courses. Exact lesson timing should be reviewed against the section's syllabus. Buggy meets April 12, 2027, before Spring Carnival. The autoinjector follows in Week 13. Laser cutting opens the engineering systems sequence on January 25 after the MLK Day closure. The systems catalogue includes the robot arm.
 
 ## Verification
 
