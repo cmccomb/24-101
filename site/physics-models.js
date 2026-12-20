@@ -1,9 +1,10 @@
-import {stepResponse} from './core-systems.js?v=1.12.1';
+import {stepResponse} from './core-systems.js?v=1.13.0';
 // These are explanatory schematics. Numeric labels retain physical units;
 // dimensions, vector lengths and playback speeds use explicit display scales.
 export const visualGuides={
  laser:{summary:'Red: absorbed power. Blue: travel. The enlarged groove shows kerf and stock depth.',power:'Watch the absorbed-power arrow and penetration budget.',speed:'Watch travel speed and the opposing energy demand.',thick:'Watch stock depth against the available cutting depth.',kerf:'Watch the enlarged groove widen and the removal demand increase.'},
  printer:{summary:'The enlarged bead section shows width × layer height. Red arrows show heating demand.',speed:'Watch nozzle travel and material throughput.',layer:'Watch bead height and the number of layers in the fixed-volume part.',width:'Watch the enlarged bead section widen.',temp:'Watch nozzle temperature color and required heating power.'},
+ scissors:{summary:'Red: hand force. Blue: cutting load. Dimension lines show the two moment arms and the user–tool span comparison.',load:'Watch the cutting-load arrows and the hand force required to balance their moment.',handle:'Watch the handle moment arm and the required hand force.',cut:'Watch the contact point move along the blades; cutting near the pivot requires less hand force.',span:'Watch the working handle span relative to the user measurement.',user:'Watch the user-span reference while the scissors remain unchanged.'},
  bicycle:{summary:'Red: braking force. Blue: initial velocity. The rotor and hand lever transmit torque.',mass:'Watch the weight arrow and stopping-distance marker.',speed:'Watch the velocity arrow and stopping-distance marker.',hand:'Watch lever position and braking force; tire grip can cap the force.',rotor:'Watch rotor radius, brake torque and stopping distance.'},
  elevator:{summary:'Upward tension and downward weight share a force scale. Motion shows the selected upward load case.',payload:'Watch cabin load, weight and tension.',counter:'Watch counterweight size, weight and tension.',speed:'Watch the upward velocity arrow and travel rate.',accel:'Watch the net upward force and the acceleration arrow.'},
  robot:{summary:'One arm; blue dots mark equal time intervals after a 30° command. Red weight stays vertical.',payload:'Watch payload weight, jaw force and the tip-response trace.',reach:'Watch link length, gravity torque and the tip-response trace.',kp:'Watch the tip-response trace and the position at the 2 s comparison marker.',kd:'Watch overshoot in the tip-response trace and the 2 s comparison marker.'},
@@ -55,6 +56,29 @@ export function buildPhysicsModel(id,p,out,k){
   arrow([-.2,2.8,.4],[0,-1,0],out[2].value*.018,C.red);arrow([-1.5,.55,1],[1,0,0],p.speed*.008,C.blue);
   label(`${layers} layers`,[-.9,.8,1]);label(`${num(p.width,2)} × ${num(p.layer,2)} mm bead · enlarged`,[1,.9,1]);label(`${num(out[2].value)} W · ${p.temp} °C`,[-.15,2.9,.5]);
   ticks.push(t=>{head.position.x=-.7+.4*Math.sin(t*p.speed/30);});
+ }else if(id==='scissors'){
+  const pivot=[0,1.45,0],handleLength=p.handle*.018,bladeLength=2.05,cutX=p.cut/100*bladeLength;
+  const open=Math.max(.14,Math.min(.48,p.span/190));
+  const half=(sign,z)=>{const arm=group(pivot);arm.rotation.z=sign*open;arm.position.z=z;link([0,0,0],[-handleLength,0,0],.09,C.dark,arm);link([0,0,0],[bladeLength,0,0],.065,C.steel,arm);ring(.37,.075,C.dark,[-handleLength-.24,0,0],arm);return arm;};
+  const upper=half(1,.06),lower=half(-1,-.06);ball(.17,C.red,pivot);cyl(.08,.28,C.dark,[pivot[0],pivot[1],.02]).rotation.x=pi/2;
+  // The material contact follows the selected blade location; arrows use display scales.
+  const contactY=cutX*Math.sin(open),contactX=cutX*Math.cos(open);
+  box(.24,.55,.28,C.light,[contactX,pivot[1],0]);
+  arrow([contactX,pivot[1]+contactY+.12,.28],[0,-1,0],p.load*.0032,C.blue);
+  arrow([contactX,pivot[1]-contactY-.12,.28],[0,1,0],p.load*.0032,C.blue);
+  const handX=-handleLength*Math.cos(open),handY=handleLength*Math.sin(open);
+  arrow([handX,pivot[1]+handY+.15,.28],[0,-1,0],out[1].value*.008,C.red);
+  arrow([handX,pivot[1]-handY-.15,.28],[0,1,0],out[1].value*.008,C.red);
+  dimension([pivot[0],.35,.55],[pivot[0]+handleLength,.35,.55],null);
+  dimension([pivot[0],2.7,.55],[pivot[0]+cutX,2.7,.55],null);
+  const spanScale=p.span*.012,userScale=p.user*.012;
+  line([[-2.15,1.45-spanScale/2,.5],[-2.15,1.45+spanScale/2,.5]],C.red);
+  line([[-2.38,1.45-userScale/2,.52],[-2.38,1.45+userScale/2,.52]],C.blue,.75);
+  for(const [x,s,color] of [[-2.15,spanScale,C.red],[-2.38,userScale,C.blue]])for(const y of [1.45-s/2,1.45+s/2])link([x-.09,y,.5],[x+.09,y,.5],.012,color);
+  label(`Hand ${num(out[1].value)} N · cut ${p.load} N`,[-.05,3.15,.4]);
+  label(`Handle / cut arms: ${p.handle} / ${p.cut} mm`,[1.4,1.4,.8]);
+  label(`Tool ${p.span} mm · user ${p.user} mm · Δ ${out[3].value>0?'+':''}${num(out[3].value)} mm`,[-1.75,.18,.65]);
+  ticks.push(t=>{const motion=.025*Math.sin(t*1.4);upper.rotation.z=open+motion;lower.rotation.z=-open-motion;});
  }else if(id==='bicycle'){
   const w=wheel(1.05,[0,1.3,0]),r=p.rotor/1000/.34*1.05;ring(r,.055,C.steel,[0,0,.15],w);box(.2,.45,.28,C.red,[r,1.3,.15]);link([0,1.3,0],[.25,2.65,0],.055,C.steel);link([.25,2.65,0],[.9,2.65,0],.035,C.steel);const lever=box(.4,.05,.08,C.red,[.8,2.5,.1]);lever.rotation.z=-p.hand/220;
   arrow([-.9,1,.3],[0,-1,0],p.mass*g*.001,C.dark);arrow([-.8,.2,1],[1,0,0],p.speed*.025,C.blue);arrow([.75,.3,.5],[-1,0,0],out[1].value*.001,C.red);

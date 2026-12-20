@@ -54,4 +54,4 @@ for(const crr of [.002,.015]){
  for(let i=0;i<100000;i++){const a=9.81*(Math.sin(theta)-p.crr*Math.cos(theta))-.5*1.225*p.cda/p.mass*speed*speed,next=speed+a*dt;x+=(speed+next)*.5*dt;speed=next;if(i===14999)x3=x;}
  v.tick(1);assert.ok(Math.abs(distance(v.model.getObjectByName('buggy-20s'))-x)<.03);assert.ok(Math.abs(distance(v.model.getObjectByName('buggy-motion'))-x3)<.03);v.dispose();
 }
-console.log(`Passed ${cases} explanatory scenes, all 56 input cues, finite animated geometry, vertical weight, press liquid conservation, fixed brew flow, attached suspension and fixed-time Buggy dynamics.`);
+console.log(`Passed ${cases} explanatory scenes, all ${systems.reduce((count,system)=>count+system.params.length,0)} input cues, finite animated geometry, vertical weight, press liquid conservation, fixed brew flow, attached suspension and fixed-time Buggy dynamics.`);

@@ -25,6 +25,7 @@ const earlier=resolveOrder(calendar.mondays,'2027-04-08');assert.equal(earlier[1
 assert.throws(()=>resolveOrder(calendar.mondays,'2027-03-11'));assert.throws(()=>resolveOrder(calendar.mondays,'2027-01-28'));assert.throws(()=>resolveOrder([...calendar.mondays].reverse(),calendar.carnival));
 // Independent physical checks of the new models.
 let press=calc('press');close(press[3],press[1]*press[2]);close(calc('press',{ram:100})[1]/calc('press',{ram:50})[1],4);close(calc('press',{ram:100})[2]/calc('press',{ram:50})[2],.25);
+let scissors=calc('scissors');close(scissors[1]*90,160*35);close(calc('scissors',{cut:70})[1],2*scissors[1]);close(calc('scissors',{handle:60})[1],1.5*scissors[1]);close(scissors[3],-5);
 let b=calc('bicycle');close(b[1]*b[2],b[3]*1000);close(calc('bicycle',{speed:50})[2],4*b[2]);
 let el=calc('elevator',{payload:100,counter:700});assert.ok(el[2]<0,'Counterweight can drive regeneration');
 close(el[0],400*(9.81+.5));close(el[1],700*(9.81-.5));

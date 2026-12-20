@@ -5,6 +5,10 @@ const close=(a,b,tol=1e-8)=>assert.ok(Math.abs(a-b)<=tol*Math.max(1,Math.abs(a),
 let checked=0;
 for(const s of systems){const d=defaults(s);let combos=[d];for(const p of s.params)for(const v of [p.min,p.max])combos.push({...d,[p.key]:v});let corners=2**s.params.length;for(let mask=0;mask<corners;mask++)combos.push(Object.fromEntries(s.params.map((p,i)=>[p.key,mask&(1<<i)?p.max:p.min])));for(const p of combos){let r=s.calc(p);assert.equal(r.metrics.length,4);for(const m of r.metrics){assert.ok(Number.isFinite(m.value),`${s.id}: ${m.label} nonfinite at ${JSON.stringify(p)}`);assert.ok(m.signed||m.value>=0,`${s.id}: ${m.label} negative`);}assert.ok(r.equations.length>=3);checked++;}}
 // Analytic scaling and conservation, including SI conversions.
+close(val('scissors',1,{cut:70}),2*val('scissors',1));
+close(val('scissors',1,{handle:60}),1.5*val('scissors',1));
+close(val('scissors',2),160*.035);
+close(val('scissors',3),-5);
 close(val('printer',0,{speed:110}),2*val('printer',0));close(val('printer',3,{speed:110}),val('printer',3)/2);
 close(val('laser',0,{power:120}),2*val('laser',0));close(val('laser',3,{thick:6}),val('laser',3));
 close(val('heatpump',1)-val('heatpump',2),defaults(get('heatpump')).input);assert.ok(val('heatpump',0)<val('heatpump',3));

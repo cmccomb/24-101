@@ -1,11 +1,11 @@
-import {demoPath} from './demo-links.js?v=1.12.1';
-import {methods} from './methods-data.js?v=1.12.1';
-import {projectOneMethods} from './project-1/case.js?v=1.12.1';
+import {demoPath} from './demo-links.js?v=1.13.0';
+import {methods} from './methods-data.js?v=1.13.0';
+import {projectOneMethods} from './project-1/case.js?v=1.13.0';
 
 export const courseMethods=[...projectOneMethods,...methods];
 
 // The candidate order is stable; a term calendar resolves the Carnival swap.
-export const candidateOrder=[null,'laser','bicycle','elevator','printer','press','pump','refrigerator','espresso','washer','quadcopter','autoinjector','buggy','datacenter'];
+export const candidateOrder=[null,'laser','scissors','elevator','printer','press','pump','refrigerator','espresso','washer','quadcopter','autoinjector','buggy','datacenter'];
 export const projects=[
  {id:1,start:1,end:3,title:'Bounded design sprint',outcome:'A tested prototype, a measurable requirement and a short design rationale.'},
  {id:2,start:4,end:7,title:'Structured design project',outcome:'A justified concept, a prototype and evidence from a planned test.'},
@@ -26,7 +26,7 @@ export function resolveOrder(mondays,carnival){
 const sessions={
  laser:['Laser cutter',['manufacturing','heat','modeling','human'],'Cut a kerf-fit coupon; measure slot fit against the drawing.','Compare line energy and removal demand, then examine kerf, stock thickness, joints and material selection.','Treat fit as a measurable user requirement.'],
  printer:['FDM 3D printer',['manufacturing','heat','sensing','controls','modeling'],'Replay the same glider flight-recorder cradle printed flat and on end. Compare deposition heights, material use and nominal motion time.','Connect deposition rate to heater demand. Compare how orientation changes the layer direction at the recorder fit surfaces. Use the slicer to check supports and print time.','Choose an orientation for your glider’s recorder mount. Measure fit and installed mass, then verify balance before practice flights.'],
- bicycle:['Bicycle brake and wheel',['solids','mechanisms','dynamics','human'],'Spin a wheel and apply a disc brake; compare hand effort and stopping distance.','Draw the lever, rotor and tire free-body diagrams; calculate torque, grip limit, stopping distance and heat.','Translate hand comfort and stopping performance into requirements.'],
+ scissors:['Scissors: leverage and fit',['solids','mechanisms','human','modeling'],'Cut the same material near the pivot and near the tip; compare hand effort, moment arms and handle fit.','Balance moments about the pivot, calculate mechanical advantage and compare working grip span with measurements from intended users.','Turn force and fit observations into an evidence-based prototype test.'],
  elevator:['Elevator',['solids','mechanisms','sensing','controls','human'],'Raise a model car and counterweight with different payloads.','Calculate rope tensions, axial stress and signed shaft power; consider braking, redundancy and accessible ride quality.','Separate stakeholder needs from technical specifications.'],
  press:['Hydraulic press',['manufacturing','solids','mechanisms','fluids','sensing'],'Push two connected syringe pistons of different diameters; compare force and travel.','Apply Pascal’s principle, pressure-area force, displaced volume and work conservation; consider frame stress, seals and relief valves.','Compare concepts using the same load case and constraints.'],
  pump:['Centrifugal pump and piping loop',['fluids','sensing','modeling'],'Measure flow and pressure in a transparent recirculating loop.','Intersect pump and system curves; compare static lift, pipe loss and input power with measurements.','Test the chosen concept against its measurable requirement.'],

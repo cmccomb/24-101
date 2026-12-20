@@ -1,10 +1,10 @@
-import {visualGuides} from './physics-models.js?v=1.12.1';
-import {weekFor, areas} from './course.js?v=1.12.1';
-import {demoLocation, demoURL, isPlainClick} from './demo-links.js?v=1.12.1';
-import {systems, allSystems, defaults, fmt} from './systems.js?v=1.12.1';
-import {lessons, lessonFor, engineering, requirement, perturbation} from './engineering.js?v=1.12.1';
-import {machines, laserMaterials, maxFileBytes, jobSystem, finishJob} from './fabrication.js?v=1.12.1';
-import {createViewer} from './models.js?v=1.12.1';
+import {visualGuides} from './physics-models.js?v=1.13.0';
+import {weekFor, areas} from './course.js?v=1.13.0';
+import {demoLocation, demoURL, isPlainClick} from './demo-links.js?v=1.13.0';
+import {systems, allSystems, defaults, fmt} from './systems.js?v=1.13.0';
+import {lessons, lessonFor, engineering, requirement, perturbation} from './engineering.js?v=1.13.0';
+import {machines, laserMaterials, maxFileBytes, jobSystem, finishJob} from './fabrication.js?v=1.13.0';
+import {createViewer} from './models.js?v=1.13.0';
 
 const $=id=>document.getElementById(id);
 const exampleParts={
@@ -31,6 +31,7 @@ const connections={
   solar:'Heat capacity and the first law set the storage balance. The exponential response extends the course concepts with a differential equation.',
   battery:'Heat capacity and energy conservation explain the thermal response. Current, voltage and Joule heating extend into 33-142.',
   datacenter:'Heat capacity and energy conservation connect heat rate, mass flow and temperature rise. The fan system curve extends into fluid mechanics.',
+  scissors:'Torque and static equilibrium connect moment arms to hand force. Measuring a user’s working span adds anthropometric evidence without treating one person as a universal design target.',
   bicycle:'Friction, torque and work–energy connect hand effort to stopping distance and heat. Tire load transfer and brake fade are outside this introductory model.',
   elevator:'Newton’s second law gives each rope tension. Axial stress and regenerative drive behavior extend into later solid mechanics and controls courses.',
   robot:'Rotational Newton’s law, moments and friction set joint and jaw loads. PD feedback and second-order step response extend into later controls courses.',
@@ -317,7 +318,7 @@ function showJobProgress(progress,elapsed,duration,height){
 }
 function parseInWorker(text,kind){
   parserWorker?.terminate();
-  const worker=new Worker(new URL('./fabrication-worker.js?v=1.12.1',import.meta.url),{type:'module'});
+  const worker=new Worker(new URL('./fabrication-worker.js?v=1.13.0',import.meta.url),{type:'module'});
   parserWorker=worker;
   return new Promise((resolve,reject)=>{
     worker.onmessage=({data})=>{worker.terminate();if(parserWorker===worker)parserWorker=null;data.error?reject(new Error(data.error)):resolve(data.job);};
@@ -340,7 +341,7 @@ async function loadJob(file,id=current.id,exampleFile=null){
     let job;
     if(extension==='svg'){
       if(file.size>2*1024*1024)throw new Error('Simplify the SVG to under 2 MB before previewing.');
-      const {parseSVG}=await import('./fabrication-svg.js?v=1.12.1');
+      const {parseSVG}=await import('./fabrication-svg.js?v=1.13.0');
       job=parseSVG(text);
     }else job=await parseInWorker(text,id);
     if(sequence!==loadSequence)return;

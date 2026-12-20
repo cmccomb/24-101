@@ -20,7 +20,7 @@ Buggy meets **April 12, 2027**, before Carnival, April 15–17. It swaps with th
 | --- | --- | --- | --- |
 | 1 | 1 | No systems session | 2027-01-20: [Interview to testable requirement](https://cmccomb.com/24-101/methods/interview-requirement/) · Chapters 5–6 · Customer Needs and Product Specifications. P1: use your partner interview and selected concept to write one priority need and one testable requirement for Week 1 Integration. |
 | 2 | 1 | [Laser cutter](https://cmccomb.com/24-101/systems/laser/) · 2027-01-25 | 2027-01-27: [House of Quality](https://cmccomb.com/24-101/methods/house-of-quality/) · Chapter 6 · Product Specifications. P1: bring partner evidence and draft CAD on January 27. Confirm one build decision before exporting the DXFs due that evening. |
-| 3 | 1 | [Bicycle brake and wheel](https://cmccomb.com/24-101/systems/bicycle/) · 2027-02-01 | 2027-02-03: [Prototype test coverage](https://cmccomb.com/24-101/methods/test-coverage/) · Chapter 14 · Prototyping, using Chapter 6 targets. P1: bring your Week 2 Integration test plan to the Week 3 lab. Report one target, measured result, partner observation, and proposed revision in the design memo. |
+| 3 | 1 | [Scissors: leverage and fit](https://cmccomb.com/24-101/systems/scissors/) · 2027-02-01 | 2027-02-03: [Prototype test coverage](https://cmccomb.com/24-101/methods/test-coverage/) · Chapter 14 · Prototyping, using Chapter 6 targets. P1: bring your Week 2 Integration test plan to the Week 3 lab. Report one target, measured result, partner observation, and proposed revision in the design memo. |
 | 4 | 2 | [Elevator](https://cmccomb.com/24-101/systems/elevator/) · 2027-02-08 | 2027-02-10: [Critical Path Method (CPM)](https://cmccomb.com/24-101/methods/critical-path/) · Chapter 19 · Project Management. P2: submit a precedence network, critical path and owner-level schedule. |
 | 5 | 2 | [FDM 3D printer](https://cmccomb.com/24-101/systems/printer/) · 2027-02-15 | 2027-02-17: [Design-by-analogy concept generator](https://cmccomb.com/24-101/methods/specifications/) · Chapter 7 · Concept Generation. P2: submit three analogy chains, sketches and the assumptions behind the most promising concept. |
 | 6 | 2 | [Hydraulic press](https://cmccomb.com/24-101/systems/press/) · 2027-02-22 | 2027-02-24: [Morphological chart](https://cmccomb.com/24-101/methods/combination/) · Chapter 7 · Concept Generation. P2: submit a morphological chart and at least three complete concepts. |
@@ -200,13 +200,6 @@ Project 1 follows a synthetic tape-dispenser case from interview to build decisi
 - **Project connection:** Refine the design using cost, service and user evidence.
 - **MechE coverage:** Mechanisms; Fluids; Statics and solids; Human-centered product design; Numerical or experimental modeling.
 
-### Bicycle brake and wheel
-
-- **Demonstrate:** Spin a wheel and apply a disc brake; compare hand effort and stopping distance.
-- **Calculate and design:** Draw the lever, rotor and tire free-body diagrams; calculate torque, grip limit, stopping distance and heat.
-- **Project connection:** Translate hand comfort and stopping performance into requirements.
-- **MechE coverage:** Statics and solids; Mechanisms; Dynamics and vibration; Human-centered product design.
-
 ### Centrifugal pump and piping loop
 
 - **Demonstrate:** Measure flow and pressure in a transparent recirculating loop.
@@ -277,6 +270,13 @@ Project 1 follows a synthetic tape-dispenser case from interview to build decisi
 - **Project connection:** Define stakeholders and system boundaries for the integrated project.
 - **MechE coverage:** Thermodynamics; Heat transfer; Controls; Numerical or experimental modeling; Human-centered product design.
 
+### Scissors: leverage and fit
+
+- **Demonstrate:** Cut the same material near the pivot and near the tip; compare hand effort, moment arms and handle fit.
+- **Calculate and design:** Balance moments about the pivot, calculate mechanical advantage and compare working grip span with measurements from intended users.
+- **Project connection:** Turn force and fit observations into an evidence-based prototype test.
+- **MechE coverage:** Statics and solids; Mechanisms; Human-centered product design; Numerical or experimental modeling.
+
 ### Washing machine suspension
 
 - **Demonstrate:** Sweep the speed of an eccentric-mass rig through resonance.
@@ -289,16 +289,16 @@ Project 1 follows a synthetic tape-dispenser case from interview to build decisi
 | CMU MechE core area | Teaching examples |
 | --- | --- |
 | Manufacturing and materials | FDM 3D printer; Hydraulic press; Laser cutter |
-| Statics and solids | Autoinjector; Bicycle brake and wheel; CMU Buggy; Elevator; Hydraulic press; Washing machine suspension |
-| Mechanisms | Autoinjector; Bicycle brake and wheel; Elevator; Hydraulic press |
+| Statics and solids | Autoinjector; CMU Buggy; Elevator; Hydraulic press; Scissors: leverage and fit; Washing machine suspension |
+| Mechanisms | Autoinjector; Elevator; Hydraulic press; Scissors: leverage and fit |
 | Thermodynamics | Data-center cooling system; Espresso machine; Refrigerator / heat pump |
 | Heat transfer | Data-center cooling system; Espresso machine; FDM 3D printer; Laser cutter; Refrigerator / heat pump |
 | Fluids | Autoinjector; Centrifugal pump and piping loop; CMU Buggy; Data-center cooling system; Espresso machine; Hydraulic press; Quadcopter |
-| Dynamics and vibration | Bicycle brake and wheel; CMU Buggy; Quadcopter; Washing machine suspension |
+| Dynamics and vibration | CMU Buggy; Quadcopter; Washing machine suspension |
 | Sensing and actuation | Centrifugal pump and piping loop; Data-center cooling system; Elevator; Espresso machine; FDM 3D printer; Hydraulic press; Quadcopter |
 | Controls | Data-center cooling system; Elevator; FDM 3D printer; Quadcopter; Refrigerator / heat pump |
-| Numerical or experimental modeling | Autoinjector; Centrifugal pump and piping loop; CMU Buggy; Data-center cooling system; FDM 3D printer; Laser cutter; Quadcopter; Refrigerator / heat pump; Washing machine suspension |
-| Human-centered product design | Autoinjector; Bicycle brake and wheel; CMU Buggy; Elevator; Espresso machine; Laser cutter; Refrigerator / heat pump; Washing machine suspension |
+| Numerical or experimental modeling | Autoinjector; Centrifugal pump and piping loop; CMU Buggy; Data-center cooling system; FDM 3D printer; Laser cutter; Quadcopter; Refrigerator / heat pump; Scissors: leverage and fit; Washing machine suspension |
+| Human-centered product design | Autoinjector; CMU Buggy; Elevator; Espresso machine; Laser cutter; Refrigerator / heat pump; Scissors: leverage and fit; Washing machine suspension |
 
 Coverage describes introductory calculations, demonstrations and design discussions. It does not imply that the simplified interactive models implement every real subsystem.
 
