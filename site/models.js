@@ -1,9 +1,9 @@
-import {buildPhysicsModel} from './physics-models.js?v=1.13.0';
+import {buildPhysicsModel} from './physics-models.js?v=1.14.0';
 import * as T from './vendor/three.module.js';
 import {OrbitControls} from './vendor/OrbitControls.js';
-import {allSystems as systems} from './systems.js?v=1.13.0';
-import {modelColors as C} from './theme.js?v=1.13.0';
-import {jobTimeline, laserMaterials, jobSystem} from './fabrication.js?v=1.13.0';
+import {allSystems as systems} from './systems.js?v=1.14.0';
+import {modelColors as C} from './theme.js?v=1.14.0';
+import {jobTimeline, laserMaterials, jobSystem} from './fabrication.js?v=1.14.0';
 export function createViewer(host,onFailure,onJobProgress=()=>{}){
  let renderer;try{renderer=new T.WebGLRenderer({antialias:true,alpha:true});}catch(e){onFailure(e);return null;}
  renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setClearColor(C.background,1);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.outputColorSpace=T.SRGBColorSpace;
@@ -266,7 +266,7 @@ export function createViewer(host,onFailure,onJobProgress=()=>{}){
      camera.updateProjectionMatrix();return;
    }
    orbit.maxZoom=3;
-   const bicycle=id==='drivetrain';camera.position.set(bicycle?2.2:id==='wind'?5:5.4,bicycle?2.7:id==='wind'?3.2:4.1,bicycle?8:id==='wind'?7.5:6.4);if(id==='elevator')camera.position.y=4.45;camera.zoom=id==='elevator'?.88:1;camera.updateProjectionMatrix();orbit.target.set(0,id==='wind'?1.8:id==='elevator'?1.6:1.25,0);orbit.update();}
+   const bicycle=id==='drivetrain';camera.position.set(bicycle?2.2:id==='wind'?5:5.4,bicycle?2.7:id==='wind'?3.2:4.1,bicycle?8:id==='wind'?7.5:6.4);if(id==='elevator')camera.position.y=4.45;if(id==='airliner')camera.position.set(5.7,4.7,7.8);camera.zoom=id==='elevator'?.88:id==='airliner'?.78:1;camera.updateProjectionMatrix();orbit.target.set(0,id==='wind'?1.8:id==='elevator'?1.6:id==='airliner'?1.45:1.25,0);orbit.update();}
  function setCutaway(value){cut=value;model.traverse(o=>{if(o.isMesh&&o.material){o.material.opacity=cut?Math.min(o.userData.baseOpacity,.32):o.userData.baseOpacity;o.material.transparent=cut||o.userData.baseTransparent;o.material.depthWrite=!cut;}});}
  const observer=new ResizeObserver(()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h);const extent=Math.max(2.2,2.25*h/w);camera.left=-extent*w/h;camera.right=extent*w/h;camera.top=extent;camera.bottom=-extent;camera.updateProjectionMatrix();});observer.observe(host);
  let raf;function render(now){let dt=Math.min((now-last)/1000,.05);last=now;const rect=host.getBoundingClientRect();if(!rect.width||!rect.height){raf=requestAnimationFrame(render);return;}if(playing){

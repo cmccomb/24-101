@@ -1,12 +1,12 @@
-import {methods,methodFor,defaultsFor,evaluateMethod,textbook} from '../methods-data.js?v=1.13.0';
-import {courseMethods,weeks} from '../course.js?v=1.13.0';
-import {demoLocation,demoURL,isPlainClick} from '../demo-links.js?v=1.13.0';
+import {methods,methodFor,defaultsFor,evaluateMethod,textbook} from '../methods-data.js?v=1.14.0';
+import {courseMethods,weeks} from '../course.js?v=1.14.0';
+import {demoLocation,demoURL,isPlainClick} from '../demo-links.js?v=1.14.0';
 
 const $=id=>document.getElementById(id),esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=value=>typeof value==='number'?new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(value):value;
 const states=Object.fromEntries(methods.map(method=>[method.id,defaultsFor(method)]));
 let current=methods[0];
-const retiredLinks = { mission: weeks[0], needs: weeks[0], prototype: weeks[1] };
+const retiredLinks = { mission: weeks[0], needs: weeks[0], prototype: weeks[1], 'critical-path': weeks[3] };
 
 function bar(x,y,width,height,value,max,label,valueLabel,color='var(--red)'){
  const w=Math.max(0,Math.min(width,width*value/max));return `<text x="${x}" y="${y-5}" font-size="11">${esc(label)}</text><rect x="${x}" y="${y}" width="${width}" height="${height}" fill="white" stroke="var(--color-line)"/><rect x="${x}" y="${y}" width="${w}" height="${height}" fill="${color}"/><text x="${x+width+8}" y="${y+height-3}" font-size="11">${esc(valueLabel)}</text>`;
@@ -14,6 +14,13 @@ function bar(x,y,width,height,value,max,label,valueLabel,color='var(--red)'){
 function svg(content,view='0 0 720 230'){return `<svg viewBox="${view}" role="img" aria-label="Live method diagram">${content}</svg>`;}
 function visual(result){
  const v=result.visual;
+ if(v.type==='family'){
+  const subsystems=[['wing','Wing'],['gear','Landing gear'],['cockpit','Cockpit'],['propulsion','Propulsion']],color=value=>value==='common'?'var(--color-brand)':value==='adapted'?'var(--color-requirement)':'var(--color-reference)';
+  const modules=subsystems.map(([key,label],i)=>`<rect x="${30+i*170}" y="28" width="145" height="48" rx="6" fill="${color(v.allocations[key])}"/><text x="${102+i*170}" y="48" font-size="10" text-anchor="middle" style="fill:#fff">${label}</text><text x="${102+i*170}" y="65" font-size="9" text-anchor="middle" style="fill:#fff">${esc(v.allocations[key])}</text>`).join('');
+  const maxLength=Math.max(...v.members.map(member=>member.length)),aircraft=v.members.map((member,i)=>{const y=112+i*26,width=330*member.length/maxLength;return `<text x="30" y="${y+10}" font-size="10">${esc(member.name)}</text><rect x="88" y="${y}" width="${width}" height="13" rx="6" fill="var(--color-line)"/><path d="M${88+width*.36} ${y+6.5}h90m-45-15v30" stroke="var(--color-brand)" stroke-width="4"/><text x="${448}" y="${y+10}" font-size="9" class="muted">${member.length} m · ${member.seats} seats · ${member.range.toLocaleString('en-US')} nmi</text>`;}).join('');
+  const legend=`<circle cx="46" cy="218" r="5" fill="var(--color-brand)"/><text x="58" y="222" font-size="9">common</text><circle cx="132" cy="218" r="5" fill="var(--color-requirement)"/><text x="144" y="222" font-size="9">adapted</text><circle cx="224" cy="218" r="5" fill="var(--color-reference)"/><text x="236" y="222" font-size="9">variant-specific</text><text x="695" y="222" font-size="10" text-anchor="end" class="${v.checks?'red':'blue'}">${v.checks} open interface check${v.checks===1?'':'s'}</text>`;
+  return svg(modules+aircraft+legend);
+ }
  if(v.type==='critical'){
   const horizon=Math.max(v.total,v.deadline),scale=560/horizon,x=125,ys={Requirements:35,Frame:78,'Drive + controls':121,'Safety test':164},branchStart=x+v.req*scale,branchEnd=branchStart+Math.max(v.frame,v.drive)*scale,rows=[['Requirements',0,v.req,true],['Frame',v.req,v.frame,v.critical==='Frame'],['Drive + controls',v.req,v.drive,v.critical==='Drive + controls'],['Safety test',v.req+Math.max(v.frame,v.drive),v.safety,true]];
   return svg(rows.map(([name,start,duration,critical])=>`<text x="10" y="${ys[name]+17}" font-size="11">${name}</text><rect x="${x+start*scale}" y="${ys[name]}" width="${Math.max(2,duration*scale)}" height="24" fill="${critical?'var(--color-brand)':'var(--color-reference)'}"/><text x="${x+start*scale+6}" y="${ys[name]+17}" font-size="10" fill="white">${duration} d</text>`).join('')+`<line x1="${branchStart}" x2="${branchStart}" y1="68" y2="150" stroke="var(--color-line)"/><line x1="${branchEnd}" x2="${branchEnd}" y1="68" y2="190" stroke="var(--color-line)"/><line x1="${x+v.deadline*scale}" x2="${x+v.deadline*scale}" y1="20" y2="202" stroke="var(--color-requirement)" stroke-width="2" stroke-dasharray="5 4"/><text x="${x+v.deadline*scale}" y="215" font-size="11" text-anchor="middle" class="blue">review day ${v.deadline}</text>`);

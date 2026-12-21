@@ -1,4 +1,4 @@
-import { needs, specifications } from './case.js?v=1.13.0';
+import { needs, specifications } from './case.js?v=1.14.0';
 
 export const ratingScale = [1, 2, 3, 4, 5];
 export const relationshipScale = [0, 1, 3, 9];

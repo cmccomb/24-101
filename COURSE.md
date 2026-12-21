@@ -21,7 +21,7 @@ Buggy meets **April 12, 2027**, before Carnival, April 15–17. It swaps with th
 | 1 | 1 | No systems session | 2027-01-20: [Interview to testable requirement](https://cmccomb.com/24-101/methods/interview-requirement/) · Chapters 5–6 · Customer Needs and Product Specifications. P1: use your partner interview and selected concept to write one priority need and one testable requirement for Week 1 Integration. |
 | 2 | 1 | [Laser cutter](https://cmccomb.com/24-101/systems/laser/) · 2027-01-25 | 2027-01-27: [House of Quality](https://cmccomb.com/24-101/methods/house-of-quality/) · Chapter 6 · Product Specifications. P1: bring partner evidence and draft CAD on January 27. Confirm one build decision before exporting the DXFs due that evening. |
 | 3 | 1 | [Scissors: leverage and fit](https://cmccomb.com/24-101/systems/scissors/) · 2027-02-01 | 2027-02-03: [Prototype test coverage](https://cmccomb.com/24-101/methods/test-coverage/) · Chapter 14 · Prototyping, using Chapter 6 targets. P1: bring your Week 2 Integration test plan to the Week 3 lab. Report one target, measured result, partner observation, and proposed revision in the design memo. |
-| 4 | 2 | [Elevator](https://cmccomb.com/24-101/systems/elevator/) · 2027-02-08 | 2027-02-10: [Critical Path Method (CPM)](https://cmccomb.com/24-101/methods/critical-path/) · Chapter 19 · Project Management. P2: submit a precedence network, critical path and owner-level schedule. |
+| 4 | 2 | [Boeing 737 MAX family](https://cmccomb.com/24-101/systems/airliner/) · 2027-02-08 | 2027-02-10: [Product-family architecture](https://cmccomb.com/24-101/methods/product-family/) · Chapter 10 · Product Architecture. P2: submit a common and variable architecture, a named interface contract and one adaptation justified by physical evidence. |
 | 5 | 2 | [FDM 3D printer](https://cmccomb.com/24-101/systems/printer/) · 2027-02-15 | 2027-02-17: [Design-by-analogy concept generator](https://cmccomb.com/24-101/methods/specifications/) · Chapter 7 · Concept Generation. P2: submit three analogy chains, sketches and the assumptions behind the most promising concept. |
 | 6 | 2 | [Hydraulic press](https://cmccomb.com/24-101/systems/press/) · 2027-02-22 | 2027-02-24: [Morphological chart](https://cmccomb.com/24-101/methods/combination/) · Chapter 7 · Concept Generation. P2: submit a morphological chart and at least three complete concepts. |
 | 7 | 2 | [Centrifugal pump and piping loop](https://cmccomb.com/24-101/systems/pump/) · 2027-03-01 | 2027-03-03: [Pugh matrix + sensitivity check](https://cmccomb.com/24-101/methods/selection/) · Chapter 8 · Concept Selection. P2: submit a Pugh matrix, datum choice and sensitivity check. |
@@ -70,16 +70,16 @@ Project 1 follows a synthetic tape-dispenser case from interview to build decisi
 - **Project evidence:** P1: bring your Week 2 Integration test plan to the Week 3 lab. Report one target, measured result, partner observation, and proposed revision in the design memo.
 - **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/test-coverage/).
 
-### Critical Path Method (CPM)
+### Product-family architecture
 
-- **System case:** Elevator.
-- **Textbook support:** Chapter 19 · Project Management.
-- **Decision:** A precedence network calculates the earliest finish, critical branch and deadline margin.
-- **Evidence available:** Frame fabrication and drive development can begin after requirements freeze; safety integration waits for both.
-- **Question:** Which branch controls the review date, and where is schedule margin actually available?
-- **Model boundary:** This deterministic network omits shared people, rework and uncertain task durations; those belong in the team risk register.
-- **Project evidence:** P2: submit a precedence network, critical path and owner-level schedule.
-- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/critical-path/).
+- **System case:** Boeing 737 MAX family.
+- **Textbook support:** Chapter 10 · Product Architecture.
+- **Decision:** A product family earns commonality when shared architecture covers different missions without hiding required adaptations.
+- **Evidence available:** Public specifications provide length, seating capacity, maximum takeoff mass, range, wingspan and engine family. Monday’s model shows how the same span carries different loads.
+- **Question:** Which elements should remain common, which need adaptation and where does the family boundary remain defensible?
+- **Model boundary:** The public data and screening rules do not represent Boeing design substantiation, certification, detailed cost or safety analysis.
+- **Project evidence:** P2: submit a common and variable architecture, a named interface contract and one adaptation justified by physical evidence.
+- **Working example:** [Open the live method](https://cmccomb.com/24-101/methods/product-family/).
 
 ### Design-by-analogy concept generator
 
@@ -200,6 +200,13 @@ Project 1 follows a synthetic tape-dispenser case from interview to build decisi
 - **Project connection:** Refine the design using cost, service and user evidence.
 - **MechE coverage:** Mechanisms; Fluids; Statics and solids; Human-centered product design; Numerical or experimental modeling.
 
+### Boeing 737 MAX family
+
+- **Demonstrate:** Move across the 737-7, -8, -9 and -10 at the same flight condition; compare lift demand and mean load per unit span.
+- **Calculate and design:** Use the shared wingspan, engine family and operating platform to expose where physical loads require deliberate adaptation across a product family.
+- **Project connection:** Treat the flight recorder as a common module and the gliders as variants whose interfaces must remain compatible under different loads.
+- **MechE coverage:** Statics and solids; Fluids; Dynamics and vibration; Numerical or experimental modeling; Human-centered product design.
+
 ### Centrifugal pump and piping loop
 
 - **Demonstrate:** Measure flow and pressure in a transparent recirculating loop.
@@ -220,13 +227,6 @@ Project 1 follows a synthetic tape-dispenser case from interview to build decisi
 - **Calculate and design:** Calculate air heat balance and fan-power scaling; consider hot spots, recirculation, sensing and facility energy.
 - **Project connection:** Explain an integrated tradeoff with measured evidence.
 - **MechE coverage:** Thermodynamics; Heat transfer; Fluids; Sensing and actuation; Controls; Numerical or experimental modeling.
-
-### Elevator
-
-- **Demonstrate:** Raise a model car and counterweight with different payloads.
-- **Calculate and design:** Calculate rope tensions, axial stress and signed shaft power; consider braking, redundancy and accessible ride quality.
-- **Project connection:** Separate stakeholder needs from technical specifications.
-- **MechE coverage:** Statics and solids; Mechanisms; Sensing and actuation; Controls; Human-centered product design.
 
 ### Espresso machine
 
@@ -289,16 +289,16 @@ Project 1 follows a synthetic tape-dispenser case from interview to build decisi
 | CMU MechE core area | Teaching examples |
 | --- | --- |
 | Manufacturing and materials | FDM 3D printer; Hydraulic press; Laser cutter |
-| Statics and solids | Autoinjector; CMU Buggy; Elevator; Hydraulic press; Scissors: leverage and fit; Washing machine suspension |
-| Mechanisms | Autoinjector; Elevator; Hydraulic press; Scissors: leverage and fit |
+| Statics and solids | Autoinjector; Boeing 737 MAX family; CMU Buggy; Hydraulic press; Scissors: leverage and fit; Washing machine suspension |
+| Mechanisms | Autoinjector; Hydraulic press; Scissors: leverage and fit |
 | Thermodynamics | Data-center cooling system; Espresso machine; Refrigerator / heat pump |
 | Heat transfer | Data-center cooling system; Espresso machine; FDM 3D printer; Laser cutter; Refrigerator / heat pump |
-| Fluids | Autoinjector; Centrifugal pump and piping loop; CMU Buggy; Data-center cooling system; Espresso machine; Hydraulic press; Quadcopter |
-| Dynamics and vibration | CMU Buggy; Quadcopter; Washing machine suspension |
-| Sensing and actuation | Centrifugal pump and piping loop; Data-center cooling system; Elevator; Espresso machine; FDM 3D printer; Hydraulic press; Quadcopter |
-| Controls | Data-center cooling system; Elevator; FDM 3D printer; Quadcopter; Refrigerator / heat pump |
-| Numerical or experimental modeling | Autoinjector; Centrifugal pump and piping loop; CMU Buggy; Data-center cooling system; FDM 3D printer; Laser cutter; Quadcopter; Refrigerator / heat pump; Scissors: leverage and fit; Washing machine suspension |
-| Human-centered product design | Autoinjector; CMU Buggy; Elevator; Espresso machine; Laser cutter; Refrigerator / heat pump; Scissors: leverage and fit; Washing machine suspension |
+| Fluids | Autoinjector; Boeing 737 MAX family; Centrifugal pump and piping loop; CMU Buggy; Data-center cooling system; Espresso machine; Hydraulic press; Quadcopter |
+| Dynamics and vibration | Boeing 737 MAX family; CMU Buggy; Quadcopter; Washing machine suspension |
+| Sensing and actuation | Centrifugal pump and piping loop; Data-center cooling system; Espresso machine; FDM 3D printer; Hydraulic press; Quadcopter |
+| Controls | Data-center cooling system; FDM 3D printer; Quadcopter; Refrigerator / heat pump |
+| Numerical or experimental modeling | Autoinjector; Boeing 737 MAX family; Centrifugal pump and piping loop; CMU Buggy; Data-center cooling system; FDM 3D printer; Laser cutter; Quadcopter; Refrigerator / heat pump; Scissors: leverage and fit; Washing machine suspension |
+| Human-centered product design | Autoinjector; Boeing 737 MAX family; CMU Buggy; Espresso machine; Laser cutter; Refrigerator / heat pump; Scissors: leverage and fit; Washing machine suspension |
 
 Coverage describes introductory calculations, demonstrations and design discussions. It does not imply that the simplified interactive models implement every real subsystem.
 

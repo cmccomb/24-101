@@ -1,3 +1,5 @@
+import {airlinerVariants} from './core-systems.js?v=1.14.0';
+
 export const textbook={
  title:'Product Design and Development',
  authors:'Karl T. Ulrich, Steven D. Eppinger and Maria C. Yang',
@@ -11,12 +13,12 @@ const select=(key,label,value,options,help='')=>({key,label,type:'select',value,
 const check=(key,label,value,help='')=>({key,label,type:'checkbox',value,help});
 
 export const methods=[
- {id:'critical-path',system:'Elevator',project:2,title:'Critical Path Method (CPM)',short:'Calculate schedule margin',chapter:'Chapter 19 · Project Management',claim:'A precedence network calculates the earliest finish, critical branch and deadline margin.',case:'A tabletop elevator must lift a payload, stop at two floors and pass a guarded-load test before the next review.',evidence:'Frame fabrication and drive development can begin after requirements freeze; safety integration waits for both.',question:'Which branch controls the review date, and where is schedule margin actually available?',limit:'This deterministic network omits shared people, rework and uncertain task durations; those belong in the team risk register.',deliverable:'P2: submit a precedence network, critical path and owner-level schedule.',steps:['Name tasks as verifiable outputs.','Record predecessors before assigning dates.','Compare earliest finish with the promised review date.'],controls:[
-  range('requirements','Requirements and interfaces',1,5,1,2,'days'),
-  range('frame','Frame and guide rails',1,8,1,4,'days'),
-  range('drive','Drive and controls',1,8,1,3,'days'),
-  range('safety','Integration and safety test',1,6,1,2,'days'),
-  range('deadline','Days until review',5,18,1,9,'days')
+ {id:'product-family',system:'Boeing 737 MAX family',project:2,title:'Product-family architecture',short:'Allocate commonality and variation',chapter:'Chapter 10 · Product Architecture',claim:'A product family earns commonality when shared architecture covers different missions without hiding required adaptations.',case:'A single-aisle aircraft family spans four sizes while retaining a common operating platform.',evidence:'Public specifications provide length, seating capacity, maximum takeoff mass, range, wingspan and engine family. Monday’s model shows how the same span carries different loads.',question:'Which elements should remain common, which need adaptation and where does the family boundary remain defensible?',limit:'The public data and screening rules do not represent Boeing design substantiation, certification, detailed cost or safety analysis.',deliverable:'P2: submit a common and variable architecture, a named interface contract and one adaptation justified by physical evidence.',steps:['Define the family members and their different missions.','Allocate each subsystem as common, adapted or variant-specific.','Record the interface evidence required before freezing the architecture.'],controls:[
+  select('scope','Family members','full',[['core','737-8 and 737-9'],['stretch','737-8 and 737-10'],['full','737-7 through 737-10']]),
+  select('wing','Wing and center section','adapted',[['common','Common'],['adapted','Common with adaptations'],['unique','Variant-specific']]),
+  select('gear','Landing gear','adapted',[['common','Common'],['adapted','Common with adaptations'],['unique','Variant-specific']]),
+  select('cockpit','Cockpit and procedures','common',[['common','Common'],['adapted','Common with adaptations'],['unique','Variant-specific']]),
+  select('propulsion','Engine installation','adapted',[['common','Common'],['adapted','Common with adaptations'],['unique','Variant-specific']])
  ]},
  {id:'specifications',system:'Robot arm and gripper',project:2,title:'Design-by-analogy concept generator',short:'Generate and screen novelty',chapter:'Chapter 7 · Concept Generation',claim:'An analogy is useful when the source, transferable principle and target implementation remain explicit.',case:'A gripper must handle varied classroom objects without damaging a foam coupon.',evidence:'A synthetic lookup table estimates source–principle fit, functional coverage and known interface tensions.',question:'Does the generated concept combine plausible transfer with useful novelty and complete functional coverage?',limit:'Novelty and fit scores are approximate feedback from a small declared lookup table; they do not predict grip force, durability or patentability.',deliverable:'P2: submit three analogy chains, sketches and the assumptions behind the most promising concept.',steps:['Abstract the target function before choosing a source.','Name the principle transferred from source to target.','Screen coverage and interfaces without treating the heuristic as proof.'],controls:[
   select('analogy','Source domain','gecko',[['gecko','Gecko foot'],['iris','Camera iris'],['tendon','Tendon-driven hand']]),
@@ -101,9 +103,17 @@ const simulationZ=normalSamples(500);
 
 export function evaluateMethod(id,state){
  const s=state,method=methodFor(id);if(!method)throw Error(`Unknown method: ${id}`);
- if(id==='critical-path'){
-  const req=n(s.requirements),frame=n(s.frame),drive=n(s.drive),safety=n(s.safety),deadline=n(s.deadline),branch=Math.max(frame,drive),total=req+branch+safety,critical=frame>=drive?'Frame':'Drive + controls',margin=deadline-total;
-  return {metrics:[['Earliest finish',total,'days'],['Deadline margin',margin,'days'],['Critical branch',critical,'']],decision:margin<0?`The current plan misses review by ${Math.abs(margin)} day${Math.abs(margin)===1?'':'s'}.`:`Protect Requirements → ${critical} → Safety test; ${margin} day${margin===1?' remains':'s remain'}.`,note:`The noncritical branch has ${Math.abs(frame-drive)} day${Math.abs(frame-drive)===1?'':'s'} of float before it delays integration.`,visual:{type:'critical',req,frame,drive,safety,deadline,total,critical,margin}};
+ if(id==='product-family'){
+  const scopes={core:[8,9],stretch:[8,10],full:[7,8,9,10]},members=scopes[s.scope],allocations={wing:s.wing,gear:s.gear,cockpit:s.cockpit,propulsion:s.propulsion};
+  const platformElements=Object.values(allocations).filter(value=>value!=='unique').length,adaptations=Object.values(allocations).filter(value=>value==='adapted').length;
+  const groups=value=>value==='common'?1:value==='adapted'?2:members.length,configurations=Object.values(allocations).reduce((sum,value)=>sum+groups(value),0);
+  let checks=0;const flags=[];
+  if(s.wing==='common'){checks+=s.scope==='full'?2:1;flags.push('wing loads across the selected sizes');}
+  if(s.gear==='common'&&s.scope!=='core'){checks++;flags.push('landing-gear loads and tail-clearance geometry');}
+  if(s.propulsion==='common'&&s.scope!=='core'){checks++;flags.push('engine rating and installation loads');}
+  const decision=checks?`The architecture leaves ${checks} physical interface check${checks===1?'':'s'} open. Adapt the flagged subsystem before freezing commonality.`:platformElements<2?'The selected variants remain covered, but the architecture preserves too little common platform to support a strong family strategy.':`The architecture keeps ${platformElements} platform elements and records ${adaptations} deliberate adaptation${adaptations===1?'':'s'} with no open screening flag.`;
+  const note=`Selected family: ${members.map(id=>airlinerVariants[id].name).join(', ')}. Public specifications show a common 35.9 m wingspan and LEAP-1B engine family while length, capacity, takeoff mass and range vary.`;
+  return {metrics:[['Platform elements',platformElements,'/ 4'],['Subsystem configurations',configurations,''],['Open interface checks',checks,'']],decision,note,visual:{type:'family',members:members.map(id=>airlinerVariants[id]),allocations,adaptations,checks,flags}};
  }
  if(id==='specifications'){
   const sources={gecko:{label:'Gecko foot',novelty:88},iris:{label:'Camera iris',novelty:74},tendon:{label:'Tendon-driven hand',novelty:58}},principles={adhesion:'Distributed adhesion',aperture:'Symmetric aperture',compliance:'Compliant tendon routing'},actuation={passive:'Passive preload',cable:'Cable pull',servo:'Servo drive'},contact={pads:'Soft pads',fingers:'Articulated fingers',membrane:'Compliant membrane'},fitTable={gecko:{adhesion:.95,aperture:.25,compliance:.65},iris:{adhesion:.2,aperture:.95,compliance:.4},tendon:{adhesion:.2,aperture:.55,compliance:.9}},fit=fitTable[s.analogy][s.principle],coverage=1+(s.principle==='compliance'||['pads','membrane'].includes(s.contact)?1:0)+(s.actuation!=='passive'||s.principle!=='adhesion'?1:0)+(s.principle==='aperture'||['fingers','membrane'].includes(s.contact)?1:0),flags=(s.principle==='adhesion'&&s.actuation==='passive'?1:0)+(s.principle==='aperture'&&s.contact==='membrane'?1:0)+(s.actuation==='servo'&&s.contact==='membrane'?1:0),novelty=Math.min(100,sources[s.analogy].novelty+(fit<.7?8:0)+(s.contact==='membrane'?4:0));
