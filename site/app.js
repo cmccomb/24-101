@@ -1,10 +1,10 @@
-import {visualGuides} from './physics-models.js?v=1.13.0';
-import {weekFor, areas} from './course.js?v=1.13.0';
-import {demoLocation, demoURL, isPlainClick} from './demo-links.js?v=1.13.0';
-import {systems, allSystems, defaults, fmt} from './systems.js?v=1.13.0';
-import {lessons, lessonFor, engineering, requirement, perturbation} from './engineering.js?v=1.13.0';
-import {machines, laserMaterials, maxFileBytes, jobSystem, finishJob} from './fabrication.js?v=1.13.0';
-import {createViewer} from './models.js?v=1.13.0';
+import {visualGuides} from './physics-models.js?v=1.14.0';
+import {weekFor, areas} from './course.js?v=1.14.0';
+import {demoLocation, demoURL, isPlainClick} from './demo-links.js?v=1.14.0';
+import {systems, allSystems, defaults, fmt} from './systems.js?v=1.14.0';
+import {lessons, lessonFor, engineering, requirement, perturbation} from './engineering.js?v=1.14.0';
+import {machines, laserMaterials, maxFileBytes, jobSystem, finishJob} from './fabrication.js?v=1.14.0';
+import {createViewer} from './models.js?v=1.14.0';
 
 const $=id=>document.getElementById(id);
 const exampleParts={
@@ -33,6 +33,7 @@ const connections={
   datacenter:'Heat capacity and energy conservation connect heat rate, mass flow and temperature rise. The fan system curve extends into fluid mechanics.',
   scissors:'Torque and static equilibrium connect moment arms to hand force. Measuring a user’s working span adds anthropometric evidence without treating one person as a universal design target.',
   bicycle:'Friction, torque and work–energy connect hand effort to stopping distance and heat. Tire load transfer and brake fade are outside this introductory model.',
+  airliner:'Newton’s second law gives the level-flight force balance. Dynamic pressure and the lift equation show how speed, air density and family mass change the lift coefficient required from a shared wing platform.',
   elevator:'Newton’s second law gives each rope tension. Axial stress and regenerative drive behavior extend into later solid mechanics and controls courses.',
   robot:'Rotational Newton’s law, moments and friction set joint and jaw loads. PD feedback and second-order step response extend into later controls courses.',
   press:'Pascal’s principle relates pressure and piston force. Volume conservation trades displacement for force, while work conservation prevents energy multiplication.',
@@ -64,9 +65,10 @@ function navigation(){
   $('system-list').innerHTML=catalogue.map(s=>`<a class="nav-item" data-system="${s.id}" href="${demoURL('systems',s.id)}">${s.title}</a>`).join('');
   $('system-select').innerHTML=catalogue.map(s=>`<option value="${s.id}">${s.title}</option>`).join('');
 }
+function inputText(def,value){return def.choices?.find(choice=>choice.value===Number(value))?.label??`${fmt(value,3)}${def.unit?` ${def.unit}`:''}`;}
 function controls(){
   const lesson=lessonFor(current);
-  $('parameters').innerHTML=current.params.map(p=>`<div class="parameter"><div class="param-head"><label for="range-${p.key}">${p.label}</label><div class="param-value"><input id="number-${p.key}" data-key="${p.key}" type="number" min="${p.min}" max="${p.max}" step="${p.step}" value="${params[p.key]}" aria-label="${p.label}" aria-describedby="help-${p.key} model-note"><span class="param-unit">${p.unit}</span></div></div><input class="range" id="range-${p.key}" data-key="${p.key}" type="range" min="${p.min}" max="${p.max}" step="${p.step}" value="${params[p.key]}" aria-describedby="help-${p.key} model-note"><span class="sr-only" id="help-${p.key}">${p.unit} ${p.help}</span></div>`).join('');
+  $('parameters').innerHTML=current.params.map(p=>p.choices?`<div class="parameter"><div class="param-head"><label for="select-${p.key}">${p.label}</label><select id="select-${p.key}" data-key="${p.key}" aria-describedby="help-${p.key} model-note">${p.choices.map(choice=>`<option value="${choice.value}" ${Number(params[p.key])===choice.value?'selected':''}>${choice.label}</option>`).join('')}</select></div><span class="sr-only" id="help-${p.key}">${p.help}</span></div>`:`<div class="parameter"><div class="param-head"><label for="range-${p.key}">${p.label}</label><div class="param-value"><input id="number-${p.key}" data-key="${p.key}" type="number" min="${p.min}" max="${p.max}" step="${p.step}" value="${params[p.key]}" aria-label="${p.label}" aria-describedby="help-${p.key} model-note"><span class="param-unit">${p.unit}</span></div></div><input class="range" id="range-${p.key}" data-key="${p.key}" type="range" min="${p.min}" max="${p.max}" step="${p.step}" value="${params[p.key]}" aria-describedby="help-${p.key} model-note"><span class="sr-only" id="help-${p.key}">${p.unit} ${p.help}</span></div>`).join('');
   $('input-definitions').innerHTML=current.params.map(p=>`<dt>${p.label}</dt><dd>${lesson.roles[p.key]}. ${p.help}</dd>`).join('');
   $('sweep-input').innerHTML=current.params.map(p=>`<option value="${p.key}">${p.label}</option>`).join('');
   $('sweep-input').value=sweepKey;
@@ -87,7 +89,7 @@ function showResults(){
     const change=absolute?`${difference>0?'+':''}${fmt(difference)} ${m.unit==='%'?'pp':m.unit}`:`${difference>0?'+':''}${fmt(100*difference/Math.abs(ref),1)}%`;
     return`<div class="metric"><div class="metric-label">${m.label}</div><div class="metric-value">${fmt(m.value)}<small>${m.unit}${account.valid?'':' †'}</small></div><div class="metric-reference">Ref. ${fmt(ref)}${Math.abs(difference)>1e-8?`<span class="metric-delta changed" aria-label="Change from reference: ${change}">${change}</span>`:''}</div></div>`;
   }).join('');
-  $('reference-inputs').textContent='Reference inputs'+(reference.material?' ('+laserMaterials[reference.material].label+')':'')+': '+current.params.map(p=>`${p.label.toLowerCase()} ${fmt(reference.params[p.key],3)} ${p.unit}`).join('; ')+'.';
+  $('reference-inputs').textContent='Reference inputs'+(reference.material?' ('+laserMaterials[reference.material].label+')':'')+': '+current.params.map(p=>`${p.label.toLowerCase()} ${inputText(p,reference.params[p.key])}`).join('; ')+'.';
   $('validity').hidden=account.valid;
   $('validity').textContent='† '+account.validity;
 }
@@ -140,10 +142,10 @@ function chart(){
     const y=low+(high-low)*i/4;
     svg+=`<line class="chart-grid" x1="${left}" x2="${right}" y1="${Y(y)}" y2="${Y(y)}"/><text class="chart-label" x="${left-6}" y="${Y(y)+4}" text-anchor="end">${tick(y)}</text>`;
   }
-  const ticks=width<350?2:4;
+  const ticks=p.choices?p.choices.length-1:width<350?2:4;
   for(let i=0;i<=ticks;i++){
     const x=p.min+(p.max-p.min)*i/ticks,value=p.integer?Math.round(x):x;
-    svg+=`<text class="chart-label" x="${X(value)}" y="${bottom+16}" text-anchor="middle">${fmt(value,3)}</text>`;
+    svg+=`<text class="chart-label" x="${X(value)}" y="${bottom+16}" text-anchor="middle">${p.choices?inputText(p,value):fmt(value,3)}</text>`;
   }
   const compareLimit=sweepIndex===lessonFor(current).criterion.metric,showLimit=compareLimit&&target>=low&&target<=high;
   if(showLimit)svg+=`<line class="chart-limit" x1="${left}" x2="${right}" y1="${Y(target)}" y2="${Y(target)}"/>`;
@@ -159,7 +161,7 @@ function chart(){
   svg+=`<line class="chart-guide" x1="${cx}" x2="${cx}" y1="${cy}" y2="${bottom}"/><circle class="chart-point ${account.valid?'':'invalid'}" cx="${cx}" cy="${cy}" r="5"><title>Current design: ${fmt(params[p.key],3)} ${p.unit}, ${fmt(m.value)} ${m.unit}</title></circle>`;
   svg+=`<text class="chart-axis-label" x="${mid}" y="${height-4}" text-anchor="middle">${p.label}${p.unit?` (${p.unit})`:''}</text>`;
   node.innerHTML=svg;
-  node.setAttribute('aria-label',`${m.label} in ${m.unit} versus ${p.label} from ${p.min} to ${p.max} ${p.unit}. Current response ${fmt(m.value)} ${m.unit}.`);
+  node.setAttribute('aria-label',`${m.label} in ${m.unit} versus ${p.label} from ${inputText(p,p.min)} to ${inputText(p,p.max)}. Current response ${fmt(m.value)} ${m.unit}.`);
   const notes=[];
   if(compareLimit)notes.push(showLimit?`Dashed blue: ${fmt(target)} ${m.unit} requirement.`:`${fmt(target)} ${m.unit} requirement is ${target>high?'above':'below'} the plotted range.`);
   if(samples.some(s=>!s.valid))notes.push(current.job?'Dashed gray: outside the machine envelope.':current.id==='autoinjector'?'Dashed gray: outside the assumed laminar-flow range.':'Dashed gray: outside the liquid-water model.');
@@ -170,7 +172,7 @@ function showLocalResponse(){
   const p=current.params.find(def=>def.key===sweepKey),m=result.metrics[sweepIndex];
   const probe=perturbation(current,params,sweepKey,sweepIndex);
   const delta=probe.after-probe.before;
-  $('local-response').textContent=`Changing ${p.label.toLowerCase()} from ${fmt(probe.from,3)} to ${fmt(probe.to,3)} ${p.unit} changes ${m.label.toLowerCase()} by ${delta>0?'+':''}${fmt(delta,3)} ${m.unit==='%'?'percentage points':m.unit}.`;
+  $('local-response').textContent=`Changing ${p.label.toLowerCase()} from ${inputText(p,probe.from)} to ${inputText(p,probe.to)} changes ${m.label.toLowerCase()} by ${delta>0?'+':''}${fmt(delta,3)} ${m.unit==='%'?'percentage points':m.unit}.`;
 }
 function update(){result=current.calc(params);account=engineering(current,params,result);showResults();showAccount();showRequirement();chart();showLocalResponse();showEquations();showJobSummary();}
 function load(id,query){
@@ -231,15 +233,16 @@ function showVisualNote(key){
 function change(input,commit=false){
   const key=input.dataset.key,p=current.params.find(def=>def.key===key);
   if(!p)return;
-  const value=input.valueAsNumber;
+  const value=input.tagName==='SELECT'?Number(input.value):input.valueAsNumber;
   const inRange=value>=p.min&&value<=p.max&&(!p.integer||Number.isInteger(value));
   if(Number.isFinite(value)&&(commit||inRange)){
     const next=normalize(p,value);
     if(next!==params[key]){
       params[key]=next;
       designs[stateKey]={...params};
-      $(`range-${key}`).value=next;
-      if(input.type==='range')$(`number-${key}`).value=next;
+      const range=$(`range-${key}`),number=$(`number-${key}`);
+      if(range)range.value=next;
+      if(input.type==='range'&&number)number.value=next;
       update();
       refreshModel();
       showVisualNote(key);
@@ -318,7 +321,7 @@ function showJobProgress(progress,elapsed,duration,height){
 }
 function parseInWorker(text,kind){
   parserWorker?.terminate();
-  const worker=new Worker(new URL('./fabrication-worker.js?v=1.13.0',import.meta.url),{type:'module'});
+  const worker=new Worker(new URL('./fabrication-worker.js?v=1.14.0',import.meta.url),{type:'module'});
   parserWorker=worker;
   return new Promise((resolve,reject)=>{
     worker.onmessage=({data})=>{worker.terminate();if(parserWorker===worker)parserWorker=null;data.error?reject(new Error(data.error)):resolve(data.job);};
@@ -341,7 +344,7 @@ async function loadJob(file,id=current.id,exampleFile=null){
     let job;
     if(extension==='svg'){
       if(file.size>2*1024*1024)throw new Error('Simplify the SVG to under 2 MB before previewing.');
-      const {parseSVG}=await import('./fabrication-svg.js?v=1.13.0');
+      const {parseSVG}=await import('./fabrication-svg.js?v=1.14.0');
       job=parseSVG(text);
     }else job=await parseInWorker(text,id);
     if(sequence!==loadSequence)return;

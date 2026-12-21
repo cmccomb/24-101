@@ -10,7 +10,7 @@ The methods lab turns the adopted seventh edition of *Product Design and Develop
 
 Project 1 follows one synthetic tape-dispenser case. Students compare requirements, confirm a build decision, and choose tests within a time budget. [Interview to testable requirement](https://cmccomb.com/24-101/methods/interview-requirement/) · [House of Quality](https://cmccomb.com/24-101/methods/house-of-quality/) · [Prototype test coverage](https://cmccomb.com/24-101/methods/test-coverage/)
 
-Projects 2 and 3 use eleven system-specific examples, including the Critical Path Method, design by analogy, a morphological chart, a Pugh matrix, FMEA, a confidence-interval concept test, a Design Structure Matrix, Monte Carlo robustness, design for assembly, break-even analysis, and a requirements verification matrix. Their shared links preserve non-default assumptions in the URL. All examples run in the browser using original course material and synthetic case data.
+Projects 2 and 3 use eleven system-specific examples, including product-family architecture, design by analogy, a morphological chart, a Pugh matrix, FMEA, a confidence-interval concept test, a Design Structure Matrix, Monte Carlo robustness, design for assembly, break-even analysis, and a requirements verification matrix. Their shared links preserve non-default assumptions in the URL. All examples run in the browser using original course material and synthetic case data.
 
 ## Explore
 
@@ -77,7 +77,7 @@ Each catalogue uses a matching structure. Systems open at `/24-101/systems/<id>/
 | `site/methods-data.js` | Methods, textbook mapping, controls, and decision calculations for Projects 2 and 3 |
 | `site/methods/` | Responsive working examples for the design methods |
 | `METHODS_REVIEW.md` | November 2026 review and acceptance standards for future examples |
-| `site/core-systems.js` | Brakes, elevator, robot, hydraulic press, pump, washer, quadcopter and autoinjector calculations; retained excavator model |
+| `site/core-systems.js` | Brakes, Boeing 737 family, elevator, robot, hydraulic press, pump, washer, quadcopter and autoinjector calculations; retained excavator model |
 | `site/systems.js` | Parameters, SI conversions, calculation models, assumptions, prompts and sources |
 | `site/engineering.js` | Lesson claims, boundaries, conservation accounts, requirements and model-applicability checks |
 | `design/tokens.json` | Shared color, typography, spacing, layout and motion tokens |
@@ -103,7 +103,7 @@ Run `npm run tokens` after editing the design tokens. Tests reject CSS or 3D pal
 
 These are transparent teaching models, not validated equipment simulations or full CAD/CFD/FEA models. Animation uses illustrative speed and scale. Calculations use the stated SI conversions. Every system exposes its assumptions and sources. Numerical balance closure verifies accounting, not physical fidelity. Exercise requirements are editable instructional choices, not equipment ratings or safety limits.
 
-The Week 3 scissors model balances the hand and cutting-load moments and compares working grip span with a measured user span; its editable force requirement and fit comparison are teaching criteria, not safety or clinical limits. The retained bicycle and drivetrain examples cover braking and lossless chain-drive relationships. The refrigerator uses a constant cabinet conductance and an assumed fraction of Carnot cooling COP. Laser cutting uses an assumed removal-energy budget. The EV and Buggy inputs are illustrative, not measurements of CMU team vehicles. The three-wheeled Buggy is shown on an exaggerated straight slope, not the actual course.
+The Week 3 scissors model balances the hand and cutting-load moments and compares working grip span with a measured user span; its editable force requirement and fit comparison are teaching criteria, not safety or clinical limits. The Week 4 Boeing model uses public family specifications and a rounded 125 m² reference area to expose lift scaling; it is not an aerodynamic, structural or certification model. The retained bicycle and drivetrain examples cover braking and lossless chain-drive relationships. The refrigerator uses a constant cabinet conductance and an assumed fraction of Carnot cooling COP. Laser cutting uses an assumed removal-energy budget. The EV and Buggy inputs are illustrative, not measurements of CMU team vehicles. The three-wheeled Buggy is shown on an exaggerated straight slope, not the actual course.
 
 The Physics section connects to the published 33-141 topics and identifies extensions into Physics II or later engineering courses. Exact lesson timing should be reviewed against the section's syllabus. Buggy meets April 12, 2027, before Spring Carnival. The autoinjector follows in Week 13. Laser cutting opens the engineering systems sequence on January 25 after the MLK Day closure. The systems catalogue includes the robot arm.
 

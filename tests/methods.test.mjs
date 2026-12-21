@@ -17,7 +17,7 @@ assert.equal(textbook.isbn,'9781260043655');
 assert.deepEqual(courseMethods.map(method=>method.project),projects.flatMap(project=>Array(project.end-project.start+1).fill(project.id)));
 assert.deepEqual(weeks.map(week=>week.methodId),courseMethods.map(method=>method.id));
 assert.deepEqual(weeks.map(week=>week.methodPath),courseMethods.map(method=>`methods/${method.id}/`));
-for(const [catalogue,id,key] of [['systems','laser','speed'],['methods','critical-path','frame']]){
+for(const [catalogue,id,key] of [['systems','laser','speed'],['methods','product-family','wing']]){
  const canonical=demoURL(catalogue,id,new URLSearchParams({[key]:'4'}));
  const legacy=new URL(`../#${id}?${key}=4`,canonical);
  for(const url of [canonical,legacy]){
@@ -27,7 +27,7 @@ for(const [catalogue,id,key] of [['systems','laser','speed'],['methods','critica
  }
 }
 assert.deepEqual(courseMethods.map(method=>method.title),[
- 'Interview to testable requirement','House of Quality','Prototype test coverage','Critical Path Method (CPM)',
+ 'Interview to testable requirement','House of Quality','Prototype test coverage','Product-family architecture',
  'Design-by-analogy concept generator','Morphological chart','Pugh matrix + sensitivity check',
  'Failure Modes and Effects Analysis','Confidence-interval concept test','Design Structure Matrix (DSM)',
  'Monte Carlo robustness assessment','Design-for-assembly worksheet','Break-even + service reserve',
@@ -55,8 +55,9 @@ for(const method of methods){
  }
 }
 
-const critical=evaluateMethod('critical-path',defaultsFor(methodFor('critical-path'))).visual;
-assert.equal(critical.total,8);assert.equal(critical.critical,'Frame');assert.equal(critical.margin,1);
+const family=evaluateMethod('product-family',defaultsFor(methodFor('product-family'))).visual;
+assert.equal(family.members.length,4);assert.equal(family.adaptations,3);assert.equal(family.checks,0);
+assert.deepEqual(family.allocations,{wing:'adapted',gear:'adapted',cockpit:'common',propulsion:'adapted'});
 const expectedRequirement={syntax:true,condition:true,metric:true,threshold:true,units:true};
 assert.deepEqual(checkRequirement(slideRequirement),expectedRequirement);
 assert.deepEqual(checkRequirement(requirementComparisons[0].statement),expectedRequirement);

@@ -1,4 +1,4 @@
-import {stepResponse} from './core-systems.js?v=1.13.0';
+import {airlinerVariants,stepResponse} from './core-systems.js?v=1.14.0';
 // These are explanatory schematics. Numeric labels retain physical units;
 // dimensions, vector lengths and playback speeds use explicit display scales.
 export const visualGuides={
@@ -6,6 +6,7 @@ export const visualGuides={
  printer:{summary:'The enlarged bead section shows width × layer height. Red arrows show heating demand.',speed:'Watch nozzle travel and material throughput.',layer:'Watch bead height and the number of layers in the fixed-volume part.',width:'Watch the enlarged bead section widen.',temp:'Watch nozzle temperature color and required heating power.'},
  scissors:{summary:'Red: hand force. Blue: cutting load. Dimension lines show the two moment arms and the user–tool span comparison.',load:'Watch the cutting-load arrows and the hand force required to balance their moment.',handle:'Watch the handle moment arm and the required hand force.',cut:'Watch the contact point move along the blades; cutting near the pivot requires less hand force.',span:'Watch the working handle span relative to the user measurement.',user:'Watch the user-span reference while the scissors remain unchanged.'},
  bicycle:{summary:'Red: braking force. Blue: initial velocity. The rotor and hand lever transmit torque.',mass:'Watch the weight arrow and stopping-distance marker.',speed:'Watch the velocity arrow and stopping-distance marker.',hand:'Watch lever position and braking force; tire grip can cap the force.',rotor:'Watch rotor radius, brake torque and stopping distance.'},
+ airliner:{summary:'Every variant keeps the same displayed span. Length and required lift change with the selected family member and flight condition.',variant:'Watch fuselage length and the load carried by the common span.',load:'Watch lift and weight grow together in level flight.',speed:'Watch airflow speed and the required lift coefficient.',density:'Watch the required lift coefficient change with dynamic pressure.'},
  elevator:{summary:'Upward tension and downward weight share a force scale. Motion shows the selected upward load case.',payload:'Watch cabin load, weight and tension.',counter:'Watch counterweight size, weight and tension.',speed:'Watch the upward velocity arrow and travel rate.',accel:'Watch the net upward force and the acceleration arrow.'},
  robot:{summary:'One arm; blue dots mark equal time intervals after a 30° command. Red weight stays vertical.',payload:'Watch payload weight, jaw force and the tip-response trace.',reach:'Watch link length, gravity torque and the tip-response trace.',kp:'Watch the tip-response trace and the position at the 2 s comparison marker.',kd:'Watch overshoot in the tip-response trace and the 2 s comparison marker.'},
  press:{summary:'Connected liquid transmits pressure. The wider ram trades force for travel; force arrows use different display scales.',force:'Watch input and output forces at the same piston-area ratio.',master:'Watch the small piston area change pressure and output travel.',ram:'Watch ram area, force amplification and the shorter output stroke.',stroke:'Watch the master stroke and the smaller ram displacement; both displace equal liquid volume.'},
@@ -86,6 +87,21 @@ export function buildPhysicsModel(id,p,out,k){
   const stop=out[2].value;box(Math.min(3.4,stop*.045),.035,.1,C.red,[0,.09,1]);ball(.07,C.blue,[-1.6+Math.min(3.2,stop*.045),.15,1]);
   label(`${num(out[1].value)} N braking`,[.8,.65,.6]);label(`${num(p.mass*g)} N weight`,[-1.15,1.7,.3]);label(`${num(stop)} m stop · ${p.speed} km/h`,[.1,.1,1.5]);
   ticks.push(t=>{const v=p.speed/3.6,a=out[1].value/p.mass,dt=t%(v/a+1),s=dt<v/a?v*dt-.5*a*dt*dt:v*v/(2*a);w.rotation.z=-s/.34;});
+ }else if(id==='airliner'){
+  const aircraft=airlinerVariants[Math.round(p.variant)],length=2.55+(aircraft.length-35.6)*.075,span=4.25,plane=group([0,1.35,0]);
+  const fuselage=cyl(.22,length,C.light,[0,0,0],plane);fuselage.rotation.z=pi/2;
+  const nose=new T.Mesh(new T.ConeGeometry(.22,.5,20),new T.MeshStandardMaterial({color:C.light}));nose.position.set(length/2+.25,0,0);nose.rotation.z=-pi/2;plane.add(nose);
+  box(1.18,.065,span,C.steel,[-.05,0,0],plane).rotation.y=-.04;
+  box(.55,.05,1.55,C.steel,[-length/2+.35,.1,0],plane);
+  box(.12,.72,.7,C.steel,[-length/2+.28,.36,0],plane);
+  for(const z of [-.68,.68]){const engine=cyl(.17,.52,C.dark,[.12,-.22,z],plane);engine.rotation.z=pi/2;}
+  arrow([0,-.05,.75],[0,-1,0],out[1].value*.0024,C.red,plane);arrow([0,.05,-.75],[0,1,0],out[1].value*.0024,C.blue,plane);
+  const airflow=flow([[-2.7,2.45,1.4],[-1,2.45,1.4],[1,2.45,1.4],[2.7,2.45,1.4]],C.blue,14,p.speed/82);ticks.push(airflow);
+  dimension([-span/2,.35,-1.05],[span/2,.35,-1.05],null);
+  label(`${aircraft.name} · ${aircraft.length} m · ${aircraft.seats} seats`,[0,2.55,.2]);
+  label(`Common 35.9 m span · ${num(out[2].value)} kN/m`,[0,.35,-1.3]);
+  label(`L = W = ${num(out[1].value)} kN · Cₗ ${num(out[3].value,2)}`,[0,3.05,.2]);
+  ticks.push(t=>{plane.rotation.z=.018*Math.sin(t*.55);});
  }else if(id==='elevator'){
   for(const x of [-1.45,1.45])box(.1,3.6,.12,C.steel,[x,1.8,-.3]);box(3.1,.12,.5,C.dark,[0,3.6,0]);const pulley=wheel(.3,[0,3.25,0]);
   const car=group([-.8,.8,0]);box(.9,.1,.8,C.dark,[0,0,0],car);box(.9,1,.07,C.light,[0,.5,-.4],car);box(.6,.15+p.payload/1500,.5,C.red,[0,.15+p.payload/3000,0],car);

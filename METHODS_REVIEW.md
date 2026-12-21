@@ -11,7 +11,7 @@ System-specific cases were still not concrete enough. A contextualized “missio
 | 1 | Opportunity sizing worksheet | Annual hours and sheet area compared with an evidence gate |
 | 2 | Affinity diagram | Card assignments, theme coverage and explicitly approximate cluster fit |
 | 3 | House of Quality (QFD) | 1–3–9 relationship matrix, technical priorities and roof conflict |
-| 4 | Critical Path Method | Earliest finish, critical branch and deadline margin |
+| 4 | Product-family architecture | Common, adapted and variant-specific allocations with open interface checks |
 | 5 | Design by analogy | Source–principle chain, heuristic fit, novelty and functional coverage |
 | 6 | Morphological chart | Complete concept combination and interface flags |
 | 7 | Pugh matrix | Evidence-derived +/0/− ratings, weighted total and sensitivity |
@@ -30,7 +30,7 @@ System-specific cases were still not concrete enough. A contextualized “missio
 | 1 | Mission statement | A generic cart brief changed wording but did not name the first invalidating observation. | Laser-cutter registration case now produces a bounded mission, flags scope tensions and names the next evidence task. |
 | 2 | Need statements | One quotation and a binary bias flag did not support prioritization. | FDM observation cards now keep observation, need, frequency and consequence distinct. |
 | 3 | Purposeful prototype | Effect and noise were percentages without a physical response. | Bicycle-brake case uses stopping-distance effect, measured run-to-run variation and planned repeats. |
-| 4 | Critical-path plan | The network showed a critical branch but no promised date. | Elevator plan now compares earliest finish with the review deadline and exposes schedule margin. |
+| 4 | Product-family architecture | A generic commonality discussion could hide the physical reason for adaptation. | The Boeing 737 family case connects public variant data and Monday’s load comparison to common, adapted and variant-specific subsystem allocations. |
 | 5 | Target specifications | A hidden “challenge index” created false precision and fixed evidence counts never changed. | Robot-gripper targets now produce a transparent squeeze-force feasibility window from payload, friction, safety and damage limits. |
 | 6 | Concept combination | Generic cart fragments had weak functional coupling. | Hydraulic-press concepts cover pressure, return, frame and location, with named control and alignment interfaces. |
 | 7 | Weighted selection | Students could change weights while the underlying ratings remained fixed and invisible. | Pump concepts now display the energy, prime-loss and service estimates used to calculate every score. |
